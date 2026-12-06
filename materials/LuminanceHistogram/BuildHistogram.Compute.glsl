@@ -52,13 +52,13 @@ uniform vec4 MinLogLuminance;
 uniform vec4 PreExposureEnabled;
 uniform vec4 ScreenSize;
 shared uint curFrameLuminanceHistogramShared[256];
-void func_caa06(inout float arg_30116, inout uint arg_1cbae) {
-    if (arg_30116 < 0.00095000001601874828338623046875)
+void func_141de(inout float arg_8b4d0, inout uint arg_1cbae) {
+    if (arg_8b4d0 < exp2(MinLogLuminance.x))
     {
         arg_1cbae = 0u;
         return;
     }
-    arg_1cbae = uint((clamp((log2(arg_30116) - MinLogLuminance.x) / LogLuminanceRange.x, 0.0, 1.0) * 254.0) + 1.0);
+    arg_1cbae = uint((clamp((log2(arg_8b4d0) - MinLogLuminance.x) / LogLuminanceRange.x, 0.0, 1.0) * 254.0) + 1.0);
 }
 void main() {
 #ifdef THREAD_LIMIT__LIMITED_AT128
@@ -100,10 +100,10 @@ void main() {
             var_8a584 = var_43b49;
         }
         float var_378d8 = dot(var_8a584, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875));
-        uint var_9eefc;
-        func_caa06(var_378d8, var_9eefc);
-        vec2 var_529a3 = var_038ad - vec2(0.5);
-        uint var_be8be = atomicAdd(curFrameLuminanceHistogramShared[var_9eefc], uint(exp((-CenterWeight.x) * dot(var_529a3, var_529a3)) * 256.0));
+        uint var_13f61;
+        func_141de(var_378d8, var_13f61);
+        vec2 var_0ecbf = var_038ad - vec2(0.5);
+        uint var_f88a5 = atomicAdd(curFrameLuminanceHistogramShared[var_13f61], max(uint((exp((-CenterWeight.x) * dot(var_0ecbf, var_0ecbf)) * 512.0) + 0.5), 1u));
     }
     barrier();
 #ifdef THREAD_LIMIT__LIMITED_AT128

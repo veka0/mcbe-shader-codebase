@@ -369,30 +369,39 @@ void main() {
             var_dbfbb.y = var_eceee.y;
             var_dbfbb.z = var_eceee.z;
         }
-        highp vec3 var_a56d9 = reflect(normalize(var_7c2f6 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_d4823);
-        highp float var_0f441;
+        highp vec3 var_fa1fb = reflect(normalize(var_7c2f6 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_d4823);
+        highp float var_17782;
         if (int(ConvolutionType.x) == 1)
         {
             highp float var_aaa45 = 1.0 - var_0afea.x;
-            var_0f441 = (1.0 - (var_aaa45 * var_aaa45)) * (IBLParameters.y - 1.0);
+            var_17782 = (1.0 - (var_aaa45 * var_aaa45)) * (IBLParameters.y - 1.0);
         }
         else
         {
             highp float var_3f5dd = 1.0 - var_0afea.x;
             highp float var_e5afa = var_3f5dd * var_3f5dd;
             highp float var_d59d7 = var_e5afa * var_e5afa;
-            var_0f441 = (1.0 - (var_d59d7 * var_d59d7)) * (IBLParameters.y - 1.0);
+            var_17782 = (1.0 - (var_d59d7 * var_d59d7)) * (IBLParameters.y - 1.0);
         }
-        int var_ae27f = int(LastSpecularIBLIdx.x);
-        highp vec3 var_67eb4 = mix(textureLod(s_SpecularIBLRecords, vec4(var_a56d9, float((var_ae27f + 2) % 3)), var_0f441).xyz, textureLod(s_SpecularIBLRecords, vec4(var_a56d9, float(var_ae27f)), var_0f441).xyz, vec3(IBLParameters.w));
-        highp vec3 var_bdf29;
-        if (var_46a60)
+        int var_96b17 = int(LastSpecularIBLIdx.x);
+        highp vec3 var_5c105 = textureLod(s_SpecularIBLRecords, vec4(var_fa1fb, float(var_96b17)), var_17782).xyz;
+        highp vec3 var_39faf;
+        if (IBLParameters.w < 1.0)
         {
-            var_bdf29 = var_67eb4 * vec3(301.72412109375);
+            var_39faf = mix(textureLod(s_SpecularIBLRecords, vec4(var_fa1fb, float((var_96b17 + 2) % 3)), var_17782).xyz, var_5c105, vec3(IBLParameters.w));
         }
         else
         {
-            var_bdf29 = var_67eb4;
+            var_39faf = var_5c105;
+        }
+        highp vec3 var_bdf29;
+        if (var_46a60)
+        {
+            var_bdf29 = var_39faf * vec3(301.72412109375);
+        }
+        else
+        {
+            var_bdf29 = var_39faf;
         }
         highp vec3 var_8c1ad = (var_bdf29 * var_0c7d8) * IBLParameters.z;
         highp vec3 var_83a0f;
@@ -438,30 +447,39 @@ void main() {
                 var_e2d67 = var_f529b;
                 var_ee8d4 = var_21abf;
             }
-            highp vec3 var_44ff1 = reflect(normalize(var_ee8d4 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_d4823);
-            highp float var_622ee;
+            highp vec3 var_37880 = reflect(normalize(var_ee8d4 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_d4823);
+            highp float var_a236f;
             if (int(ConvolutionType.x) == 1)
             {
                 highp float var_fb43c = 1.0 - var_0afea.x;
-                var_622ee = (1.0 - (var_fb43c * var_fb43c)) * (IBLParameters.y - 1.0);
+                var_a236f = (1.0 - (var_fb43c * var_fb43c)) * (IBLParameters.y - 1.0);
             }
             else
             {
                 highp float var_5e94b = 1.0 - var_0afea.x;
                 highp float var_464ee = var_5e94b * var_5e94b;
                 highp float var_c3581 = var_464ee * var_464ee;
-                var_622ee = (1.0 - (var_c3581 * var_c3581)) * (IBLParameters.y - 1.0);
+                var_a236f = (1.0 - (var_c3581 * var_c3581)) * (IBLParameters.y - 1.0);
             }
-            int var_0a0b1 = int(LastSpecularIBLIdx.x);
-            highp vec3 var_63ae8 = mix(textureLod(s_SpecularIBLRecords, vec4(var_44ff1, float((var_0a0b1 + 2) % 3)), var_622ee).xyz, textureLod(s_SpecularIBLRecords, vec4(var_44ff1, float(var_0a0b1)), var_622ee).xyz, vec3(IBLParameters.w));
-            highp vec3 var_eaaca;
-            if (PreExposureEnabled.x > 0.0)
+            int var_13ff2 = int(LastSpecularIBLIdx.x);
+            highp vec3 var_5eff1 = textureLod(s_SpecularIBLRecords, vec4(var_37880, float(var_13ff2)), var_a236f).xyz;
+            highp vec3 var_32246;
+            if (IBLParameters.w < 1.0)
             {
-                var_eaaca = var_63ae8 * vec3(301.72412109375);
+                var_32246 = mix(textureLod(s_SpecularIBLRecords, vec4(var_37880, float((var_13ff2 + 2) % 3)), var_a236f).xyz, var_5eff1, vec3(IBLParameters.w));
             }
             else
             {
-                var_eaaca = var_63ae8;
+                var_32246 = var_5eff1;
+            }
+            highp vec3 var_eaaca;
+            if (PreExposureEnabled.x > 0.0)
+            {
+                var_eaaca = var_32246 * vec3(301.72412109375);
+            }
+            else
+            {
+                var_eaaca = var_32246;
             }
             highp vec3 var_265a6 = (var_eaaca * var_0c7d8) * IBLParameters.z;
             highp vec3 var_0d46b;

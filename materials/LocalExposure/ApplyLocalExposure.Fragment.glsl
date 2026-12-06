@@ -38,30 +38,30 @@ uniform highp vec4 PreExposureEnabled;
 in highp vec2 v_texcoord0;
 layout(location = 0) out highp vec4 bgfx_FragData0;
 void main() {
-    highp float var_39afe;
+    highp float var_ba26f;
     if (PreExposureEnabled.x > 0.0)
     {
-        var_39afe = log2(clamp((vec3(1.0) * ((0.180000007152557373046875 / texture(s_PreviousFrameAverageLuminance, vec2(0.5)).x) + 9.9999997473787516355514526367188e-05)).x, LuminanceRangeParams.z, LuminanceRangeParams.w));
+        var_ba26f = (vec3(1.0) / vec3((0.180000007152557373046875 / texture(s_PreviousFrameAverageLuminance, vec2(0.5)).x) + 9.9999997473787516355514526367188e-05)).x;
     }
     else
     {
-        var_39afe = 0.0;
+        var_ba26f = 1.0;
     }
     highp vec4 var_66629 = texture(s_SceneColor, v_texcoord0);
-    highp vec3 var_c221d = var_66629.xyz;
-    highp float var_7e3ef = log2(clamp(dot(var_c221d, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)), LuminanceRangeParams.z, LuminanceRangeParams.w)) - var_39afe;
-    highp vec4 var_6e2c7 = texture(s_DownsampledLogLuminance, v_texcoord0);
-    highp float var_abf2c = var_6e2c7.x - var_39afe;
-    highp vec2 var_0d22a = texture(s_FilteredBilateralGrid, vec3(v_texcoord0, (var_7e3ef - LuminanceRangeParams.x) / (LuminanceRangeParams.y - LuminanceRangeParams.x))).xy;
+    highp vec3 var_6dda8 = var_66629.xyz;
+    highp float var_7d4e9 = log2(clamp(dot(var_6dda8 * var_ba26f, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875)), LuminanceRangeParams.z, LuminanceRangeParams.w));
+    highp vec4 var_c7396 = texture(s_DownsampledLogLuminance, v_texcoord0);
+    highp float var_c6cfa = var_c7396.x;
+    highp vec2 var_0d22a = texture(s_FilteredBilateralGrid, vec3(v_texcoord0, (var_7d4e9 - LuminanceRangeParams.x) / (LuminanceRangeParams.y - LuminanceRangeParams.x))).xy;
     highp float var_3401f;
     if (var_0d22a.x < 0.001000000047497451305389404296875)
     {
-        var_3401f = var_abf2c;
+        var_3401f = var_c6cfa;
     }
     else
     {
-        var_3401f = mix(LuminanceRangeParams.x + ((var_0d22a.y / var_0d22a.x) * (LuminanceRangeParams.y - LuminanceRangeParams.x)), var_abf2c, LocalExposureParams.z);
+        var_3401f = mix(LuminanceRangeParams.x + ((var_0d22a.y / var_0d22a.x) * (LuminanceRangeParams.y - LuminanceRangeParams.x)), var_c6cfa, LocalExposureParams.z);
     }
     highp float var_62854 = log2(clamp(texture(s_AverageLuminance, vec2(0.5)).x, LuminanceRangeParams.z, LuminanceRangeParams.w));
-    bgfx_FragData0 = vec4(var_c221d * exp2(((var_62854 + (LocalExposureParams.x * (var_3401f - var_62854))) + (LocalExposureParams.y * (var_7e3ef - var_3401f))) - var_7e3ef), 1.0);
+    bgfx_FragData0 = vec4(var_6dda8 * exp2(((var_62854 + (LocalExposureParams.x * (var_3401f - var_62854))) + (LocalExposureParams.y * (var_7d4e9 - var_3401f))) - var_7d4e9), 1.0);
 }

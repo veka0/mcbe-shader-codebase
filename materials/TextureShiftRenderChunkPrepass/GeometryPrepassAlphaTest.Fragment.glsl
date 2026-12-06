@@ -363,11 +363,11 @@ void func_fb7ab(inout highp float arg_0840d, inout highp float arg_f7959, inout 
 void main() {
     highp vec2 var_bb45f = v_ditheringAndMaskTinting;
     int var_fbecd = int(v_textureShift.y * 65535.0);
-    highp float var_283f6;
-    func_5f93d(var_fbecd, var_283f6);
+    highp float var_ea1a5;
+    func_5f93d(var_fbecd, var_ea1a5);
     highp vec2 var_2f8a8 = v_texcoord0;
     int var_39955;
-    if (var_283f6 < 0.5)
+    if (var_ea1a5 < 0.5)
     {
         var_2f8a8 = vec2(var_2f8a8.x + var_f0627.TextureShiftBufferData[var_fbecd].preUV0, var_2f8a8.y + var_f0627.TextureShiftBufferData[var_fbecd].preUV1);
         var_39955 = (var_f0627.TextureShiftBufferData[var_fbecd].packedPBRId >> 16) & 65535;
@@ -380,10 +380,10 @@ void main() {
     var_bb45f = v_ditheringAndMaskTinting;
     highp vec4 var_4a86e = texture(s_MatTexture, vec2(v_texcoord0.x + var_f0627.TextureShiftBufferData[var_fbecd].preUV0, v_texcoord0.y + var_f0627.TextureShiftBufferData[var_fbecd].preUV1));
     highp vec4 var_c699e = texture(s_MatTexture, vec2(v_texcoord0.x + var_f0627.TextureShiftBufferData[var_fbecd].postUV0, v_texcoord0.y + var_f0627.TextureShiftBufferData[var_fbecd].postUV1));
-    highp vec4 var_b757a = var_4a86e;
-    highp vec4 var_78b1e = var_c699e;
-    highp float var_b2499 = var_283f6 * var_78b1e.w;
-    highp float var_01f5d = ((1.0 - var_283f6) * var_b757a.w) + var_b2499;
+    highp vec4 var_81aae = var_4a86e;
+    highp vec4 var_1ee92 = var_c699e;
+    highp float var_b2499 = var_ea1a5 * var_1ee92.w;
+    highp float var_01f5d = ((1.0 - var_ea1a5) * var_81aae.w) + var_b2499;
     highp float var_051ec;
     if (var_01f5d > 0.0)
     {
@@ -393,28 +393,16 @@ void main() {
     {
         var_051ec = 0.0;
     }
-    bool var_bd722 = var_b757a.w >= 0.5;
-    bool var_84047 = var_78b1e.w >= 0.5;
-    highp float var_9e295;
-    if (var_bd722 == var_84047)
+    highp float var_b3565;
+    if ((var_81aae.w >= 0.5) == (var_1ee92.w >= 0.5))
     {
-        var_9e295 = float(var_bd722);
+        var_b3565 = mix(var_81aae.w, var_1ee92.w, var_ea1a5);
     }
     else
     {
-        highp float var_cdc5d = clamp(var_283f6 * 4.0, 0.0, 1.0);
-        highp float var_dc0f1;
-        if (var_84047)
-        {
-            var_dc0f1 = var_cdc5d;
-        }
-        else
-        {
-            var_dc0f1 = 1.0 - var_cdc5d;
-        }
-        var_9e295 = var_dc0f1;
+        var_b3565 = mix(var_81aae.w, var_1ee92.w, clamp(var_ea1a5 * 4.0, 0.0, 1.0));
     }
-    highp vec4 var_de2c8 = vec4(mix(var_4a86e.xyz, var_c699e.xyz, vec3(var_051ec)), var_9e295);
+    highp vec4 var_de2c8 = vec4(mix(var_4a86e.xyz, var_c699e.xyz, vec3(var_051ec)), var_b3565);
     bool var_8ed6d;
     func_58137(var_de2c8, var_8ed6d);
     var_de2c8.w = var_8ed6d ? 0.0 : 1.0;

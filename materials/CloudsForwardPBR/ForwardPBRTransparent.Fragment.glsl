@@ -706,26 +706,35 @@ void main() {
             {
                 var_4d856 = var_75b34;
             }
-            highp vec3 var_b57c3 = reflect(normalize(v_worldPos - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_3b008.xyz);
-            highp float var_fecfb;
+            highp vec3 var_45e1c = reflect(normalize(v_worldPos - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_3b008.xyz);
+            highp float var_b8116;
             if (int(ConvolutionType.x) == 1)
             {
-                var_fecfb = IBLParameters.y - 1.0;
+                var_b8116 = IBLParameters.y - 1.0;
             }
             else
             {
-                var_fecfb = IBLParameters.y - 1.0;
+                var_b8116 = IBLParameters.y - 1.0;
             }
-            int var_0a0b1 = int(LastSpecularIBLIdx.x);
-            highp vec3 var_63ae8 = mix(textureLod(s_SpecularIBLRecords, vec4(var_b57c3, float((var_0a0b1 + 2) % 3)), var_fecfb).xyz, textureLod(s_SpecularIBLRecords, vec4(var_b57c3, float(var_0a0b1)), var_fecfb).xyz, vec3(IBLParameters.w));
+            int var_13ff2 = int(LastSpecularIBLIdx.x);
+            highp vec3 var_5eff1 = textureLod(s_SpecularIBLRecords, vec4(var_45e1c, float(var_13ff2)), var_b8116).xyz;
+            highp vec3 var_32246;
+            if (IBLParameters.w < 1.0)
+            {
+                var_32246 = mix(textureLod(s_SpecularIBLRecords, vec4(var_45e1c, float((var_13ff2 + 2) % 3)), var_b8116).xyz, var_5eff1, vec3(IBLParameters.w));
+            }
+            else
+            {
+                var_32246 = var_5eff1;
+            }
             highp vec3 var_40fa6;
             if (PreExposureEnabled.x > 0.0)
             {
-                var_40fa6 = var_63ae8 * vec3(301.72412109375);
+                var_40fa6 = var_32246 * vec3(301.72412109375);
             }
             else
             {
-                var_40fa6 = var_63ae8;
+                var_40fa6 = var_32246;
             }
             highp vec3 var_d4ec7 = (var_40fa6 * 1.0) * IBLParameters.z;
             highp vec3 var_221c1;

@@ -1146,17 +1146,17 @@ void main() {
         highp vec3 var_619e6 = vec3(ivec3(any(lessThan(var_927c7, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_3ddac.x), int(var_3ddac.y), int(var_3ddac.z)));
         highp vec3 var_3cefc = vec3(0.039999999105930328369140625 * (1.0 - MERSUniforms.x)) + (var_c082c * MERSUniforms.x);
         highp vec3 var_e7427 = BlockLightColor.xyz;
-        highp vec3 var_afb0f;
+        highp vec3 var_810b8;
         if ((((var_e7427.x + var_e7427.y) + var_e7427.z) < 9.9999997473787516355514526367188e-05) && (TileLightIntensity.x > 9.9999997473787516355514526367188e-05))
         {
             highp float var_4b9df = TileLightIntensity.x * TileLightIntensity.x;
-            var_afb0f = clamp(vec3(var_4b9df, var_4b9df * ((((var_4b9df * 0.60000002384185791015625) + 0.4000000059604644775390625) * 0.60000002384185791015625) + 0.4000000059604644775390625), var_4b9df * (((var_4b9df * var_4b9df) * 0.60000002384185791015625) + 0.4000000059604644775390625)), vec3(0.0), vec3(1.0));
+            var_810b8 = clamp(vec3(var_4b9df, var_4b9df * ((((var_4b9df * 0.60000002384185791015625) + 0.4000000059604644775390625) * 0.60000002384185791015625) + 0.4000000059604644775390625), var_4b9df * (((var_4b9df * var_4b9df) * 0.60000002384185791015625) + 0.4000000059604644775390625)), vec3(0.0), vec3(1.0));
         }
         else
         {
-            var_afb0f = BlockLightColor.xyz;
+            var_810b8 = BlockLightColor.xyz;
         }
-        highp vec4 var_6f08e = vec4(var_afb0f, 0.0);
+        highp vec4 var_5b178 = vec4(var_810b8, BlockLightColor.w);
         bool var_f53c2 = CausticsParameters.x != 0.0;
         bool var_081dd;
         if (var_f53c2)
@@ -1205,7 +1205,7 @@ void main() {
             highp vec3 var_e418b;
             func_2c6bc(var_e418b, var_dcfba, var_d3b45, var_2b97a, var_9d060, var_c33e7, var_7a301, var_0a6f2, var_3cefc, var_c082c, var_63d4c, var_1cd76);
 #endif
-            highp vec4 var_c63c4 = var_6f08e;
+            highp vec4 var_c63c4 = var_5b178;
             bool var_de64c = any(notEqual(var_619e6, vec3(0.0)));
             highp vec3 var_0d020;
             if (var_de64c)
@@ -1657,7 +1657,7 @@ void main() {
             }
             else
             {
-                var_41bb7 = var_6f08e.xyz;
+                var_41bb7 = var_5b178.xyz;
             }
             highp vec4 var_65752 = SkyAmbientLightColorIntensity;
             highp float var_c9957 = TileLightIntensity.y * TileLightIntensity.y;
@@ -1801,37 +1801,46 @@ void main() {
                 var_481f7 = var_c33e7;
                 var_43a1d = v_worldPos;
             }
-            highp vec3 var_44ff1 = reflect(normalize(var_43a1d - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_63d4c);
-            highp float var_622ee;
+            highp vec3 var_37880 = reflect(normalize(var_43a1d - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_63d4c);
+            highp float var_a236f;
             if (int(ConvolutionType.x) == 1)
             {
                 highp float var_9d1c7 = 1.0 - MERSUniforms.z;
-                var_622ee = (1.0 - (var_9d1c7 * var_9d1c7)) * (IBLParameters.y - 1.0);
+                var_a236f = (1.0 - (var_9d1c7 * var_9d1c7)) * (IBLParameters.y - 1.0);
             }
             else
             {
                 highp float var_1e32c = 1.0 - MERSUniforms.z;
                 highp float var_464ee = var_1e32c * var_1e32c;
                 highp float var_c3581 = var_464ee * var_464ee;
-                var_622ee = (1.0 - (var_c3581 * var_c3581)) * (IBLParameters.y - 1.0);
+                var_a236f = (1.0 - (var_c3581 * var_c3581)) * (IBLParameters.y - 1.0);
             }
-            int var_0a0b1 = int(LastSpecularIBLIdx.x);
-            highp vec3 var_63ae8 = mix(textureLod(s_SpecularIBLRecords, vec4(var_44ff1, float((var_0a0b1 + 2) % 3)), var_622ee).xyz, textureLod(s_SpecularIBLRecords, vec4(var_44ff1, float(var_0a0b1)), var_622ee).xyz, vec3(IBLParameters.w));
-            highp vec3 var_f31a8;
-            if (PreExposureEnabled.x > 0.0)
+            int var_13ff2 = int(LastSpecularIBLIdx.x);
+            highp vec3 var_5eff1 = textureLod(s_SpecularIBLRecords, vec4(var_37880, float(var_13ff2)), var_a236f).xyz;
+            highp vec3 var_32246;
+            if (IBLParameters.w < 1.0)
             {
-                var_f31a8 = var_63ae8 * vec3(301.72412109375);
+                var_32246 = mix(textureLod(s_SpecularIBLRecords, vec4(var_37880, float((var_13ff2 + 2) % 3)), var_a236f).xyz, var_5eff1, vec3(IBLParameters.w));
             }
             else
             {
-                var_f31a8 = var_63ae8;
+                var_32246 = var_5eff1;
+            }
+            highp vec3 var_f31a8;
+            if (PreExposureEnabled.x > 0.0)
+            {
+                var_f31a8 = var_32246 * vec3(301.72412109375);
+            }
+            else
+            {
+                var_f31a8 = var_32246;
             }
             highp vec3 var_3dfec = (var_f31a8 * (((var_edfe1 * var_edfe1) * var_edfe1) * IBLParameters.x)) * IBLParameters.z;
             highp vec3 var_4fd79;
             if (DiffuseSpecularEmissiveAmbientTermToggles.w != 0.0)
             {
                 highp vec4 var_58dff;
-                func_045b4(var_6f08e, var_3dfec, var_58dff);
+                func_045b4(var_5b178, var_3dfec, var_58dff);
                 highp vec4 var_a4557 = var_58dff;
                 highp vec3 var_63a76;
                 if (var_a4557.w == 1.0)
@@ -1896,7 +1905,7 @@ void main() {
                     var_ff157 = var_c33e7;
                 }
                 highp vec4 var_afa9d;
-                func_8822c(var_6f08e, var_afa9d);
+                func_8822c(var_5b178, var_afa9d);
                 highp vec2 var_3e724 = vec2(clamp(dot(var_7a301, -normalize(var_ff157)), 0.0, 1.0), MERSUniforms.z);
                 var_3e724.y = 1.0 - var_3e724.y;
                 highp vec2 var_f7ae0 = texture(s_BrdfLUT, var_3e724).xy;

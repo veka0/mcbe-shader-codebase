@@ -109,14 +109,14 @@ void func_58137(inout highp vec4 arg_fe7bd, inout bool arg_6899a) {
 }
 void main() {
     int var_72bf8 = int(v_textureShift.y * 65535.0);
-    highp float var_c14e1;
-    func_5f93d(var_72bf8, var_c14e1);
+    highp float var_f10d7;
+    func_5f93d(var_72bf8, var_f10d7);
     highp vec4 var_4a86e = texture(s_MatTexture, vec2(v_texcoord0.x + var_aed23.TextureShiftBufferData[var_72bf8].preUV0, v_texcoord0.y + var_aed23.TextureShiftBufferData[var_72bf8].preUV1));
     highp vec4 var_c699e = texture(s_MatTexture, vec2(v_texcoord0.x + var_aed23.TextureShiftBufferData[var_72bf8].postUV0, v_texcoord0.y + var_aed23.TextureShiftBufferData[var_72bf8].postUV1));
-    highp vec4 var_b757a = var_4a86e;
-    highp vec4 var_78b1e = var_c699e;
-    highp float var_b2499 = var_c14e1 * var_78b1e.w;
-    highp float var_01f5d = ((1.0 - var_c14e1) * var_b757a.w) + var_b2499;
+    highp vec4 var_81aae = var_4a86e;
+    highp vec4 var_1ee92 = var_c699e;
+    highp float var_b2499 = var_f10d7 * var_1ee92.w;
+    highp float var_01f5d = ((1.0 - var_f10d7) * var_81aae.w) + var_b2499;
     highp float var_051ec;
     if (var_01f5d > 0.0)
     {
@@ -126,28 +126,16 @@ void main() {
     {
         var_051ec = 0.0;
     }
-    bool var_bd722 = var_b757a.w >= 0.5;
-    bool var_84047 = var_78b1e.w >= 0.5;
-    highp float var_9e295;
-    if (var_bd722 == var_84047)
+    highp float var_b3565;
+    if ((var_81aae.w >= 0.5) == (var_1ee92.w >= 0.5))
     {
-        var_9e295 = float(var_bd722);
+        var_b3565 = mix(var_81aae.w, var_1ee92.w, var_f10d7);
     }
     else
     {
-        highp float var_cdc5d = clamp(var_c14e1 * 4.0, 0.0, 1.0);
-        highp float var_dc0f1;
-        if (var_84047)
-        {
-            var_dc0f1 = var_cdc5d;
-        }
-        else
-        {
-            var_dc0f1 = 1.0 - var_cdc5d;
-        }
-        var_9e295 = var_dc0f1;
+        var_b3565 = mix(var_81aae.w, var_1ee92.w, clamp(var_f10d7 * 4.0, 0.0, 1.0));
     }
-    highp vec4 var_fbb16 = vec4(mix(var_4a86e.xyz, var_c699e.xyz, vec3(var_051ec)), var_9e295);
+    highp vec4 var_fbb16 = vec4(mix(var_4a86e.xyz, var_c699e.xyz, vec3(var_051ec)), var_b3565);
     bool var_8ed6d;
     func_58137(var_fbb16, var_8ed6d);
     var_fbb16.w = var_8ed6d ? 0.0 : 1.0;

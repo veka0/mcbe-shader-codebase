@@ -1625,30 +1625,39 @@ void main() {
             var_dd3fd = var_1b7cc;
             var_a8715 = v_worldPos;
         }
-        highp vec3 var_a56d9 = reflect(normalize(var_a8715 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_864e9);
-        highp float var_0f441;
+        highp vec3 var_fa1fb = reflect(normalize(var_a8715 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz), var_864e9);
+        highp float var_17782;
         if (int(ConvolutionType.x) == 1)
         {
             highp float var_9a0e5 = 1.0 - var_84dc0;
-            var_0f441 = (1.0 - (var_9a0e5 * var_9a0e5)) * (IBLParameters.y - 1.0);
+            var_17782 = (1.0 - (var_9a0e5 * var_9a0e5)) * (IBLParameters.y - 1.0);
         }
         else
         {
             highp float var_c17b7 = 1.0 - var_84dc0;
             highp float var_e5afa = var_c17b7 * var_c17b7;
             highp float var_d59d7 = var_e5afa * var_e5afa;
-            var_0f441 = (1.0 - (var_d59d7 * var_d59d7)) * (IBLParameters.y - 1.0);
+            var_17782 = (1.0 - (var_d59d7 * var_d59d7)) * (IBLParameters.y - 1.0);
         }
-        int var_ae27f = int(LastSpecularIBLIdx.x);
-        highp vec3 var_67eb4 = mix(textureLod(s_SpecularIBLRecords, vec4(var_a56d9, float((var_ae27f + 2) % 3)), var_0f441).xyz, textureLod(s_SpecularIBLRecords, vec4(var_a56d9, float(var_ae27f)), var_0f441).xyz, vec3(IBLParameters.w));
-        highp vec3 var_99477;
-        if (PreExposureEnabled.x > 0.0)
+        int var_96b17 = int(LastSpecularIBLIdx.x);
+        highp vec3 var_5c105 = textureLod(s_SpecularIBLRecords, vec4(var_fa1fb, float(var_96b17)), var_17782).xyz;
+        highp vec3 var_39faf;
+        if (IBLParameters.w < 1.0)
         {
-            var_99477 = var_67eb4 * vec3(301.72412109375);
+            var_39faf = mix(textureLod(s_SpecularIBLRecords, vec4(var_fa1fb, float((var_96b17 + 2) % 3)), var_17782).xyz, var_5c105, vec3(IBLParameters.w));
         }
         else
         {
-            var_99477 = var_67eb4;
+            var_39faf = var_5c105;
+        }
+        highp vec3 var_99477;
+        if (PreExposureEnabled.x > 0.0)
+        {
+            var_99477 = var_39faf * vec3(301.72412109375);
+        }
+        else
+        {
+            var_99477 = var_39faf;
         }
         highp vec3 var_713f8 = (var_99477 * (((var_995a5 * var_995a5) * var_995a5) * IBLParameters.x)) * IBLParameters.z;
         highp vec3 var_da3af;

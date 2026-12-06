@@ -424,8 +424,7 @@ void main() {
     highp float var_08af3;
     highp float var_5431f;
     func_46bbf(var_5431f, var_08af3, var_de0d6, var_bd3b6, var_d2ce2);
-    highp vec4 var_7cd00 = vec4(BlockLightColor.xyz, 0.0);
-    highp vec4 var_73c41 = var_7cd00;
+    highp vec4 var_a9d56 = BlockLightColor;
     highp vec4 var_d93e5 = vec4(var_840a2.xyz, var_840a2.w);
     highp vec4 var_33385 = vec4(0.0);
     var_d93e5.x = var_840a2.x;
@@ -461,19 +460,18 @@ void main() {
     highp vec2 var_fd2cd = var_7ed87.xy - var_82203.xy;
     var_33385.z = var_fd2cd.x;
     var_33385.w = var_fd2cd.y;
-    highp vec3 var_d13a4 = var_7cd00.xyz;
-    highp vec3 var_ec82b = var_d13a4;
-    highp vec3 var_eb137;
-    if ((((var_ec82b.x + var_ec82b.y) + var_ec82b.z) < 9.9999997473787516355514526367188e-05) && (TileLightIntensity.x > 9.9999997473787516355514526367188e-05))
+    highp vec3 var_f88c4 = BlockLightColor.xyz;
+    highp vec3 var_e61b8;
+    if ((((var_f88c4.x + var_f88c4.y) + var_f88c4.z) < 9.9999997473787516355514526367188e-05) && (TileLightIntensity.x > 9.9999997473787516355514526367188e-05))
     {
         highp float var_c1e8f = TileLightIntensity.x * TileLightIntensity.x;
-        var_eb137 = clamp(vec3(var_c1e8f, var_c1e8f * ((((var_c1e8f * 0.60000002384185791015625) + 0.4000000059604644775390625) * 0.60000002384185791015625) + 0.4000000059604644775390625), var_c1e8f * (((var_c1e8f * var_c1e8f) * 0.60000002384185791015625) + 0.4000000059604644775390625)), vec3(0.0), vec3(1.0));
+        var_e61b8 = clamp(vec3(var_c1e8f, var_c1e8f * ((((var_c1e8f * 0.60000002384185791015625) + 0.4000000059604644775390625) * 0.60000002384185791015625) + 0.4000000059604644775390625), var_c1e8f * (((var_c1e8f * var_c1e8f) * 0.60000002384185791015625) + 0.4000000059604644775390625)), vec3(0.0), vec3(1.0));
     }
     else
     {
-        var_eb137 = var_d13a4;
+        var_e61b8 = BlockLightColor.xyz;
     }
-    highp vec3 var_8f0e5 = var_eb137 * vec3(0.16666667163372039794921875);
+    highp vec3 var_8f0e5 = var_e61b8 * vec3(0.16666667163372039794921875);
     highp vec4 var_f46ce = vec4(var_8f0e5, 0.0039215688593685626983642578125);
     highp vec2 var_8a7dd = max(var_f46ce.xy, var_f46ce.zw);
     highp float var_a7109 = ceil(clamp(max(var_8a7dd.x, var_8a7dd.y), 0.0, 1.0) * 255.0) * 0.0039215688593685626983642578125;
@@ -488,7 +486,7 @@ void main() {
     ivec3 var_f1fb7 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
     ivec3 var_6364f = abs(var_f1fb7);
     uvec2 var_5909e = uvec2(uint(clamp(var_08af3, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_de0d6, 0.0, 1.0) * 255.0) & 255u);
-    bgfx_FragData0 = uvec4((var_5909e.x << 8u) | var_5909e.y, var_a74c0.x, var_a74c0.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_73c41.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_6364f.x + var_6364f.z) | uint((var_6364f.y + var_6364f.z) << 1)) | uint(int(any(equal(vec3(var_f1fb7), vec3(-1.0)))) << 2)) & 7u) << uint(9)));
+    bgfx_FragData0 = uvec4((var_5909e.x << 8u) | var_5909e.y, var_a74c0.x, var_a74c0.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_a9d56.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_6364f.x + var_6364f.z) | uint((var_6364f.y + var_6364f.z) << 1)) | uint(int(any(equal(vec3(var_f1fb7), vec3(-1.0)))) << 2)) & 7u) << uint(9)));
     bgfx_FragData1 = var_d93e5;
     bgfx_FragData2 = var_33385;
 }
