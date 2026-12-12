@@ -133,9 +133,9 @@ struct LightData {
 
 int var_e7b23;
 #endif
-float var_ed2b7;
+float var_122ce;
 #ifdef POINT_LIGHT_SHADING__ON
-layout(binding = 16, std430) buffer s_zLights { Light zLights[]; } var_232b7;
+layout(binding = 16, std430) buffer s_zLights { Light zLights[]; } var_6e8ab;
 layout(binding = 15, std430) buffer s_zLightLookupArray { LightData zLightLookupArray[]; } var_d7f5e;
 #endif
 uniform highp mat4 CascadesShadowProj[8];
@@ -231,13 +231,14 @@ void func_3785d(inout highp float arg_63999, inout highp vec2 arg_df074) {
         return;
     }
 }
-void func_0b88d(inout highp vec3 arg_3a8bb, inout highp float arg_13db0, inout highp vec4 arg_f7c69, inout highp float arg_7a26d) {
+void func_feb11(inout highp vec3 arg_3a8bb, inout highp float arg_13db0, inout highp vec4 arg_f7c69, inout highp float arg_7a26d) {
     highp vec4 loc_0024a = PlayerShadowProj * vec4(arg_3a8bb, 1.0);
     highp float loc_fcb6d = clamp(arg_13db0, arg_f7c69.x, 1.0);
     loc_0024a.z -= (CascadesParameters[0].y + (CascadesParameters[0].z * (sqrt(1.0 - (loc_fcb6d * loc_fcb6d)) / loc_fcb6d)));
     loc_0024a.z = min(loc_0024a.z, 1.0);
-    int loc_ec55d = (QuantizationParameters.x != 0.0) ? 1 : 2;
-    int loc_ed2e2 = loc_ec55d / 2;
+    bool loc_48c34 = QuantizationParameters.x != 0.0;
+    int loc_c767c = loc_48c34 ? 1 : 2;
+    int loc_8e71e = loc_48c34 ? 0 : 1;
     highp vec2 loc_a2590 = ((loc_0024a.xy * 0.5) + vec2(0.5)) * FirstPersonPlayerShadowsEnabledAndResolutionAndFilterWidthAndTextureDimensions.y;
     loc_a2590.y += (1.0 - FirstPersonPlayerShadowsEnabledAndResolutionAndFilterWidthAndTextureDimensions.y);
     loc_0024a.z = (loc_0024a.z * 0.5) + 0.5;
@@ -280,13 +281,13 @@ void func_0b88d(inout highp vec3 arg_3a8bb, inout highp float arg_13db0, inout h
     highp float loc_9af5f;
     loc_9af5f = 0.0;
     highp float loc_72f9e;
-    for (int loc_467f0 = 0; loc_467f0 < loc_ec55d; loc_9af5f = loc_72f9e, loc_467f0++)
+    for (int loc_467f0 = 0; loc_467f0 < loc_c767c; loc_9af5f = loc_72f9e, loc_467f0++)
     {
         loc_72f9e = loc_9af5f;
         highp float loc_8daf8;
-        for (int loc_02668 = 0; loc_02668 < loc_ec55d; loc_72f9e = loc_8daf8, loc_02668++)
+        for (int loc_02668 = 0; loc_02668 < loc_c767c; loc_72f9e = loc_8daf8, loc_02668++)
         {
-            highp vec2 loc_6d158 = loc_a2590 + ((vec2(float(loc_02668 - loc_ed2e2) + 0.5, float(loc_467f0 - loc_ed2e2) + 0.5) * FirstPersonPlayerShadowsEnabledAndResolutionAndFilterWidthAndTextureDimensions.z) * FirstPersonPlayerShadowsEnabledAndResolutionAndFilterWidthAndTextureDimensions.y);
+            highp vec2 loc_6d158 = loc_a2590 + ((vec2(float(loc_02668 - loc_8e71e) + 0.5, float(loc_467f0 - loc_8e71e) + 0.5) * FirstPersonPlayerShadowsEnabledAndResolutionAndFilterWidthAndTextureDimensions.z) * FirstPersonPlayerShadowsEnabledAndResolutionAndFilterWidthAndTextureDimensions.y);
             highp vec3 loc_f4800 = vec3(loc_6d158.x, loc_6d158.y, loc_51c21);
             if (QuantizationParameters.x != 0.0)
             {
@@ -300,9 +301,9 @@ void func_0b88d(inout highp vec3 arg_3a8bb, inout highp float arg_13db0, inout h
             }
         }
     }
-    arg_7a26d = loc_9af5f / float(loc_ec55d * loc_ec55d);
+    arg_7a26d = loc_9af5f / float(loc_c767c * loc_c767c);
 }
-void func_69e0d(inout highp float arg_4edfb, inout highp vec3 arg_8685c, inout highp vec3 arg_488fe, inout highp vec3 arg_adf73, inout highp vec3 arg_c100b, inout highp vec3 arg_ae81a, inout highp vec3 arg_c7286, inout highp vec2 arg_3e2b4) {
+void func_3cbcf(inout highp float arg_4edfb, inout highp vec3 arg_8685c, inout highp vec3 arg_488fe, inout highp vec3 arg_adf73, inout highp vec3 arg_c100b, inout highp vec3 arg_ae81a, inout highp vec3 arg_2e152, inout highp vec3 arg_98874, inout highp vec2 arg_3e2b4) {
     bool loc_10906 = DirectionalLightSkyLightHeuristicToggles.x != 0.0;
     bool loc_7c329;
     if (loc_10906)
@@ -416,7 +417,7 @@ void func_69e0d(inout highp float arg_4edfb, inout highp vec3 arg_8685c, inout h
         {
             highp vec4 loc_a39dc = NdLFloor;
             highp float loc_80bb3;
-            func_0b88d(loc_28854, loc_05e4d, loc_a39dc, loc_80bb3);
+            func_feb11(loc_28854, loc_05e4d, loc_a39dc, loc_80bb3);
             loc_55d77 = loc_80bb3;
         }
         else
@@ -500,18 +501,18 @@ void func_69e0d(inout highp float arg_4edfb, inout highp vec3 arg_8685c, inout h
     {
         loc_ec2b3 = 1.0;
     }
-    highp vec3 loc_d841a = normalize((u_view * DirectionalLightSourceWorldSpaceDirection).xyz);
+    highp vec3 loc_c4aa6 = normalize((u_view * DirectionalLightSourceWorldSpaceDirection).xyz);
     highp vec4 loc_4e86d = DirectionalLightSourceDiffuseColorAndIlluminance;
-    highp float loc_3be74 = max(dot(arg_488fe, loc_d841a), 0.0);
-    highp float loc_16d6e = max(dot(arg_488fe, arg_c7286), 0.0);
-    highp vec3 loc_77b0a = normalize(loc_d841a + arg_c7286);
+    highp float loc_3be74 = max(dot(arg_488fe, loc_c4aa6), 0.0);
+    highp float loc_16d6e = max(dot(arg_488fe, arg_2e152), 0.0);
+    highp vec3 loc_2e87d = normalize(loc_c4aa6 - arg_98874);
     highp float loc_3edd2 = max(arg_3e2b4.x, 0.0500000007450580596923828125);
     highp float loc_009bf = loc_3edd2 * loc_3edd2;
     highp float loc_49fe9 = loc_009bf * loc_009bf;
-    highp float loc_206e3 = max(dot(arg_488fe, loc_77b0a), 0.0);
+    highp float loc_206e3 = max(dot(arg_488fe, loc_2e87d), 0.0);
     highp float loc_77d95 = (((loc_49fe9 - 1.0) * loc_206e3) * loc_206e3) + 1.0;
     highp float loc_9fec4 = loc_009bf * 0.5;
-    highp float loc_7fbf1 = clamp(1.0 - max(dot(arg_c7286, loc_77b0a), 0.0), 0.0, 1.0);
+    highp float loc_7fbf1 = clamp(1.0 - max(dot(arg_2e152, loc_2e87d), 0.0), 0.0, 1.0);
     highp float loc_fb0dd = loc_7fbf1 * loc_7fbf1;
     arg_8685c = (((((((vec3(0.0199999995529651641845703125) + (vec3(0.980000019073486328125) * ((loc_fb0dd * loc_fb0dd) * loc_7fbf1))) * (loc_49fe9 / ((loc_77d95 * loc_77d95) * 3.1415927410125732421875))) * ((loc_16d6e / (((loc_16d6e * (1.0 - loc_9fec4)) + loc_9fec4) + 9.9999997473787516355514526367188e-05)) * (loc_3be74 / (((loc_3be74 * (1.0 - loc_9fec4)) + loc_9fec4) + 9.9999997473787516355514526367188e-05)))) / vec3(((4.0 * loc_3be74) * loc_16d6e) + 9.9999997473787516355514526367188e-05)) * loc_3be74) * loc_ec2b3) * (((DirectionalLightSourceDiffuseColorAndIlluminance.xyz * loc_4e86d.w) * 1.0) * DirectionalLightToggleAndMaxCascadesPerLightAndGPUBlockLightingEnabled.x)) * DiffuseSpecularEmissiveAmbientTermToggles.y;
 }
@@ -607,7 +608,7 @@ void func_4e8d4(inout int arg_7070b, inout highp float arg_9499a, inout highp ve
         arg_9499a = 0.0;
         return;
     }
-    highp vec3 loc_8868e = arg_aee55 - var_232b7.zLights[arg_7070b].position.xyz;
+    highp vec3 loc_8868e = arg_aee55 - var_6e8ab.zLights[arg_7070b].position.xyz;
     highp vec3 loc_8a9f7 = loc_8868e;
     highp vec3 loc_7c88a = abs(loc_8868e);
     bool loc_ab77c = loc_7c88a.x >= loc_7c88a.y;
@@ -638,11 +639,11 @@ void func_4e8d4(inout int arg_7070b, inout highp float arg_9499a, inout highp ve
         }
         loc_f3fad = loc_1358b;
     }
-    highp vec4 loc_332aa = var_232b7.zLights[arg_7070b].shadowFaceUV0;
+    highp vec4 loc_332aa = var_6e8ab.zLights[arg_7070b].shadowFaceUV0;
     highp vec3 loc_a2a55;
     if (loc_f3fad == 1)
     {
-        loc_332aa = var_232b7.zLights[arg_7070b].shadowFaceUV1;
+        loc_332aa = var_6e8ab.zLights[arg_7070b].shadowFaceUV1;
         loc_a2a55 = vec3(-loc_8a9f7.z, loc_8a9f7.y, loc_8a9f7.x);
     }
     else
@@ -650,7 +651,7 @@ void func_4e8d4(inout int arg_7070b, inout highp float arg_9499a, inout highp ve
         highp vec3 loc_a4212;
         if (loc_f3fad == 2)
         {
-            loc_332aa = var_232b7.zLights[arg_7070b].shadowFaceUV2;
+            loc_332aa = var_6e8ab.zLights[arg_7070b].shadowFaceUV2;
             loc_a4212 = vec3(-loc_8a9f7.x, -loc_8a9f7.z, -loc_8a9f7.y);
         }
         else
@@ -658,7 +659,7 @@ void func_4e8d4(inout int arg_7070b, inout highp float arg_9499a, inout highp ve
             highp vec3 loc_38505;
             if (loc_f3fad == 3)
             {
-                loc_332aa = var_232b7.zLights[arg_7070b].shadowFaceUV3;
+                loc_332aa = var_6e8ab.zLights[arg_7070b].shadowFaceUV3;
                 loc_38505 = vec3(-loc_8a9f7.x, loc_8a9f7.z, loc_8a9f7.y);
             }
             else
@@ -666,7 +667,7 @@ void func_4e8d4(inout int arg_7070b, inout highp float arg_9499a, inout highp ve
                 highp vec3 loc_fd3cf;
                 if (loc_f3fad == 4)
                 {
-                    loc_332aa = var_232b7.zLights[arg_7070b].shadowFaceUV4;
+                    loc_332aa = var_6e8ab.zLights[arg_7070b].shadowFaceUV4;
                     loc_fd3cf = vec3(-loc_8a9f7.x, loc_8a9f7.y, -loc_8a9f7.z);
                 }
                 else
@@ -674,7 +675,7 @@ void func_4e8d4(inout int arg_7070b, inout highp float arg_9499a, inout highp ve
                     highp vec3 loc_0c356;
                     if (loc_f3fad == 5)
                     {
-                        loc_332aa = var_232b7.zLights[arg_7070b].shadowFaceUV5;
+                        loc_332aa = var_6e8ab.zLights[arg_7070b].shadowFaceUV5;
                         loc_0c356 = vec3(loc_8a9f7.x, loc_8a9f7.y, loc_8a9f7.z);
                     }
                     else
@@ -732,7 +733,7 @@ void func_dfb45(inout int arg_2f306, inout highp float arg_43b7a, inout highp ve
         arg_0a2b9 = vec3(0.0);
         return;
     }
-    highp vec3 loc_8dfd7 = var_232b7.zLights[arg_2f306].position.xyz - arg_29ac4;
+    highp vec3 loc_8dfd7 = var_6e8ab.zLights[arg_2f306].position.xyz - arg_29ac4;
     highp vec3 loc_8cb9b = loc_8dfd7;
     highp float loc_16a27;
     if (ManhattanDistAttenuationEnabled.x > 0.0)
@@ -744,7 +745,7 @@ void func_dfb45(inout int arg_2f306, inout highp float arg_43b7a, inout highp ve
     {
         loc_16a27 = dot(loc_8dfd7, loc_8dfd7);
     }
-    if (loc_16a27 >= (var_232b7.zLights[arg_2f306].position.w * var_232b7.zLights[arg_2f306].position.w))
+    if (loc_16a27 >= (var_6e8ab.zLights[arg_2f306].position.w * var_6e8ab.zLights[arg_2f306].position.w))
     {
         arg_43b7a = 1.0;
         arg_0a2b9 = vec3(0.0);
@@ -761,7 +762,7 @@ void func_dfb45(inout int arg_2f306, inout highp float arg_43b7a, inout highp ve
     {
         loc_a011d = 1.0;
     }
-    highp float loc_4c5a5 = loc_16a27 / ((var_232b7.zLights[arg_2f306].position.w * var_232b7.zLights[arg_2f306].position.w) + 9.9999997473787516355514526367188e-05);
+    highp float loc_4c5a5 = loc_16a27 / ((var_6e8ab.zLights[arg_2f306].position.w * var_6e8ab.zLights[arg_2f306].position.w) + 9.9999997473787516355514526367188e-05);
     highp float loc_ef515 = clamp(1.0 - (loc_4c5a5 * loc_4c5a5), 0.0, 1.0);
     highp float loc_5f09f = (1.0 / max(loc_16a27, 0.100000001490116119384765625)) * (loc_ef515 * loc_ef515);
     highp float loc_ae18a;
@@ -774,9 +775,9 @@ void func_dfb45(inout int arg_2f306, inout highp float arg_43b7a, inout highp ve
         loc_ae18a = loc_5f09f;
     }
     arg_43b7a = loc_a011d;
-    arg_0a2b9 = (var_232b7.zLights[arg_2f306].color.xyz * var_232b7.zLights[arg_2f306].color.w) * loc_ae18a;
+    arg_0a2b9 = (var_6e8ab.zLights[arg_2f306].color.xyz * var_6e8ab.zLights[arg_2f306].color.w) * loc_ae18a;
 }
-void func_1cb59(inout highp vec3 arg_33c3b, inout highp vec3 arg_534d1, inout highp vec3 arg_c2c08, inout highp vec3 arg_81f79, inout highp vec2 arg_92c2f, inout highp vec3 arg_f6a53, inout highp vec3 arg_4f9dc, inout highp vec3 arg_8bccf) {
+void func_8bf36(inout highp vec3 arg_33c3b, inout highp vec3 arg_534d1, inout highp vec3 arg_c2c08, inout highp vec3 arg_21cfa, inout highp vec3 arg_93eb2, inout highp vec2 arg_92c2f, inout highp vec3 arg_f6a53, inout highp vec3 arg_4f9dc, inout highp vec3 arg_8bccf) {
     bool loc_a0bb1;
     int loc_79315;
     int loc_822f5;
@@ -796,17 +797,17 @@ void func_1cb59(inout highp vec3 arg_33c3b, inout highp vec3 arg_534d1, inout hi
         {
             break;
         }
-        highp vec3 loc_82c7f = normalize((u_view * vec4(var_232b7.zLights[loc_f153e].position.xyz, 1.0)).xyz - arg_33c3b);
-        highp float loc_7df00 = max(dot(arg_c2c08, loc_82c7f), 0.0);
-        highp float loc_06773 = max(dot(arg_c2c08, arg_81f79), 0.0);
-        highp vec3 loc_a125f = normalize(loc_82c7f + arg_81f79);
+        highp vec3 loc_0df9b = normalize((u_view * vec4(var_6e8ab.zLights[loc_f153e].position.xyz, 1.0)).xyz - arg_33c3b);
+        highp float loc_7df00 = max(dot(arg_c2c08, loc_0df9b), 0.0);
+        highp float loc_06773 = max(dot(arg_c2c08, arg_21cfa), 0.0);
+        highp vec3 loc_4b95b = normalize(loc_0df9b - arg_93eb2);
         highp float loc_69c3d = max(arg_92c2f.x, 0.0500000007450580596923828125);
         highp float loc_a68f1 = loc_69c3d * loc_69c3d;
         highp float loc_64c35 = loc_a68f1 * loc_a68f1;
-        highp float loc_cd10e = max(dot(arg_c2c08, loc_a125f), 0.0);
+        highp float loc_cd10e = max(dot(arg_c2c08, loc_4b95b), 0.0);
         highp float loc_76800 = (((loc_64c35 - 1.0) * loc_cd10e) * loc_cd10e) + 1.0;
         highp float loc_92cc2 = loc_a68f1 * 0.5;
-        highp float loc_c4df4 = clamp(1.0 - max(dot(arg_81f79, loc_a125f), 0.0), 0.0, 1.0);
+        highp float loc_c4df4 = clamp(1.0 - max(dot(arg_21cfa, loc_4b95b), 0.0), 0.0, 1.0);
         highp float loc_ab7db = loc_c4df4 * loc_c4df4;
         highp vec3 loc_e0cda;
         highp float loc_b342e;
@@ -815,24 +816,24 @@ void func_1cb59(inout highp vec3 arg_33c3b, inout highp vec3 arg_534d1, inout hi
     }
     arg_534d1 = loc_95dc0;
 }
-void func_72bfd(inout highp vec3 arg_4b291, inout highp vec3 arg_f72e9, inout highp vec3 arg_b40e7, inout highp vec3 arg_4225e, inout highp vec3 arg_4f097, inout highp vec3 arg_9ffae, inout highp vec3 arg_93b0c, inout highp vec2 arg_8115d, inout highp vec3 arg_407d2) {
-    if (!(DirectionalShadowModeAndCloudShadowToggleAndPointLightToggle.z != 0.0))
+void func_0b4ea(inout highp vec3 arg_4b291, inout highp vec3 arg_f72e9, inout highp vec3 arg_b40e7, inout highp vec3 arg_a58b3, inout highp vec3 arg_c3193, inout highp vec3 arg_9c598, inout highp vec3 arg_f2691, inout highp vec3 arg_89e06, inout highp vec2 arg_b9d34, inout highp vec3 arg_550f7) {
+    if (DirectionalShadowModeAndCloudShadowToggleAndPointLightToggle.z == 0.0)
     {
         arg_4b291 = arg_f72e9;
         return;
     }
-    highp vec3 loc_2eb4f;
+    highp vec3 loc_fe12e;
     if (int(QuantizationParameters.y) > 0)
     {
-        loc_2eb4f = arg_b40e7;
+        loc_fe12e = arg_b40e7;
     }
     else
     {
-        loc_2eb4f = arg_4225e;
+        loc_fe12e = arg_a58b3;
     }
-    highp vec3 loc_7a844;
-    func_1cb59(arg_4f097, loc_7a844, arg_9ffae, arg_93b0c, arg_8115d, arg_4225e, loc_2eb4f, arg_407d2);
-    arg_4b291 = arg_f72e9 + (loc_7a844 * (1.0 - PointLightPreCalcValuesAndAmbientScalar.w));
+    highp vec3 loc_55eb3;
+    func_8bf36(arg_c3193, loc_55eb3, arg_9c598, arg_f2691, arg_89e06, arg_b9d34, arg_a58b3, loc_fe12e, arg_550f7);
+    arg_4b291 = arg_f72e9 + (loc_55eb3 * (1.0 - PointLightPreCalcValuesAndAmbientScalar.w));
 }
 #endif
 void func_4efb5(inout highp float arg_592e1, inout highp float arg_38961) {
@@ -896,7 +897,7 @@ void main() {
     highp vec3 var_5b2ee = normalize(round(normalize((u_invView * vec4(normalize(cross(normalize(dFdx(var_c6246)), normalize(dFdy(var_c6246)))), 0.0)).xyz) / vec3(QuantizationPrecisionRoundingParameters.x)) * QuantizationPrecisionRoundingParameters.x);
     highp vec3 var_05eaf = vec3(QuantizationParameters.z * 0.5) - mod(var_3510f, vec3(QuantizationParameters.z));
 #ifdef POINT_LIGHT_SHADING__ON
-    highp vec3 var_85d40 = (var_3510f + (var_05eaf - (var_5b2ee * dot(var_05eaf, var_5b2ee)))) + WorldOrigin.xyz;
+    highp vec3 var_2d644 = (var_3510f + (var_05eaf - (var_5b2ee * dot(var_05eaf, var_5b2ee)))) + WorldOrigin.xyz;
 #endif
     highp vec2 var_745cb = var_99c96.xy;
     highp vec3 var_81f2d = vec3(var_99c96.xy, (1.0 - abs(var_745cb.x)) - abs(var_745cb.y));
@@ -911,21 +912,18 @@ void main() {
     }
     var_81f2d.x = var_46b19.x;
     var_81f2d.y = var_46b19.y;
-    highp vec3 var_ee319 = normalize(normalize(var_81f2d));
-    highp vec3 var_d9513 = normalize((u_view * vec4(var_ee319, 0.0)).xyz);
+    highp vec3 var_a477d = normalize(normalize(var_81f2d));
+    highp vec3 var_e3ab1 = normalize((u_view * vec4(var_a477d, 0.0)).xyz);
     uvec4 var_860fd = texelFetch(s_EmissiveAmbientLinearRoughness, ivec2(vec2(textureSize(s_EmissiveAmbientLinearRoughness, 0)) * v_texcoord0.xy), 0);
-    uvec4 var_a0fc9 = var_860fd;
-    uint var_4b676 = var_a0fc9.x & 65535u;
-    uvec2 var_49e6b = uvec2(var_4b676 >> 8u, var_4b676 & 255u);
-    highp vec2 var_4dee4 = vec2(float(var_49e6b.x), float(var_49e6b.y)) * vec2(0.0039215688593685626983642578125);
+    uvec4 var_f7958 = var_860fd;
+    uvec2 var_13a29 = uvec2((var_f7958.x & 65535u) >> 8u, var_f7958.x & 255u);
+    highp vec2 var_3b770 = vec2(float(var_13a29.x), float(var_13a29.y)) * vec2(0.0039215688593685626983642578125);
     uvec4 var_3dc0d = var_860fd;
-    highp float var_84584 = float(var_3dc0d.w & 255u);
-    highp float var_c495d = var_84584 * 0.0039215688593685626983642578125;
-    uvec2 var_c02ad = var_860fd.yz;
-    uint var_39af7 = var_c02ad.x & 65535u;
-    uint var_32bfc = var_c02ad.y & 65535u;
-    highp vec4 var_dbadb = vec4(uvec4(var_39af7 >> 8u, var_39af7 & 255u, var_32bfc >> 8u, var_32bfc & 255u)) * vec4(0.0039215688593685626983642578125);
-    highp vec4 var_c397f = var_dbadb;
+    highp float var_5e7ce = float(var_3dc0d.w & 255u);
+    highp float var_a1111 = var_5e7ce * 0.0039215688593685626983642578125;
+    uvec2 var_589e5 = var_860fd.yz;
+    highp vec4 var_e9abc = vec4(uvec4((var_589e5.x & 65535u) >> 8u, var_589e5.x & 255u, (var_589e5.y & 65535u) >> 8u, var_589e5.y & 255u)) * vec4(0.0039215688593685626983642578125);
+    highp vec4 var_6352d = var_e9abc;
     highp float var_d7433;
     if (var_b8e9f == 1.0)
     {
@@ -936,42 +934,43 @@ void main() {
     }
     else
     {
-        var_d7433 = var_c495d;
+        var_d7433 = var_a1111;
     }
-    highp vec3 var_cf6e2 = (u_invView * vec4(var_20845.xyz, 1.0)).xyz;
-    highp vec3 var_67861 = var_20845.xyz;
-    highp vec3 var_614bf = -(var_67861 / vec3(length(var_67861) + 9.9999997473787516355514526367188e-05));
-    highp vec3 var_cbd15 = var_67861;
-    highp vec3 var_cfdac;
+    highp vec3 var_e4e00 = (u_invView * vec4(var_20845.xyz, 1.0)).xyz;
+    highp vec3 var_84bf4 = var_20845.xyz;
+    highp vec3 var_4871b = var_84bf4 / vec3(length(var_84bf4) + 9.9999997473787516355514526367188e-05);
+    highp vec3 var_01964 = -var_4871b;
+    highp vec3 var_75ef8 = var_84bf4;
+    highp vec3 var_ad49c;
     if (int(QuantizationParameters.y) > 0)
     {
 #ifdef POINT_LIGHT_SHADING__OFF
-        var_cfdac = (var_3510f + (var_05eaf - (var_5b2ee * dot(var_05eaf, var_5b2ee)))) + WorldOrigin.xyz;
+        var_ad49c = (var_3510f + (var_05eaf - (var_5b2ee * dot(var_05eaf, var_5b2ee)))) + WorldOrigin.xyz;
 #endif
 #ifdef POINT_LIGHT_SHADING__ON
-        var_cfdac = var_85d40;
+        var_ad49c = var_2d644;
 #endif
     }
     else
     {
-        var_cfdac = var_cf6e2;
+        var_ad49c = var_e4e00;
     }
-    highp vec3 var_ea1f5;
-    func_69e0d(var_c495d, var_ea1f5, var_d9513, var_cfdac, var_ee319, var_cbd15, var_614bf, var_4dee4);
+    highp vec3 var_03883;
+    func_3cbcf(var_a1111, var_03883, var_e3ab1, var_ad49c, var_a477d, var_75ef8, var_01964, var_4871b, var_3b770);
 #ifdef POINT_LIGHT_SHADING__ON
-    highp vec3 var_20622;
-    func_72bfd(var_20622, var_ea1f5, var_85d40, var_cf6e2, var_67861, var_d9513, var_614bf, var_4dee4, var_ee319);
+    highp vec3 var_6f767;
+    func_0b4ea(var_6f767, var_03883, var_2d644, var_e4e00, var_84bf4, var_e3ab1, var_01964, var_4871b, var_3b770, var_a477d);
 #endif
-    highp float var_5ca3a = clamp(((var_84584 * 0.062745101749897003173828125) - IBLSkyFadeParameters.y) / max(IBLSkyFadeParameters.x - IBLSkyFadeParameters.y, 1.0), 0.0, 1.0);
-    highp float var_eceb3 = clamp(1.0 - max(dot(var_614bf, var_d9513), 0.0), 0.0, 1.0);
-    highp float var_355e0 = var_eceb3 * var_eceb3;
-    highp vec4 var_4df05 = SkyAmbientLightColorIntensity;
-    highp float var_dcfc5 = var_c495d * var_c495d;
-    highp float var_9aa0f = dot(var_614bf, var_d9513);
+    highp float var_606eb = clamp(((var_5e7ce * 0.062745101749897003173828125) - IBLSkyFadeParameters.y) / max(IBLSkyFadeParameters.x - IBLSkyFadeParameters.y, 1.0), 0.0, 1.0);
+    highp float var_e6961 = clamp(1.0 - max(dot(var_01964, var_e3ab1), 0.0), 0.0, 1.0);
+    highp float var_9e354 = var_e6961 * var_e6961;
+    highp vec4 var_d09ae = SkyAmbientLightColorIntensity;
+    highp float var_74e91 = var_5e7ce * var_5e7ce;
+    highp float var_9aa0f = dot(var_01964, var_e3ab1);
     highp float var_724a1;
     func_4efb5(var_9aa0f, var_724a1);
-    highp float var_62288 = 1.0 - var_724a1;
-    highp vec3 var_6d83f = normalize(var_cf6e2 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz);
+    highp float var_0d56f = 1.0 - var_724a1;
+    highp vec3 var_6d83f = normalize(var_e4e00 - (u_invView * vec4(0.0, 0.0, 0.0, 1.0)).xyz);
     bool var_9b186 = AtmosphericScatteringToggles.y != 0.0;
     bool var_2b2d2;
     if (var_9b186)
@@ -1005,7 +1004,7 @@ void main() {
     highp float var_bdb1d;
     if (AtmosphericScatteringToggles.x != 0.0)
     {
-        highp float var_79b3e = clamp((((length(var_67861) / FogAndDistanceControl.z) + RenderChunkFogAlpha.x) - FogAndDistanceControl.x) * FogAndDistanceControl.y, 0.0, 1.0);
+        highp float var_79b3e = clamp((((length(var_84bf4) / FogAndDistanceControl.z) + RenderChunkFogAlpha.x) - FogAndDistanceControl.x) * FogAndDistanceControl.y, 0.0, 1.0);
         highp vec3 var_138a7;
         if (var_79b3e > 0.0)
         {
@@ -1054,13 +1053,13 @@ void main() {
         var_bdb1d = 0.0;
         var_1bb57 = vec3(0.0);
     }
-    highp vec4 var_bc520 = vec4(var_1bb57, var_bdb1d);
-    highp vec4 var_bace2 = var_bc520;
+    highp vec4 var_f873c = vec4(var_1bb57, var_bdb1d);
+    highp vec4 var_f12cf = var_f873c;
 #ifdef POINT_LIGHT_SHADING__OFF
-    highp vec3 var_d6160 = mix(((((vec3(0.0199999995529651641845703125) + (vec3(0.980000019073486328125) * ((var_355e0 * var_355e0) * var_eceb3))) * (1.0 - (((var_5ca3a * var_5ca3a) * var_5ca3a) * IBLParameters.x))) * max((vec4((var_dbadb.xyz * var_c397f.w) * 6.0, var_ed2b7).xyz * BlockBaseAmbientLightColorIntensity.w) + ((SkyAmbientLightColorIntensity.xyz * mix((var_dcfc5 * var_dcfc5) * var_c495d, (var_c495d * var_c495d) * var_c495d, CameraLightIntensity.y)) * var_4df05.w), AmbientLightParams.xyz * AmbientLightParams.w)) + var_ea1f5) + (((mix(vec3(0.0), vec3(0.0), vec3(EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.y)) * DiffuseSpecularEmissiveAmbientTermToggles.z) * vec3(var_4dee4.y)) * EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.x), var_bc520.xyz * var_62288, vec3(var_bace2.w));
+    highp vec3 var_7ffdc = mix(((((vec3(0.0199999995529651641845703125) + (vec3(0.980000019073486328125) * ((var_9e354 * var_9e354) * var_e6961))) * (1.0 - (((var_606eb * var_606eb) * var_606eb) * IBLParameters.x))) * max((vec4((var_e9abc.xyz * var_6352d.w) * 6.0, var_122ce).xyz * BlockBaseAmbientLightColorIntensity.w) + ((SkyAmbientLightColorIntensity.xyz * mix(9.2746860538839293042201461503282e-13 * ((var_74e91 * var_74e91) * var_5e7ce), 6.0308643412554374663159251213074e-08 * ((var_5e7ce * var_5e7ce) * var_5e7ce), CameraLightIntensity.y)) * var_d09ae.w), AmbientLightParams.xyz * AmbientLightParams.w)) + var_03883) + (((mix(vec3(0.0), vec3(0.0), vec3(EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.y)) * DiffuseSpecularEmissiveAmbientTermToggles.z) * vec3(var_3b770.y)) * EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.x), var_f873c.xyz * var_0d56f, vec3(var_f12cf.w));
 #endif
 #ifdef POINT_LIGHT_SHADING__ON
-    highp vec3 var_d6160 = mix(((((vec3(0.0199999995529651641845703125) + (vec3(0.980000019073486328125) * ((var_355e0 * var_355e0) * var_eceb3))) * (1.0 - (((var_5ca3a * var_5ca3a) * var_5ca3a) * IBLParameters.x))) * max((vec4((var_dbadb.xyz * var_c397f.w) * 6.0, var_ed2b7).xyz * BlockBaseAmbientLightColorIntensity.w) + ((SkyAmbientLightColorIntensity.xyz * mix((var_dcfc5 * var_dcfc5) * var_c495d, (var_c495d * var_c495d) * var_c495d, CameraLightIntensity.y)) * var_4df05.w), AmbientLightParams.xyz * AmbientLightParams.w)) + var_20622) + (((mix(vec3(0.0), vec3(0.0), vec3(EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.y)) * DiffuseSpecularEmissiveAmbientTermToggles.z) * vec3(var_4dee4.y)) * EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.x), var_bc520.xyz * var_62288, vec3(var_bace2.w));
+    highp vec3 var_7ffdc = mix(((((vec3(0.0199999995529651641845703125) + (vec3(0.980000019073486328125) * ((var_9e354 * var_9e354) * var_e6961))) * (1.0 - (((var_606eb * var_606eb) * var_606eb) * IBLParameters.x))) * max((vec4((var_e9abc.xyz * var_6352d.w) * 6.0, var_122ce).xyz * BlockBaseAmbientLightColorIntensity.w) + ((SkyAmbientLightColorIntensity.xyz * mix(9.2746860538839293042201461503282e-13 * ((var_74e91 * var_74e91) * var_5e7ce), 6.0308643412554374663159251213074e-08 * ((var_5e7ce * var_5e7ce) * var_5e7ce), CameraLightIntensity.y)) * var_d09ae.w), AmbientLightParams.xyz * AmbientLightParams.w)) + var_6f767) + (((mix(vec3(0.0), vec3(0.0), vec3(EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.y)) * DiffuseSpecularEmissiveAmbientTermToggles.z) * vec3(var_3b770.y)) * EmissiveMultiplierAndDesaturationAndCloudPCFAndContribution.x), var_f873c.xyz * var_0d56f, vec3(var_f12cf.w));
 #endif
     highp vec4 var_8532e;
     if (VolumeScatteringEnabledAndPointLightVolumetricsEnabled.x != 0.0)
@@ -1080,9 +1079,9 @@ void main() {
         var_8532e = vec4(0.0, 0.0, 0.0, 1.0);
     }
     highp vec4 var_38938 = var_8532e;
-    highp vec4 var_ce77f = vec4(var_8532e.xyz * var_62288, var_38938.w);
+    highp vec4 var_ce77f = vec4(var_8532e.xyz * var_0d56f, var_38938.w);
     highp vec4 var_756de = var_ce77f;
-    highp vec4 var_a7a9c = vec4(var_ce77f.xyz + (var_d6160 * var_756de.w), var_62288);
+    highp vec4 var_a7a9c = vec4(var_ce77f.xyz + (var_7ffdc * var_756de.w), var_0d56f);
     if (PreExposureEnabled.x > 0.0)
     {
         highp vec4 var_7c5bd = var_a7a9c;

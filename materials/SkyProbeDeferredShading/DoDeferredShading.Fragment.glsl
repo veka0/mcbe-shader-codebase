@@ -214,10 +214,9 @@ void main() {
     highp vec4 var_98bb3 = var_9666f / vec4(var_d799e);
     var_df846 = var_98bb3;
     highp vec4 var_bde9b = texture(s_ColorMetalnessSubsurface, v_texcoord0.xy);
-    uvec4 var_9fb04 = texelFetch(s_EmissiveAmbientLinearRoughness, ivec2(vec2(textureSize(s_EmissiveAmbientLinearRoughness, 0)) * v_texcoord0.xy), 0);
-    uint var_4b676 = var_9fb04.x & 65535u;
-    uvec2 var_49e6b = uvec2(var_4b676 >> 8u, var_4b676 & 255u);
-    highp vec2 var_3a5c6 = vec2(float(var_49e6b.x), float(var_49e6b.y)) * vec2(0.0039215688593685626983642578125);
+    uvec4 var_d51ca = texelFetch(s_EmissiveAmbientLinearRoughness, ivec2(vec2(textureSize(s_EmissiveAmbientLinearRoughness, 0)) * v_texcoord0.xy), 0);
+    uvec2 var_13a29 = uvec2((var_d51ca.x & 65535u) >> 8u, var_d51ca.x & 255u);
+    highp vec2 var_3a5c6 = vec2(float(var_13a29.x), float(var_13a29.y)) * vec2(0.0039215688593685626983642578125);
     highp vec3 var_900f6 = vec3(v_projPosition.xy, var_971b7);
     highp vec3 var_9e11a = var_bde9b.xyz;
     highp vec3 var_91423;

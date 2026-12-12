@@ -303,10 +303,9 @@ void main() {
     highp vec2 var_9828e = (floor(v_texcoord0.xy * ScreenSize.xy) + vec2(0.5)) * ScreenSize.zw;
     var_fcc9a.x = var_9828e.x;
     var_fcc9a.y = var_9828e.y;
-    uvec4 var_6dbc5 = texelFetch(s_GbufferRoughness, ivec2(vec2(textureSize(s_GbufferRoughness, 0)) * var_fcc9a.xy), 0);
-    uint var_4b676 = var_6dbc5.x & 65535u;
-    uvec2 var_e21cd = uvec2(var_4b676 >> 8u, var_4b676 & 255u);
-    highp vec2 var_92e53 = vec2(float(var_e21cd.x), var_ab8ec) * vec2(0.0039215688593685626983642578125);
+    uvec4 var_2e936 = texelFetch(s_GbufferRoughness, ivec2(vec2(textureSize(s_GbufferRoughness, 0)) * var_fcc9a.xy), 0);
+    uvec2 var_cf6c4 = uvec2((var_2e936.x & 65535u) >> 8u, var_2e936.x & 255u);
+    highp vec2 var_92e53 = vec2(float(var_cf6c4.x), var_ab8ec) * vec2(0.0039215688593685626983642578125);
     highp float var_a42ff = var_92e53.x;
     highp vec4 var_2c222;
     if (var_a42ff > SSRRoughnessCutoffParams.x)

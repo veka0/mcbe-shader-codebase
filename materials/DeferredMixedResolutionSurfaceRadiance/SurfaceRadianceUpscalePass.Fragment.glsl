@@ -252,10 +252,9 @@ void main() {
 #endif
     highp vec4 var_bde9b = texture(s_ColorMetalnessSubsurface, v_texcoord0.xy);
     uvec4 var_35377 = texelFetch(s_EmissiveAmbientLinearRoughness, ivec2(vec2(textureSize(s_EmissiveAmbientLinearRoughness, 0)) * v_texcoord0.xy), 0);
-    uvec4 var_a0fc9 = var_35377;
-    uint var_4b676 = var_a0fc9.x & 65535u;
-    uvec2 var_49e6b = uvec2(var_4b676 >> 8u, var_4b676 & 255u);
-    highp vec2 var_079f5 = vec2(float(var_49e6b.x), float(var_49e6b.y)) * vec2(0.0039215688593685626983642578125);
+    uvec4 var_f7958 = var_35377;
+    uvec2 var_13a29 = uvec2((var_f7958.x & 65535u) >> 8u, var_f7958.x & 255u);
+    highp vec2 var_079f5 = vec2(float(var_13a29.x), float(var_13a29.y)) * vec2(0.0039215688593685626983642578125);
     uvec4 var_067d4 = var_35377;
     highp float var_184e7;
     if (var_3533f == 1.0)

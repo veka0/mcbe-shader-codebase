@@ -140,16 +140,16 @@ void main() {
     var_53a7d[3] = vec4(i_data1.w, i_data2.w, i_data3.w, 1.0);
     vec4 var_9b079 = var_53a7d * vec4(a_position, 1.0);
 #endif
-    uvec2 var_b33a4 = uvec2(round(a_texcoord1 * 65535.0));
-    uvec2 var_5e4ed = var_b33a4;
-    uvec2 var_09f26 = (var_b33a4 >> uvec2(8u)) & uvec2(255u);
-    uvec2 var_d188a = var_b33a4 & uvec2(255u);
-    uvec2 var_021ab = var_09f26 & uvec2(254u);
+    uvec2 var_b7a14 = uvec2(round(a_texcoord1 * 65535.0));
+    uvec2 var_5e4ed = var_b7a14;
+    uvec2 var_0eb21 = var_b7a14 >> uvec2(8u);
+    uvec2 var_d188a = var_b7a14 & uvec2(255u);
+    uvec2 var_021ab = var_0eb21 & uvec2(254u);
     vec4 var_f1f3d = vec4(vec3(float(var_021ab.x), float(var_d188a.x), float(var_021ab.y)) * vec3(0.0039215688593685626983642578125), (a_normal.w * 0.5) + 0.5);
     vec4 var_22492 = var_f1f3d;
     v_bitangent = vec3(0.0);
     v_color0 = a_color0;
-    v_ditheringAndMaskTinting = vec2(notEqual((var_09f26 & uvec2(1u)), uvec2(0u)));
+    v_ditheringAndMaskTinting = vec2(notEqual((var_0eb21 & uvec2(1u)), uvec2(0u)));
     v_lightColor = (var_f1f3d.xyz * var_22492.w) * 6.0;
     v_lightmapUV = vec2(uvec2(var_5e4ed.y >> 4u, var_5e4ed.y) & uvec2(15u)) * vec2(0.066666670143604278564453125);
     v_normal = normalize((u_model[0] * vec4(a_normal.xyz, 0.0)).xyz);

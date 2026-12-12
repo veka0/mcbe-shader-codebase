@@ -81,7 +81,7 @@ struct GpuVolumeEntry {
 };
 
 layout(binding = 7, std430) buffer s_VoxelBuffer { VoxelNode VoxelBuffer[]; } var_0beb1;
-layout(binding = 6, std430) buffer s_GpuEntryBuffer { GpuVolumeEntry GpuEntryBuffer[]; } var_70434;
+layout(binding = 6, std430) buffer s_GpuEntryBuffer { GpuVolumeEntry GpuEntryBuffer[]; } var_52a9f;
 uniform highp mat4 u_invProj;
 uniform highp mat4 u_invView;
 uniform highp sampler2D s_Normal;
@@ -131,8 +131,8 @@ void main() {
     highp vec3 var_54f51 = ((u_invView * vec4(var_0959a.xyz, 1.0)).xyz - WorldOrigin.xyz) + (normalize(var_8e771) * 0.20000000298023223876953125);
     ivec4 var_57533 = ivec4(ivec3(floor(vec3(ivec3(floor(var_54f51))) * vec3(0.0625))), int(VolumeLayer.x));
     ivec4 var_ed134 = var_57533;
-    int var_b6453 = (var_ed134.x & 65535) | (var_ed134.y << 16);
-    int var_3146c = (var_ed134.z & 65535) | (var_ed134.w << 16);
+    int var_bfa09 = (var_ed134.x & 65535) | (var_ed134.y << 16);
+    int var_a3a0e = (var_ed134.z & 65535) | (var_ed134.w << 16);
     ivec4 var_22622 = var_57533;
     uint var_1a3f6 = uint(var_22622.x) * 1540483477u;
     uint var_ae8c8 = uint(var_22622.y) * 1540483477u;
@@ -142,15 +142,15 @@ void main() {
     uint var_7eea2 = (var_fc500 ^ (var_fc500 >> uint(13))) * 1540483477u;
     uint var_63731 = var_7eea2 ^ (var_7eea2 >> uint(15));
     uint var_8322c = (var_63731 ^ (var_63731 >> uint(16))) & 65535u;
-    uint var_28df8 = var_8322c | uint(var_8322c == 0u);
+    uint var_2098a = var_8322c | uint(var_8322c == 0u);
     uint var_6cfcb = uint(GpuEntryBufferCapacity.x);
     int var_51ba1;
-    uint var_38f07;
+    uint var_9d0a6;
     bool var_064aa;
     uint var_23e5d;
     var_23e5d = 0u;
     var_064aa = false;
-    var_38f07 = var_28df8 & (var_6cfcb - 1u);
+    var_9d0a6 = var_2098a & (var_6cfcb - 1u);
     var_51ba1 = 0;
     bool var_06f21;
     uint var_8736f;
@@ -161,26 +161,8 @@ void main() {
     {
         if (var_51ba1 < 8)
         {
-            uint var_93adf = uint(var_70434.GpuEntryBuffer[var_38f07].hash) & 65535u;
-            bool var_1ceed = var_93adf == var_28df8;
-            bool var_bd56d;
-            if (var_1ceed)
-            {
-                var_bd56d = var_70434.GpuEntryBuffer[var_38f07].packed_xy == var_b6453;
-            }
-            else
-            {
-                var_bd56d = var_1ceed;
-            }
-            bool var_e2d67;
-            if (var_bd56d)
-            {
-                var_e2d67 = var_70434.GpuEntryBuffer[var_38f07].packed_zw == var_3146c;
-            }
-            else
-            {
-                var_e2d67 = var_bd56d;
-            }
+            uint var_41885 = uint(var_52a9f.GpuEntryBuffer[var_9d0a6].hash) & 65535u;
+            bool var_add6a = all(bvec2(all(bvec2(var_41885 == var_2098a, var_52a9f.GpuEntryBuffer[var_9d0a6].packed_xy == var_bfa09)), var_52a9f.GpuEntryBuffer[var_9d0a6].packed_zw == var_a3a0e));
             if (var_064aa)
             {
                 var_5f390 = var_23e5d;
@@ -188,9 +170,9 @@ void main() {
             else
             {
                 uint var_4f4ff;
-                if (var_e2d67)
+                if (var_add6a)
                 {
-                    var_4f4ff = uint(var_70434.GpuEntryBuffer[var_38f07].user_data);
+                    var_4f4ff = uint(var_52a9f.GpuEntryBuffer[var_9d0a6].user_data);
                 }
                 else
                 {
@@ -198,9 +180,9 @@ void main() {
                 }
                 var_5f390 = var_4f4ff;
             }
-            var_06f21 = var_064aa || var_e2d67;
-            var_8736f = (var_38f07 + 1u) & (var_6cfcb - 1u);
-            if (var_06f21 || (var_93adf == 0u))
+            var_06f21 = var_064aa || var_add6a;
+            var_8736f = (var_9d0a6 + 1u) & (var_6cfcb - 1u);
+            if (var_06f21 || (var_41885 == 0u))
             {
                 var_c4f05 = var_06f21;
                 var_ae215 = var_5f390;
@@ -208,7 +190,7 @@ void main() {
             }
             var_23e5d = var_5f390;
             var_064aa = var_06f21;
-            var_38f07 = var_8736f;
+            var_9d0a6 = var_8736f;
             var_51ba1++;
             continue;
         }

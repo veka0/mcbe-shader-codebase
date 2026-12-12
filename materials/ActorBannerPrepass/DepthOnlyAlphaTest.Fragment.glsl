@@ -91,18 +91,18 @@ centroid in highp vec2 v_texcoord0;
 layout(location = 0) out highp vec4 bgfx_FragColor;
 void main() {
 #ifdef MASKED_MULTITEXTURE__OFF
-    highp vec4 var_6bc1f = MatColor * texture(s_MatTexture, v_texcoord0);
+    highp vec4 var_dca30 = MatColor * texture(s_MatTexture, v_texcoord0);
 #endif
 #ifdef MASKED_MULTITEXTURE__ON
     highp vec4 var_ade26 = texture(s_MatTexture1, v_texcoord0);
     highp vec4 var_76534 = var_ade26;
-    highp vec4 var_6bc1f = mix(var_ade26, MatColor * texture(s_MatTexture, v_texcoord0), vec4(float((((var_76534.x + var_76534.y) + var_76534.z) * (1.0 - var_76534.w)) > 0.0)));
+    highp vec4 var_dca30 = mix(var_ade26, MatColor * texture(s_MatTexture, v_texcoord0), vec4(float((((var_76534.x + var_76534.y) + var_76534.z) * (1.0 - var_76534.w)) > 0.0)));
 #endif
 #ifdef CHANGE_COLOR__MULTI
-    if (false || (mix(var_6bc1f.w, var_6bc1f.w * OverlayColor.w, TintedAlphaTestEnabled.x) < ActorFPEpsilon.x))
+    if (mix(var_dca30.w, var_dca30.w * OverlayColor.w, TintedAlphaTestEnabled.x) < ActorFPEpsilon.x)
 #endif
 #ifdef CHANGE_COLOR__OFF
-    if (false || (mix(var_6bc1f.w, var_6bc1f.w * OverlayColor.w, TintedAlphaTestEnabled.x) < 0.5))
+    if (mix(var_dca30.w, var_dca30.w * OverlayColor.w, TintedAlphaTestEnabled.x) < 0.5)
 #endif
     {
         discard;

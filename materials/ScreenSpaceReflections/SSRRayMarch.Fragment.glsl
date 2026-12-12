@@ -68,27 +68,26 @@ void func_7a080(inout bool arg_3514b, inout highp vec3 arg_6cf39) {
         return;
     }
 }
-void func_f2835(inout highp vec3 arg_0a9df, inout highp vec3 arg_b97ab, inout highp vec4 arg_05a70, inout int arg_eb797, inout highp float arg_8567a) {
+void func_32ad3(inout highp vec3 arg_0a9df, inout highp vec3 arg_b97ab, inout highp vec4 arg_05a70, inout int arg_eb797, inout highp float arg_8567a) {
     highp vec3 loc_e9314 = normalize(reflect(normalize(arg_0a9df), arg_b97ab));
     highp vec3 loc_ac142 = arg_0a9df + (arg_b97ab * SSRRayMarchingParams.z);
     highp vec3 loc_999a9 = loc_ac142;
     highp vec3 loc_24d1c = loc_ac142 + loc_e9314;
     highp vec3 loc_4d47b = loc_24d1c;
-    bool loc_94df4;
-    func_7a080(loc_94df4, loc_4d47b);
-    bool loc_49ba4 = !loc_94df4;
-    bool loc_24c20;
-    if (!loc_49ba4)
+    bool loc_85eb5;
+    func_7a080(loc_85eb5, loc_4d47b);
+    bool loc_2ce48;
+    if (loc_85eb5)
     {
         bool loc_7988a;
         func_7a080(loc_7988a, loc_999a9);
-        loc_24c20 = !loc_7988a;
+        loc_2ce48 = !loc_7988a;
     }
     else
     {
-        loc_24c20 = loc_49ba4;
+        loc_2ce48 = !loc_85eb5;
     }
-    if (loc_24c20)
+    if (loc_2ce48)
     {
         arg_05a70 = vec4(0.0, 0.0, 0.0, -1.0);
         return;
@@ -240,10 +239,9 @@ void main() {
     highp vec2 var_9828e = (floor(v_texcoord0.xy * ScreenSize.xy) + vec2(0.5)) * ScreenSize.zw;
     var_2e646.x = var_9828e.x;
     var_2e646.y = var_9828e.y;
-    uvec4 var_6dbc5 = texelFetch(s_GbufferRoughness, ivec2(vec2(textureSize(s_GbufferRoughness, 0)) * var_2e646.xy), 0);
-    uint var_4b676 = var_6dbc5.x & 65535u;
-    uvec2 var_e21cd = uvec2(var_4b676 >> 8u, var_4b676 & 255u);
-    highp vec2 var_92e53 = vec2(float(var_e21cd.x), var_ab8ec) * vec2(0.0039215688593685626983642578125);
+    uvec4 var_2e936 = texelFetch(s_GbufferRoughness, ivec2(vec2(textureSize(s_GbufferRoughness, 0)) * var_2e646.xy), 0);
+    uvec2 var_cf6c4 = uvec2((var_2e936.x & 65535u) >> 8u, var_2e936.x & 255u);
+    highp vec2 var_92e53 = vec2(float(var_cf6c4.x), var_ab8ec) * vec2(0.0039215688593685626983642578125);
     highp float var_e080c = var_92e53.x;
     highp vec4 var_2c222;
     if (var_e080c > SSRRoughnessCutoffParams.x)
@@ -286,7 +284,7 @@ void main() {
         var_63203.y = var_f4966.y;
         highp vec3 var_0c7f5 = normalize((transpose(u_invView) * vec4(normalize(normalize(var_63203)), 0.0)).xyz);
         highp vec4 var_7f57a;
-        func_f2835(var_87acf, var_0c7f5, var_7f57a, var_935ff, var_e080c);
+        func_32ad3(var_87acf, var_0c7f5, var_7f57a, var_935ff, var_e080c);
         var_2c222 = var_7f57a;
     }
     bgfx_FragData0 = var_2c222;

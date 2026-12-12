@@ -76,16 +76,16 @@ in highp vec4 v_worldPosition;
 layout(location = 0) out highp vec4 bgfx_FragData0;
 void main() {
 #ifdef SEASONS__OFF
-    highp vec4 var_d885f = texture(s_MatTexture, v_texcoord0);
+    highp vec4 var_2b696 = texture(s_MatTexture, v_texcoord0);
 #endif
 #ifdef SEASONS__ON
-    highp vec4 var_31ff7 = texture(s_MatTexture, v_texcoord0);
+    highp vec4 var_879e7 = texture(s_MatTexture, v_texcoord0);
 #endif
 #if defined(DITHERING__OFF) && defined(SEASONS__OFF)
-    if (false || (var_d885f.w < 0.5))
+    if (var_2b696.w < 0.5)
 #endif
 #if defined(DITHERING__OFF) && defined(SEASONS__ON)
-    if (false || (var_31ff7.w < 0.5))
+    if (var_879e7.w < 0.5)
 #endif
 #ifdef DITHERING__ON
     highp vec2 var_42b21 = DitherParams2[2].xy;
@@ -107,10 +107,10 @@ void main() {
     }
 #endif
 #if defined(DITHERING__ON) && defined(SEASONS__OFF)
-    if (var_55e4d || (var_d885f.w < 0.5))
+    if (var_55e4d || (var_2b696.w < 0.5))
 #endif
 #if defined(DITHERING__ON) && defined(SEASONS__ON)
-    if (var_55e4d || (var_31ff7.w < 0.5))
+    if (var_55e4d || (var_879e7.w < 0.5))
 #endif
 #ifdef DITHERING__ON
     {
@@ -119,30 +119,30 @@ void main() {
     }
 #ifdef SEASONS__ON
     highp vec3 var_861c6 = v_color0.xyz;
-    highp vec4 var_d885f = var_31ff7;
+    highp vec4 var_2b696 = var_879e7;
 #endif
 #ifdef SEASONS__OFF
-    highp vec4 var_1179b = var_d885f;
+    highp vec4 var_1179b = var_2b696;
     highp vec3 var_41041 = var_1179b.xyz * v_color0.xyz;
 #endif
 #ifdef SEASONS__ON
-    highp vec3 var_41041 = var_31ff7.xyz * mix(vec3(1.0), texture(s_SeasonsTexture, v_color0.xy).xyz * 2.0, vec3(var_861c6.z));
+    highp vec3 var_41041 = var_879e7.xyz * mix(vec3(1.0), texture(s_SeasonsTexture, v_color0.xy).xyz * 2.0, vec3(var_861c6.z));
 #endif
-    var_d885f.x = var_41041.x;
-    var_d885f.y = var_41041.y;
-    var_d885f.z = var_41041.z;
+    var_2b696.x = var_41041.x;
+    var_2b696.y = var_41041.y;
+    var_2b696.z = var_41041.z;
 #ifdef SEASONS__ON
-    highp vec4 var_0fcb9 = var_d885f;
+    highp vec4 var_0fcb9 = var_2b696;
     highp vec3 var_4e36a = var_0fcb9.xyz * vec3(v_color0.w);
-    var_d885f.x = var_4e36a.x;
-    var_d885f.y = var_4e36a.y;
-    var_d885f.z = var_4e36a.z;
-    var_d885f.w = 1.0;
-    var_31ff7 = var_d885f;
-    highp vec4 var_f1834 = vec4(texture(s_LightMapTexture, v_lightmapUV).xyz * var_d885f.xyz, var_31ff7.w);
+    var_2b696.x = var_4e36a.x;
+    var_2b696.y = var_4e36a.y;
+    var_2b696.z = var_4e36a.z;
+    var_2b696.w = 1.0;
+    var_879e7 = var_2b696;
+    highp vec4 var_f1834 = vec4(texture(s_LightMapTexture, v_lightmapUV).xyz * var_2b696.xyz, var_879e7.w);
 #endif
 #ifdef SEASONS__OFF
-    highp vec4 var_f1834 = vec4(texture(s_LightMapTexture, v_lightmapUV).xyz * var_d885f.xyz, var_d885f.w);
+    highp vec4 var_f1834 = vec4(texture(s_LightMapTexture, v_lightmapUV).xyz * var_2b696.xyz, var_2b696.w);
 #endif
     highp vec4 var_72c1b = var_f1834;
     highp vec3 var_8a63e = mix(var_f1834.xyz, FogColor.xyz, vec3(v_fog.w));

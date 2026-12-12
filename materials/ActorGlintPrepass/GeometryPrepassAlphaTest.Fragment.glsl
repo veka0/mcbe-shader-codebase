@@ -136,7 +136,7 @@ void func_ed4c1(inout highp vec3 arg_214af) {
     loc_168d1.y = loc_e1c94.y;
     arg_214af = loc_168d1;
 }
-void func_7fc4d(inout int arg_f1e9d, inout highp vec3 arg_ef24f) {
+void func_40227(inout int arg_f1e9d, inout highp vec3 arg_ef24f) {
     if ((arg_f1e9d & 4) == 4)
     {
         arg_ef24f = (texture(s_NormalTexture, v_texcoord0).xyz * 2.0) - vec3(1.0);
@@ -160,9 +160,9 @@ void func_7fc4d(inout int arg_f1e9d, inout highp vec3 arg_ef24f) {
                 loc_ac6af.y += ((loc_700bf.y > 0.5) ? 3.814697265625e-06 : (-3.814697265625e-06));
             }
             highp vec4 loc_fbe6c = textureGather(s_NormalTexture, loc_ac6af);
-            highp vec2 loc_72024 = fract(loc_4dc97 + vec2(0.5));
+            highp vec2 loc_61617 = fract(loc_4dc97 + vec2(0.5));
             highp vec2 loc_2054b;
-            if (loc_72024.y > 0.5)
+            if (loc_61617.y > 0.5)
             {
                 loc_2054b = loc_fbe6c.xy;
             }
@@ -170,11 +170,12 @@ void func_7fc4d(inout int arg_f1e9d, inout highp vec3 arg_ef24f) {
             {
                 loc_2054b = loc_fbe6c.wz;
             }
-            highp vec2 loc_9b72d = loc_2054b;
-            ivec2 loc_bde1e = ivec2(clamp(vec2(loc_72024.x - 0.083333335816860198974609375, loc_72024.x + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-            loc_ab72b.x = loc_9b72d[loc_bde1e.x] - loc_9b72d[loc_bde1e.y];
+            highp vec2 loc_9adf9 = loc_2054b;
+            highp float loc_92ba8 = loc_61617.x + ((loc_9adf9.x > loc_9adf9.y) ? 0.0 : (-0.0));
+            ivec2 loc_3bf4a = ivec2(clamp(vec2(loc_92ba8 - 0.083333335816860198974609375, loc_92ba8 + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+            loc_ab72b.x = loc_9adf9[loc_3bf4a.x] - loc_9adf9[loc_3bf4a.y];
             highp vec2 loc_d2f6f;
-            if (loc_72024.x > 0.5)
+            if (loc_61617.x > 0.5)
             {
                 loc_d2f6f = loc_fbe6c.zy;
             }
@@ -182,9 +183,10 @@ void func_7fc4d(inout int arg_f1e9d, inout highp vec3 arg_ef24f) {
             {
                 loc_d2f6f = loc_fbe6c.wx;
             }
-            loc_9b72d = loc_d2f6f;
-            loc_bde1e = ivec2(clamp(vec2(loc_72024.y - 0.083333335816860198974609375, loc_72024.y + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-            loc_ab72b.y = loc_9b72d[loc_bde1e.x] - loc_9b72d[loc_bde1e.y];
+            loc_9adf9 = loc_d2f6f;
+            highp float loc_e71cc = loc_61617.y + ((loc_9adf9.x > loc_9adf9.y) ? 0.0 : (-0.0));
+            loc_3bf4a = ivec2(clamp(vec2(loc_e71cc - 0.083333335816860198974609375, loc_e71cc + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+            loc_ab72b.y = loc_9adf9[loc_3bf4a.x] - loc_9adf9[loc_3bf4a.y];
             loc_ab72b.z = 0.25;
             highp vec3 loc_5f5fa = loc_ab72b;
             highp vec3 loc_f99c6 = normalize(loc_5f5fa);
@@ -360,14 +362,14 @@ void main() {
     if (var_088a3)
     {
         highp vec3 var_66208;
-        func_7fc4d(var_cd3a0, var_66208);
+        func_40227(var_cd3a0, var_66208);
         var_e89aa = normalize(mat3(normalize(v_tangent), normalize(v_bitangent), normalize(v_normal)) * var_66208);
     }
     else
     {
         var_e89aa = v_normal;
     }
-    highp vec4 var_a9d56 = BlockLightColor;
+    highp vec4 var_04578 = BlockLightColor;
     highp vec4 var_d93e5 = vec4(var_b78a0.xyz, var_1d587.w);
     highp vec4 var_33385 = vec4(0.0);
     var_d93e5.x = var_b78a0.x;
@@ -423,13 +425,13 @@ void main() {
     uvec2 var_f7a74 = uvec2(var_768db.x & 255u, var_768db.y & 255u);
     uvec2 var_cc1c7 = var_63c1c.zw;
     uvec2 var_8bc3e = uvec2(var_cc1c7.x & 255u, var_cc1c7.y & 255u);
-    uvec2 var_a74c0 = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
+    uvec2 var_736cb = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
     highp vec3 var_0b329 = normalize(v_normal);
     bvec3 var_50211 = greaterThanEqual(abs(var_0b329), vec3(0.9900000095367431640625));
-    ivec3 var_f1fb7 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
-    ivec3 var_6364f = abs(var_f1fb7);
-    uvec2 var_5909e = uvec2(uint(clamp(var_5ad51, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_c77d1, 0.0, 1.0) * 255.0) & 255u);
-    bgfx_FragData0 = uvec4((var_5909e.x << 8u) | var_5909e.y, var_a74c0.x, var_a74c0.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_a9d56.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_6364f.x + var_6364f.z) | uint((var_6364f.y + var_6364f.z) << 1)) | uint(int(any(equal(vec3(var_f1fb7), vec3(-1.0)))) << 2)) & 7u) << uint(9)));
+    ivec3 var_3e496 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
+    ivec3 var_acbbe = abs(var_3e496);
+    uvec2 var_a3e00 = uvec2(uint(clamp(var_5ad51, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_c77d1, 0.0, 1.0) * 255.0) & 255u);
+    bgfx_FragData0 = uvec4((var_a3e00.x << 8u) | var_a3e00.y, var_736cb.x, var_736cb.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_04578.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_acbbe.x + var_acbbe.z) | uint((var_acbbe.y + var_acbbe.z) << 1)) | uint(any(equal(vec3(var_3e496), vec3(-1.0))) ? 4 : 0)) & 7u) << uint(9)));
     bgfx_FragData1 = var_d93e5;
     bgfx_FragData2 = var_33385;
 }

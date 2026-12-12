@@ -100,23 +100,23 @@ void main() {
         else
         {
             highp float var_4bc40 = ConvolutionParameters.y / (ConvolutionParameters.w - 1.0);
-            uint var_fcd28 = uint(ConvolutionParameters.x);
-            highp float var_ecce1 = float(int(ConvolutionParameters.z));
+            uint var_cf0d9 = uint(ConvolutionParameters.x);
+            highp float var_9ed93 = float(int(ConvolutionParameters.z));
             highp float var_50730;
-            highp vec3 var_5270f;
-            var_5270f = vec3(0.0);
+            highp vec3 var_75535;
+            var_75535 = vec3(0.0);
             var_50730 = 0.0;
             highp vec3 var_7740d;
             highp float var_dd71d;
-            highp vec3 var_c4548;
-            for (int var_d63ec = 0; var_d63ec < int(var_fcd28); var_5270f = var_c4548, var_50730 = var_dd71d, var_d63ec++)
+            highp vec3 var_2e0ca;
+            for (int var_d63ec = 0; var_d63ec < int(var_cf0d9); var_75535 = var_2e0ca, var_50730 = var_dd71d, var_d63ec++)
             {
                 uint var_81d42 = uint(var_d63ec);
                 uint var_075db = (var_81d42 << 16u) | (var_81d42 >> 16u);
                 uint var_8ff20 = ((var_075db & 1431655765u) << 1u) | ((var_075db & 2863311530u) >> 1u);
                 uint var_59fd1 = ((var_8ff20 & 858993459u) << 2u) | ((var_8ff20 & 3435973836u) >> 2u);
                 uint var_dfbda = ((var_59fd1 & 252645135u) << 4u) | ((var_59fd1 & 4042322160u) >> 4u);
-                highp vec2 var_dc049 = vec2(float(var_81d42) / float(var_fcd28), float(((var_dfbda & 16711935u) << 8u) | ((var_dfbda & 4278255360u) >> 8u)) * 2.3283064365386962890625e-10);
+                highp vec2 var_dc049 = vec2(float(var_81d42) / float(var_cf0d9), float(((var_dfbda & 16711935u) << 8u) | ((var_dfbda & 4278255360u) >> 8u)) * 2.3283064365386962890625e-10);
                 highp vec3 var_33500 = var_55706;
                 highp float var_3359a = var_4bc40 * var_4bc40;
                 highp float var_1012a = 6.283185482025146484375 * var_dc049.x;
@@ -128,19 +128,19 @@ void main() {
                 highp vec3 var_94497 = normalize(cross(mix(vec3(1.0, 0.0, 0.0), vec3(0.0, 0.0, 1.0), bvec3(abs(var_33500.z) < 0.999000012874603271484375)), var_55706));
                 highp vec3 var_0e276 = ((var_94497 * var_7740d.x) + (cross(var_55706, var_94497) * var_7740d.y)) + (var_55706 * var_7740d.z);
                 highp vec3 var_f29d0 = normalize((var_0e276 * (2.0 * dot(var_55706, var_0e276))) - var_55706);
-                highp float var_fc1d4 = clamp(dot(var_55706, var_f29d0), 0.0, 1.0);
-                if (var_fc1d4 > 0.0)
+                highp float var_57aa8 = clamp(dot(var_55706, var_f29d0), 0.0, 1.0);
+                if (var_57aa8 > 0.0)
                 {
                     highp float var_b51f8 = var_4bc40 * var_4bc40;
-                    highp float var_54a83 = var_b51f8 * var_b51f8;
+                    highp float var_c3c74 = var_b51f8 * var_b51f8;
                     highp float var_85dd9 = max(dot(var_55706, var_0e276), 0.0);
-                    highp float var_4b174 = (((var_54a83 - 1.0) * var_85dd9) * var_85dd9) + 1.0;
-                    highp vec3 var_539a3 = var_f29d0;
-                    bool var_172e9 = abs(var_539a3.y) > abs(var_539a3.x);
+                    highp float var_ecd00 = (((var_c3c74 - 1.0) * var_85dd9) * var_85dd9) + 1.0;
+                    highp vec3 var_01430 = var_f29d0;
+                    bool var_172e9 = abs(var_01430.y) > abs(var_01430.x);
                     bool var_aaa05;
                     if (var_172e9)
                     {
-                        var_aaa05 = abs(var_539a3.y) > abs(var_539a3.z);
+                        var_aaa05 = abs(var_01430.y) > abs(var_01430.z);
                     }
                     else
                     {
@@ -148,22 +148,22 @@ void main() {
                     }
                     if (var_aaa05)
                     {
-                        var_539a3.z *= (-1.0);
+                        var_01430.z *= (-1.0);
                     }
                     else
                     {
-                        var_539a3.y *= (-1.0);
+                        var_01430.y *= (-1.0);
                     }
-                    var_c4548 = var_5270f + (textureLod(s_CubeMap, var_539a3, max(0.5 * log2((1.0 / (float(var_fcd28) * ((var_54a83 / ((var_4b174 * var_4b174) * 3.1415927410125732421875)) * 0.249993741512298583984375))) / (12.56637096405029296875 / ((6.0 * var_ecce1) * var_ecce1))), 0.0)).xyz * var_fc1d4);
-                    var_dd71d = var_50730 + var_fc1d4;
+                    var_2e0ca = var_75535 + (textureLod(s_CubeMap, var_01430, max(0.5 * log2(0.079577468335628509521484375 * (((6.0 * var_9ed93) * var_9ed93) / (float(var_cf0d9) * ((var_c3c74 / ((var_ecd00 * var_ecd00) * 3.1415927410125732421875)) * 0.249993741512298583984375)))), 0.0)).xyz * var_57aa8);
+                    var_dd71d = var_50730 + var_57aa8;
                 }
                 else
                 {
-                    var_c4548 = var_5270f;
+                    var_2e0ca = var_75535;
                     var_dd71d = var_50730;
                 }
             }
-            var_e8170 = var_5270f / vec3(max(0.001000000047497451305389404296875, var_50730));
+            var_e8170 = var_75535 / vec3(max(0.001000000047497451305389404296875, var_50730));
         }
         var_e3c43 = var_e8170;
     }

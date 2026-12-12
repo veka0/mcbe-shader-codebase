@@ -291,17 +291,14 @@ void main() {
 #ifdef MODE__MIXED_RES
     uvec4 var_f453e = texelFetch(s_EmissiveAmbientLinearRoughness, ivec2(vec2(textureSize(s_EmissiveAmbientLinearRoughness, 0)) * var_7f8aa.xy), 0);
 #endif
-    uvec4 var_a0fc9 = var_f453e;
-    uint var_4b676 = var_a0fc9.x & 65535u;
-    uvec2 var_49e6b = uvec2(var_4b676 >> 8u, var_4b676 & 255u);
-    highp vec2 var_0afea = vec2(float(var_49e6b.x), float(var_49e6b.y)) * vec2(0.0039215688593685626983642578125);
+    uvec4 var_f7958 = var_f453e;
+    uvec2 var_13a29 = uvec2((var_f7958.x & 65535u) >> 8u, var_f7958.x & 255u);
+    highp vec2 var_0afea = vec2(float(var_13a29.x), float(var_13a29.y)) * vec2(0.0039215688593685626983642578125);
     uvec4 var_42b4e = var_f453e;
-    uvec2 var_c02ad = var_f453e.yz;
-    uint var_39af7 = var_c02ad.x & 65535u;
-    uint var_32bfc = var_c02ad.y & 65535u;
-    highp vec4 var_94bd8 = vec4(uvec4(var_39af7 >> 8u, var_39af7 & 255u, var_32bfc >> 8u, var_32bfc & 255u)) * vec4(0.0039215688593685626983642578125);
-    highp vec4 var_5cd41 = var_94bd8;
-    highp vec4 var_dc10f = vec4((var_94bd8.xyz * var_5cd41.w) * 6.0, var_57fcc);
+    uvec2 var_589e5 = var_f453e.yz;
+    highp vec4 var_0a0e7 = vec4(uvec4((var_589e5.x & 65535u) >> 8u, var_589e5.x & 255u, (var_589e5.y & 65535u) >> 8u, var_589e5.y & 255u)) * vec4(0.0039215688593685626983642578125);
+    highp vec4 var_5cd41 = var_0a0e7;
+    highp vec4 var_dc10f = vec4((var_0a0e7.xyz * var_5cd41.w) * 6.0, var_57fcc);
     highp vec3 var_21abf = (u_invView * vec4(var_20845.xyz, 1.0)).xyz;
     highp vec3 var_f529b = var_20845.xyz;
     highp vec3 var_599e1 = vec3(v_projPosition.xy, var_48a47);

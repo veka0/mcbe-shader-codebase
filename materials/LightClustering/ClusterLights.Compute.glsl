@@ -47,7 +47,7 @@ struct LightData {
     float lookup;
 };
 
-layout(binding = 0, std430) buffer s_Extends { LightExtends Extends[]; } var_76d49;
+layout(binding = 0, std430) buffer s_Extends { LightExtends Extends[]; } var_c8047;
 layout(binding = 1, std430) buffer s_zLightLookupArray { LightData zLightLookupArray[]; } var_0bc25;
 uniform vec4 ClusterDepthBounds;
 uniform vec4 ClusterDimensions;
@@ -115,10 +115,10 @@ void func_197f2() {
     int loc_e8108;
     for (int loc_0c57c = 0; loc_0c57c < loc_6f4b5; loc_25246 = loc_e8108, loc_0c57c++)
     {
-        vec4 loc_e9fdb = var_76d49.Extends[loc_0c57c].pos;
-        int loc_51439 = var_76d49.Extends[loc_0c57c].index;
-        vec4 loc_30d7f = var_76d49.Extends[loc_0c57c]._min;
-        vec4 loc_035a0 = var_76d49.Extends[loc_0c57c]._max;
+        vec4 loc_e9fdb = var_c8047.Extends[loc_0c57c].pos;
+        int loc_51439 = var_c8047.Extends[loc_0c57c].index;
+        vec4 loc_30d7f = var_c8047.Extends[loc_0c57c]._min;
+        vec4 loc_035a0 = var_c8047.Extends[loc_0c57c]._max;
         bool loc_25a54 = loc_febda < loc_30d7f.z;
         bool loc_a8060;
         if (!loc_25a54)
@@ -247,48 +247,48 @@ void func_4e171(inout vec2 arg_fbe77, inout vec3 arg_8ec6d) {
     }
     arg_fbe77 = vec2(exp2(mix(PointLightPreCalcValues.z, PointLightPreCalcValues.y, float(gl_GlobalInvocationID.z - 2u) / (arg_8ec6d.z - 2.0))), exp2(mix(PointLightPreCalcValues.z, PointLightPreCalcValues.y, float(gl_GlobalInvocationID.z - 1u) / (arg_8ec6d.z - 2.0))));
 }
-void func_fdcb4(inout int arg_21bb6, inout vec4 arg_d7cb8, inout bool arg_35b97, inout vec3 arg_f87e7, inout vec3 arg_4b5f1) {
-    float loc_2939b = var_76d49.Extends[arg_21bb6].radius * var_76d49.Extends[arg_21bb6].radius;
+void func_9ece0(inout int arg_5f07e, inout vec4 arg_d7cb8, inout bool arg_35b97, inout vec3 arg_65d51, inout vec3 arg_4b5f1) {
+    float loc_2939b = var_c8047.Extends[arg_5f07e].radius * var_c8047.Extends[arg_5f07e].radius;
     if (dot(arg_d7cb8.xyz, arg_d7cb8.xyz) <= loc_2939b)
     {
         arg_35b97 = true;
         return;
     }
-    float loc_5e0d8 = -arg_f87e7.z;
+    float loc_d7823 = -arg_65d51.z;
     vec2 loc_137b8;
     func_4e171(loc_137b8, arg_4b5f1);
-    vec2 loc_84456 = loc_137b8;
-    bool loc_d878d = (loc_5e0d8 + var_76d49.Extends[arg_21bb6].radius) < loc_84456.x;
+    vec2 loc_5d865 = loc_137b8;
+    bool loc_bd2bf = (var_c8047.Extends[arg_5f07e].radius - arg_65d51.z) < loc_5d865.x;
     bool loc_edb78;
-    if (!loc_d878d)
+    if (!loc_bd2bf)
     {
-        loc_edb78 = (loc_5e0d8 - var_76d49.Extends[arg_21bb6].radius) > loc_84456.y;
+        loc_edb78 = (loc_d7823 - var_c8047.Extends[arg_5f07e].radius) > loc_5d865.y;
     }
     else
     {
-        loc_edb78 = loc_d878d;
+        loc_edb78 = loc_bd2bf;
     }
     if (loc_edb78)
     {
         arg_35b97 = false;
         return;
     }
-    float loc_ae481 = clamp(loc_5e0d8, loc_84456.x, loc_84456.y);
-    float loc_698b9 = loc_ae481 - loc_5e0d8;
-    float loc_94698 = sqrt(max(loc_2939b - (loc_698b9 * loc_698b9), 0.0));
-    float loc_7aa1a = max(loc_ae481, 9.9999997473787516355514526367188e-05);
-    float loc_f0752 = ClusterDepthBounds.w * ClusterDepthBounds.z;
-    float loc_af297 = (2.0 * loc_f0752) / arg_4b5f1.x;
-    float loc_9adcc = (2.0 * ClusterDepthBounds.z) / arg_4b5f1.y;
-    float loc_6a995 = (-loc_f0752) + (float(gl_GlobalInvocationID.x) * loc_af297);
-    float loc_12bf4 = (-ClusterDepthBounds.z) + (float(gl_GlobalInvocationID.y) * loc_9adcc);
+    float loc_cf2e1 = clamp(loc_d7823, loc_5d865.x, loc_5d865.y);
+    float loc_428f5 = loc_cf2e1 + arg_65d51.z;
+    float loc_94698 = sqrt(max(loc_2939b - (loc_428f5 * loc_428f5), 0.0));
+    float loc_7aa1a = max(loc_cf2e1, 9.9999997473787516355514526367188e-05);
+    float loc_f3420 = ClusterDepthBounds.w * ClusterDepthBounds.z;
+    float loc_c0c1a = (2.0 * loc_f3420) / arg_4b5f1.x;
+    float loc_48906 = (2.0 * ClusterDepthBounds.z) / arg_4b5f1.y;
+    float loc_d6368 = (float(gl_GlobalInvocationID.x) * loc_c0c1a) - loc_f3420;
+    float loc_62896 = (float(gl_GlobalInvocationID.y) * loc_48906) - ClusterDepthBounds.z;
     float loc_6d48f = 1.0 / loc_7aa1a;
-    float loc_37812 = atan(loc_94698 / sqrt(max((((arg_f87e7.x * arg_f87e7.x) + (arg_f87e7.y * arg_f87e7.y)) + (loc_7aa1a * loc_7aa1a)) - (loc_94698 * loc_94698), 9.9999999392252902907785028219223e-09)));
-    float loc_86064 = clamp(arg_f87e7.x * loc_6d48f, loc_6a995, loc_6a995 + loc_af297);
-    float loc_e025b = clamp(arg_f87e7.y * loc_6d48f, loc_12bf4, loc_12bf4 + loc_9adcc);
+    float loc_37812 = atan(loc_94698 / sqrt(max((((arg_65d51.x * arg_65d51.x) + (arg_65d51.y * arg_65d51.y)) + (loc_7aa1a * loc_7aa1a)) - (loc_94698 * loc_94698), 9.9999999392252902907785028219223e-09)));
+    float loc_86064 = clamp(arg_65d51.x * loc_6d48f, loc_d6368, loc_d6368 + loc_c0c1a);
+    float loc_e025b = clamp(arg_65d51.y * loc_6d48f, loc_62896, loc_62896 + loc_48906);
     float loc_fb7af = -loc_7aa1a;
-    float loc_7666e = abs(atan(arg_f87e7.x + (loc_fb7af * loc_86064), loc_7aa1a + (arg_f87e7.x * loc_86064)));
-    float loc_0fe96 = abs(atan(arg_f87e7.y + (loc_fb7af * loc_e025b), loc_7aa1a + (arg_f87e7.y * loc_e025b)));
+    float loc_7666e = abs(atan(arg_65d51.x + (loc_fb7af * loc_86064), loc_7aa1a + (arg_65d51.x * loc_86064)));
+    float loc_0fe96 = abs(atan(arg_65d51.y + (loc_fb7af * loc_e025b), loc_7aa1a + (arg_65d51.y * loc_e025b)));
     arg_35b97 = ((loc_7666e * loc_7666e) + (loc_0fe96 * loc_0fe96)) <= (loc_37812 * loc_37812);
 }
 void func_6a92b() {
@@ -352,10 +352,10 @@ void func_6a92b() {
     int loc_7e4e3;
     for (int loc_b166e = 0; loc_b166e < loc_6f4b5; loc_e762b = loc_7e4e3, loc_b166e++)
     {
-        vec4 loc_ece8f = var_76d49.Extends[loc_b166e].pos;
-        int loc_51439 = var_76d49.Extends[loc_b166e].index;
-        vec4 loc_30d7f = var_76d49.Extends[loc_b166e]._min;
-        vec4 loc_035a0 = var_76d49.Extends[loc_b166e]._max;
+        vec4 loc_ece8f = var_c8047.Extends[loc_b166e].pos;
+        int loc_51439 = var_c8047.Extends[loc_b166e].index;
+        vec4 loc_30d7f = var_c8047.Extends[loc_b166e]._min;
+        vec4 loc_035a0 = var_c8047.Extends[loc_b166e]._max;
         bool loc_25a54 = loc_febda < loc_30d7f.z;
         bool loc_a8060;
         if (!loc_25a54)
@@ -404,7 +404,7 @@ void func_6a92b() {
         vec3 loc_1b918 = loc_ece8f.xyz;
         vec3 loc_f06d8 = ClusterDimensions.xyz;
         bool loc_598e5;
-        func_fdcb4(loc_b166e, loc_ece8f, loc_598e5, loc_1b918, loc_f06d8);
+        func_9ece0(loc_b166e, loc_ece8f, loc_598e5, loc_1b918, loc_f06d8);
         if (!loc_598e5)
         {
             loc_7e4e3 = loc_e762b;

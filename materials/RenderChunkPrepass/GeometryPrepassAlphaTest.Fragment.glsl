@@ -97,7 +97,7 @@ in highp vec3 v_worldPos;
 layout(location = 0) out uvec4 bgfx_FragData0;
 layout(location = 1) out highp vec4 bgfx_FragData1;
 layout(location = 2) out highp vec4 bgfx_FragData2;
-void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout highp float arg_a50e1, inout highp float arg_d2a5b, inout highp vec3 arg_51e76) {
+void func_12563(inout highp float arg_6a625, inout highp float arg_9eee0, inout highp float arg_a50e1, inout highp float arg_d2a5b, inout highp vec3 arg_51e76) {
     if (v_pbrTextureId == 65535)
     {
         arg_6a625 = 0.0;
@@ -136,9 +136,9 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
                     loc_218fe.y += ((loc_f7221.y > 0.5) ? 3.814697265625e-06 : (-3.814697265625e-06));
                 }
                 highp vec4 loc_224f0 = textureGather(s_MatTexture, loc_218fe);
-                highp vec2 loc_7487c = fract(loc_a836e + vec2(0.5));
+                highp vec2 loc_3f7bc = fract(loc_a836e + vec2(0.5));
                 highp vec2 loc_ed03c;
-                if (loc_7487c.y > 0.5)
+                if (loc_3f7bc.y > 0.5)
                 {
                     loc_ed03c = loc_224f0.xy;
                 }
@@ -146,11 +146,12 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
                 {
                     loc_ed03c = loc_224f0.wz;
                 }
-                highp vec2 loc_cf71a = loc_ed03c;
-                ivec2 loc_31dc2 = ivec2(clamp(vec2(loc_7487c.x - 0.083333335816860198974609375, loc_7487c.x + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                loc_646d4.x = loc_cf71a[loc_31dc2.x] - loc_cf71a[loc_31dc2.y];
+                highp vec2 loc_ef5f3 = loc_ed03c;
+                highp float loc_9d93f = loc_3f7bc.x + ((loc_ef5f3.x > loc_ef5f3.y) ? 0.0 : (-0.0));
+                ivec2 loc_91736 = ivec2(clamp(vec2(loc_9d93f - 0.083333335816860198974609375, loc_9d93f + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                loc_646d4.x = loc_ef5f3[loc_91736.x] - loc_ef5f3[loc_91736.y];
                 highp vec2 loc_a6d82;
-                if (loc_7487c.x > 0.5)
+                if (loc_3f7bc.x > 0.5)
                 {
                     loc_a6d82 = loc_224f0.zy;
                 }
@@ -158,9 +159,10 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
                 {
                     loc_a6d82 = loc_224f0.wx;
                 }
-                loc_cf71a = loc_a6d82;
-                loc_31dc2 = ivec2(clamp(vec2(loc_7487c.y - 0.083333335816860198974609375, loc_7487c.y + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                loc_646d4.y = loc_cf71a[loc_31dc2.x] - loc_cf71a[loc_31dc2.y];
+                loc_ef5f3 = loc_a6d82;
+                highp float loc_7b54d = loc_3f7bc.y + ((loc_ef5f3.x > loc_ef5f3.y) ? 0.0 : (-0.0));
+                loc_91736 = ivec2(clamp(vec2(loc_7b54d - 0.083333335816860198974609375, loc_7b54d + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                loc_646d4.y = loc_ef5f3[loc_91736.x] - loc_ef5f3[loc_91736.y];
                 loc_646d4.z = 0.25;
                 highp vec3 loc_3f9e3 = loc_646d4;
                 highp vec3 loc_d29bb = normalize(loc_3f9e3);
@@ -210,9 +212,9 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
                             loc_eaa59.y += ((loc_3af9d.y > 0.5) ? 3.814697265625e-06 : (-3.814697265625e-06));
                         }
                         highp vec4 loc_e61ed = textureGather(s_MatTexture, loc_eaa59);
-                        highp vec2 loc_99152 = fract(loc_65dec + vec2(0.5));
+                        highp vec2 loc_fdc33 = fract(loc_65dec + vec2(0.5));
                         highp vec2 loc_9413e;
-                        if (loc_99152.y > 0.5)
+                        if (loc_fdc33.y > 0.5)
                         {
                             loc_9413e = loc_e61ed.xy;
                         }
@@ -220,11 +222,12 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
                         {
                             loc_9413e = loc_e61ed.wz;
                         }
-                        highp vec2 loc_1eb74 = loc_9413e;
-                        ivec2 loc_653e7 = ivec2(clamp(vec2(loc_99152.x - 0.083333335816860198974609375, loc_99152.x + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                        loc_b875d.x = loc_1eb74[loc_653e7.x] - loc_1eb74[loc_653e7.y];
+                        highp vec2 loc_4bffc = loc_9413e;
+                        highp float loc_1b0af = loc_fdc33.x + ((loc_4bffc.x > loc_4bffc.y) ? 0.0 : (-0.0));
+                        ivec2 loc_0e8c4 = ivec2(clamp(vec2(loc_1b0af - 0.083333335816860198974609375, loc_1b0af + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                        loc_b875d.x = loc_4bffc[loc_0e8c4.x] - loc_4bffc[loc_0e8c4.y];
                         highp vec2 loc_11531;
-                        if (loc_99152.x > 0.5)
+                        if (loc_fdc33.x > 0.5)
                         {
                             loc_11531 = loc_e61ed.zy;
                         }
@@ -232,9 +235,10 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
                         {
                             loc_11531 = loc_e61ed.wx;
                         }
-                        loc_1eb74 = loc_11531;
-                        loc_653e7 = ivec2(clamp(vec2(loc_99152.y - 0.083333335816860198974609375, loc_99152.y + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                        loc_b875d.y = loc_1eb74[loc_653e7.x] - loc_1eb74[loc_653e7.y];
+                        loc_4bffc = loc_11531;
+                        highp float loc_f2939 = loc_fdc33.y + ((loc_4bffc.x > loc_4bffc.y) ? 0.0 : (-0.0));
+                        loc_0e8c4 = ivec2(clamp(vec2(loc_f2939 - 0.083333335816860198974609375, loc_f2939 + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                        loc_b875d.y = loc_4bffc[loc_0e8c4.x] - loc_4bffc[loc_0e8c4.y];
                         loc_b875d.z = 0.25;
                         highp vec3 loc_b2631 = loc_b875d;
                         highp vec3 loc_8a8c2 = normalize(loc_b2631);
@@ -306,7 +310,7 @@ void func_38275(inout highp float arg_6a625, inout highp float arg_9eee0, inout 
         loc_659d6 = var_155df.PBRData[v_pbrTextureId].uniformRoughness;
     }
     highp vec3 loc_93b23;
-    if (int(gl_FrontFacing) != 0)
+    if (gl_FrontFacing)
     {
         loc_93b23 = -v_normal;
     }
@@ -334,9 +338,9 @@ void func_fb7ab(inout highp float arg_0840d, inout highp float arg_f7959, inout 
 }
 void main() {
     highp vec4 var_3b018 = texture(s_MatTexture, v_texcoord0);
-    highp vec4 var_b902c = var_3b018;
+    highp vec4 var_3e0bf = var_3b018;
 #ifdef DITHERING__OFF
-    if (false || (var_b902c.w < 0.5))
+    if (var_3e0bf.w < 0.5)
 #endif
 #ifdef DITHERING__ON
     highp vec2 var_4bd41 = DitherParams2[2].xy;
@@ -356,7 +360,7 @@ void main() {
     {
         var_dcf5d = false;
     }
-    if (var_dcf5d || (var_b902c.w < 0.5))
+    if (var_dcf5d || (var_3e0bf.w < 0.5))
     {
 #endif
         discard;
@@ -409,9 +413,9 @@ void main() {
     highp float var_de0d6;
     highp float var_08af3;
     highp float var_5431f;
-    func_38275(var_5431f, var_08af3, var_de0d6, var_bd3b6, var_d2ce2);
+    func_12563(var_5431f, var_08af3, var_de0d6, var_bd3b6, var_d2ce2);
     highp vec4 var_41868 = vec4(v_lightColor, 0.0);
-    highp vec4 var_b74a2 = var_41868;
+    highp vec4 var_e6f0a = var_41868;
 #ifdef SEASONS__OFF
     highp vec4 var_db841 = vec4(var_c95e6.xyz, var_c95e6.w);
 #endif
@@ -473,13 +477,13 @@ void main() {
     uvec2 var_f7a74 = uvec2(var_768db.x & 255u, var_768db.y & 255u);
     uvec2 var_cc1c7 = var_63c1c.zw;
     uvec2 var_8bc3e = uvec2(var_cc1c7.x & 255u, var_cc1c7.y & 255u);
-    uvec2 var_d91c4 = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
+    uvec2 var_62991 = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
     highp vec3 var_0b329 = normalize(v_normal);
     bvec3 var_50211 = greaterThanEqual(abs(var_0b329), vec3(0.9900000095367431640625));
-    ivec3 var_9d745 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
-    ivec3 var_11e7d = abs(var_9d745);
-    uvec2 var_56ace = uvec2(uint(clamp(var_08af3, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_de0d6, 0.0, 1.0) * 255.0) & 255u);
-    bgfx_FragData0 = uvec4((var_56ace.x << 8u) | var_56ace.y, var_d91c4.x, var_d91c4.y, (uint(clamp(v_lightmapUV.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_b74a2.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_11e7d.x + var_11e7d.z) | uint((var_11e7d.y + var_11e7d.z) << 1)) | uint(int(any(equal(vec3(var_9d745), vec3(-1.0)))) << 2)) & 7u) << uint(9)));
+    ivec3 var_ce768 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
+    ivec3 var_517de = abs(var_ce768);
+    uvec2 var_53e70 = uvec2(uint(clamp(var_08af3, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_de0d6, 0.0, 1.0) * 255.0) & 255u);
+    bgfx_FragData0 = uvec4((var_53e70.x << 8u) | var_53e70.y, var_62991.x, var_62991.y, (uint(clamp(v_lightmapUV.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_e6f0a.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_517de.x + var_517de.z) | uint((var_517de.y + var_517de.z) << 1)) | uint(any(equal(vec3(var_ce768), vec3(-1.0))) ? 4 : 0)) & 7u) << uint(9)));
     bgfx_FragData1 = var_db841;
     bgfx_FragData2 = var_33385;
 }

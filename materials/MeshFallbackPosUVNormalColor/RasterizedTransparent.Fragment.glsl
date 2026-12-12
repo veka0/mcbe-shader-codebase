@@ -108,7 +108,7 @@ void main() {
     highp vec4 var_c2e9e = texture(s_MatTexture, v_texCoords);
 #endif
 #ifndef ALPHA_TEST__OFF
-    if (!(AlphaMaskedTint.x != 0.0))
+    if (AlphaMaskedTint.x == 0.0)
     {
         highp vec2 var_3adfc = DitherParams2[1].xy;
         bool var_1d432;

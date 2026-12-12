@@ -135,36 +135,36 @@ void main() {
     {
         var_16ba7 = var_f0fbb;
     }
-    highp float var_b9f0e;
+    highp float var_333af;
     if (ExposureCompensation.z > 0.5)
     {
-        var_b9f0e = clamp(texture(s_AverageLuminance, vec2(0.5)).x, LuminanceMinMaxAndWhitePointAndMinWhitePoint.x, LuminanceMinMaxAndWhitePointAndMinWhitePoint.y);
+        var_333af = clamp(texture(s_AverageLuminance, vec2(0.5)).x, LuminanceMinMaxAndWhitePointAndMinWhitePoint.x, LuminanceMinMaxAndWhitePointAndMinWhitePoint.y);
     }
     else
     {
-        var_b9f0e = 0.180000007152557373046875;
+        var_333af = 0.180000007152557373046875;
     }
     int var_bb4e7 = int(ExposureCompensation.x);
     highp float var_482cd;
     if ((var_bb4e7 > 0) && (var_bb4e7 < 2))
     {
-        var_482cd = 1.0299999713897705078125 - (2.0 / ((0.4342944920063018798828125 * log(var_b9f0e + 1.0)) + 2.0));
+        var_482cd = 1.0299999713897705078125 - (2.0 / ((0.4342944920063018798828125 * log(var_333af + 1.0)) + 2.0));
     }
     else
     {
         highp float var_bc41e;
         if (var_bb4e7 > 1)
         {
-            highp float var_1cefa;
+            highp float var_be65b;
             if (LuminanceMinMaxAndWhitePointAndMinWhitePoint.x == LuminanceMinMaxAndWhitePointAndMinWhitePoint.y)
             {
-                var_1cefa = 0.5;
+                var_be65b = 0.5;
             }
             else
             {
-                var_1cefa = ((log2(var_b9f0e) + 3.0) - (log2(LuminanceMinMaxAndWhitePointAndMinWhitePoint.x) + 3.0)) / ((log2(LuminanceMinMaxAndWhitePointAndMinWhitePoint.y) + 3.0) - (log2(LuminanceMinMaxAndWhitePointAndMinWhitePoint.x) + 3.0));
+                var_be65b = (log2(var_333af) - log2(LuminanceMinMaxAndWhitePointAndMinWhitePoint.x)) / (log2(LuminanceMinMaxAndWhitePointAndMinWhitePoint.y) - log2(LuminanceMinMaxAndWhitePointAndMinWhitePoint.x));
             }
-            var_bc41e = texture(s_CustomExposureCompensation, vec2(var_1cefa, 0.5)).x;
+            var_bc41e = texture(s_CustomExposureCompensation, vec2(var_be65b, 0.5)).x;
         }
         else
         {
@@ -202,7 +202,7 @@ void main() {
     bool var_c60f8;
     if (var_710bf)
     {
-        var_c60f8 = var_830e7 >= (var_b9f0e * ColorGrading_Misc.y);
+        var_c60f8 = var_830e7 >= (var_333af * ColorGrading_Misc.y);
     }
     else
     {
@@ -218,7 +218,7 @@ void main() {
         bool var_4356f;
         if (var_3ddc3)
         {
-            var_4356f = var_830e7 <= (var_b9f0e * ColorGrading_Misc.z);
+            var_4356f = var_830e7 <= (var_333af * ColorGrading_Misc.z);
         }
         else
         {
@@ -235,16 +235,16 @@ void main() {
             if (ColorGrading_Contrast_Midtones.w != 0.0)
             {
                 highp vec3 var_704f5;
-                if ((var_830e7 < var_b9f0e) && var_3ddc3)
+                if ((var_830e7 < var_333af) && var_3ddc3)
                 {
-                    var_704f5 = mix(ColorGrading_Contrast_Shadows.xyz, ColorGrading_Contrast_Midtones.xyz, vec3((var_830e7 - (var_b9f0e * ColorGrading_Misc.z)) / (var_b9f0e - (var_b9f0e * ColorGrading_Misc.z))));
+                    var_704f5 = mix(ColorGrading_Contrast_Shadows.xyz, ColorGrading_Contrast_Midtones.xyz, vec3((var_830e7 - (var_333af * ColorGrading_Misc.z)) / (var_333af - (var_333af * ColorGrading_Misc.z))));
                 }
                 else
                 {
                     highp vec3 var_48621;
-                    if ((var_830e7 > var_b9f0e) && var_710bf)
+                    if ((var_830e7 > var_333af) && var_710bf)
                     {
-                        var_48621 = mix(ColorGrading_Contrast_Midtones.xyz, ColorGrading_Contrast_Highlights.xyz, vec3((var_830e7 - var_b9f0e) / ((var_b9f0e * ColorGrading_Misc.y) - var_b9f0e)));
+                        var_48621 = mix(ColorGrading_Contrast_Midtones.xyz, ColorGrading_Contrast_Highlights.xyz, vec3((var_830e7 - var_333af) / ((var_333af * ColorGrading_Misc.y) - var_333af)));
                     }
                     else
                     {
@@ -262,14 +262,14 @@ void main() {
         }
         var_1cf7f = var_b69b3;
     }
-    highp vec3 var_dca8e = vec3(ColorGrading_Misc.x * var_b9f0e);
+    highp vec3 var_dca8e = vec3(ColorGrading_Misc.x * var_333af);
     highp vec3 var_9ec15 = max(var_dca8e * pow(max(var_3f68c, vec3(0.0)) / var_dca8e, var_1cf7f), vec3(0.0));
     bool var_399ef = ColorGrading_Saturation_Highlights.w != 0.0;
     bool var_25f33 = ColorGrading_Saturation_Shadows.w != 0.0;
     bool var_01349;
     if (var_399ef)
     {
-        var_01349 = var_830e7 >= (var_b9f0e * ColorGrading_Misc.y);
+        var_01349 = var_830e7 >= (var_333af * ColorGrading_Misc.y);
     }
     else
     {
@@ -285,7 +285,7 @@ void main() {
         bool var_f8b69;
         if (var_25f33)
         {
-            var_f8b69 = var_830e7 <= (var_b9f0e * ColorGrading_Misc.z);
+            var_f8b69 = var_830e7 <= (var_333af * ColorGrading_Misc.z);
         }
         else
         {
@@ -302,16 +302,16 @@ void main() {
             if (ColorGrading_Saturation_Midtones.w != 0.0)
             {
                 highp vec3 var_1abde;
-                if ((var_830e7 < var_b9f0e) && var_25f33)
+                if ((var_830e7 < var_333af) && var_25f33)
                 {
-                    var_1abde = mix(ColorGrading_Saturation_Shadows.xyz, ColorGrading_Saturation_Midtones.xyz, vec3((var_830e7 - (var_b9f0e * ColorGrading_Misc.z)) / (var_b9f0e - (var_b9f0e * ColorGrading_Misc.z))));
+                    var_1abde = mix(ColorGrading_Saturation_Shadows.xyz, ColorGrading_Saturation_Midtones.xyz, vec3((var_830e7 - (var_333af * ColorGrading_Misc.z)) / (var_333af - (var_333af * ColorGrading_Misc.z))));
                 }
                 else
                 {
                     highp vec3 var_99fe9;
-                    if ((var_830e7 > var_b9f0e) && var_399ef)
+                    if ((var_830e7 > var_333af) && var_399ef)
                     {
-                        var_99fe9 = mix(ColorGrading_Saturation_Midtones.xyz, ColorGrading_Saturation_Highlights.xyz, vec3((var_830e7 - var_b9f0e) / ((var_b9f0e * ColorGrading_Misc.y) - var_b9f0e)));
+                        var_99fe9 = mix(ColorGrading_Saturation_Midtones.xyz, ColorGrading_Saturation_Highlights.xyz, vec3((var_830e7 - var_333af) / ((var_333af * ColorGrading_Misc.y) - var_333af)));
                     }
                     else
                     {
@@ -334,7 +334,7 @@ void main() {
     bool var_12e11;
     if (var_79dd7)
     {
-        var_12e11 = var_830e7 >= (var_b9f0e * ColorGrading_Misc.y);
+        var_12e11 = var_830e7 >= (var_333af * ColorGrading_Misc.y);
     }
     else
     {
@@ -350,7 +350,7 @@ void main() {
         bool var_430d4;
         if (var_a07bd)
         {
-            var_430d4 = var_830e7 <= (var_b9f0e * ColorGrading_Misc.z);
+            var_430d4 = var_830e7 <= (var_333af * ColorGrading_Misc.z);
         }
         else
         {
@@ -367,16 +367,16 @@ void main() {
             if (ColorGrading_Gain_Midtones.w != 0.0)
             {
                 highp vec3 var_162e8;
-                if ((var_830e7 < var_b9f0e) && var_a07bd)
+                if ((var_830e7 < var_333af) && var_a07bd)
                 {
-                    var_162e8 = mix(ColorGrading_Gain_Shadows.xyz, ColorGrading_Gain_Midtones.xyz, vec3((var_830e7 - (var_b9f0e * ColorGrading_Misc.z)) / (var_b9f0e - (var_b9f0e * ColorGrading_Misc.z))));
+                    var_162e8 = mix(ColorGrading_Gain_Shadows.xyz, ColorGrading_Gain_Midtones.xyz, vec3((var_830e7 - (var_333af * ColorGrading_Misc.z)) / (var_333af - (var_333af * ColorGrading_Misc.z))));
                 }
                 else
                 {
                     highp vec3 var_15cd3;
-                    if ((var_830e7 > var_b9f0e) && var_79dd7)
+                    if ((var_830e7 > var_333af) && var_79dd7)
                     {
-                        var_15cd3 = mix(ColorGrading_Gain_Midtones.xyz, ColorGrading_Gain_Highlights.xyz, vec3((var_830e7 - var_b9f0e) / ((var_b9f0e * ColorGrading_Misc.y) - var_b9f0e)));
+                        var_15cd3 = mix(ColorGrading_Gain_Midtones.xyz, ColorGrading_Gain_Highlights.xyz, vec3((var_830e7 - var_333af) / ((var_333af * ColorGrading_Misc.y) - var_333af)));
                     }
                     else
                     {
@@ -399,7 +399,7 @@ void main() {
     bool var_1e2a1;
     if (var_77cce)
     {
-        var_1e2a1 = var_830e7 >= (var_b9f0e * ColorGrading_Misc.y);
+        var_1e2a1 = var_830e7 >= (var_333af * ColorGrading_Misc.y);
     }
     else
     {
@@ -415,7 +415,7 @@ void main() {
         bool var_f7a29;
         if (var_6c659)
         {
-            var_f7a29 = var_830e7 <= (var_b9f0e * ColorGrading_Misc.z);
+            var_f7a29 = var_830e7 <= (var_333af * ColorGrading_Misc.z);
         }
         else
         {
@@ -432,16 +432,16 @@ void main() {
             if (ColorGrading_Offset_Midtones.w != 0.0)
             {
                 highp vec3 var_0e80d;
-                if ((var_830e7 < var_b9f0e) && var_6c659)
+                if ((var_830e7 < var_333af) && var_6c659)
                 {
-                    var_0e80d = mix(ColorGrading_Offset_Shadows.xyz, ColorGrading_Offset_Midtones.xyz, vec3((var_830e7 - (var_b9f0e * ColorGrading_Misc.z)) / (var_b9f0e - (var_b9f0e * ColorGrading_Misc.z))));
+                    var_0e80d = mix(ColorGrading_Offset_Shadows.xyz, ColorGrading_Offset_Midtones.xyz, vec3((var_830e7 - (var_333af * ColorGrading_Misc.z)) / (var_333af - (var_333af * ColorGrading_Misc.z))));
                 }
                 else
                 {
                     highp vec3 var_c972b;
-                    if ((var_830e7 > var_b9f0e) && var_77cce)
+                    if ((var_830e7 > var_333af) && var_77cce)
                     {
-                        var_c972b = mix(ColorGrading_Offset_Midtones.xyz, ColorGrading_Offset_Highlights.xyz, vec3((var_830e7 - var_b9f0e) / ((var_b9f0e * ColorGrading_Misc.y) - var_b9f0e)));
+                        var_c972b = mix(ColorGrading_Offset_Midtones.xyz, ColorGrading_Offset_Highlights.xyz, vec3((var_830e7 - var_333af) / ((var_333af * ColorGrading_Misc.y) - var_333af)));
                     }
                     else
                     {
@@ -459,7 +459,7 @@ void main() {
         }
         var_3ee3f = var_7f804;
     }
-    highp vec3 var_19d0d = max(max(max(mix(vec3(dot(var_9ec15, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875))), var_9ec15, var_71176), vec3(0.0)) * var_e1a95, vec3(0.0)) + (vec3(var_b9f0e) * var_3ee3f), vec3(0.0));
+    highp vec3 var_19d0d = max(max(max(mix(vec3(dot(var_9ec15, vec3(0.2125999927520751953125, 0.715200006961822509765625, 0.072200000286102294921875))), var_9ec15, var_71176), vec3(0.0)) * var_e1a95, vec3(0.0)) + (vec3(var_333af) * var_3ee3f), vec3(0.0));
     highp float var_4a042;
     if (LuminanceMinMaxAndWhitePointAndMinWhitePoint.z < LuminanceMinMaxAndWhitePointAndMinWhitePoint.w)
     {
@@ -469,7 +469,7 @@ void main() {
     {
         var_4a042 = LuminanceMinMaxAndWhitePointAndMinWhitePoint.z;
     }
-    highp float var_cc29b = (0.180000007152557373046875 / var_b9f0e) * var_482cd;
+    highp float var_cc29b = (0.180000007152557373046875 / var_333af) * var_482cd;
     highp vec3 var_93eae = var_19d0d * var_cc29b;
     highp vec3 var_95052;
     if (TonemapParams0.y >= 0.5)

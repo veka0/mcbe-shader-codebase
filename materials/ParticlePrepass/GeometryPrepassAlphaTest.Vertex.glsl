@@ -105,11 +105,11 @@ out vec2 v_vanillaLighting;
 out vec3 v_worldPos;
 void main() {
     vec4 var_ab86e = vec4(0.0);
-    uint var_11ea4 = uint(a_texcoord1.x * 65535.0) & 65535u;
-    uint var_8379c = uint(a_texcoord1.y * 65535.0) & 65535u;
-    uvec4 var_36a75 = uvec4(var_11ea4 >> 8u, var_11ea4 & 255u, var_8379c >> 8u, var_8379c & 255u);
-    uvec4 var_fc127 = var_36a75;
-    uvec4 var_0245b = var_36a75;
+    uint var_712fc = uint(a_texcoord1.x * 65535.0);
+    uint var_bda6f = uint(a_texcoord1.y * 65535.0);
+    uvec4 var_304d1 = uvec4((var_712fc & 65535u) >> 8u, var_712fc & 255u, (var_bda6f & 65535u) >> 8u, var_bda6f & 255u);
+    uvec4 var_fc127 = var_304d1;
+    uvec4 var_0245b = var_304d1;
 #ifdef INSTANCING__OFF
     vec4 var_a67a8 = u_model[0] * vec4(a_position, 1.0);
 #endif
@@ -129,7 +129,7 @@ void main() {
     var_8e1af[2] = var_67767;
     v_bitangent = (u_model[0] * vec4(cross(a_normal.xyz, a_tangent.xyz) * a_tangent.w, 0.0)).xyz;
     v_color0 = a_color0;
-    v_coloredLighting = vec3(var_36a75.xyz) * vec3(0.0039215688593685626983642578125);
+    v_coloredLighting = vec3(var_304d1.xyz) * vec3(0.0039215688593685626983642578125);
     v_fog = vec4(FogColor.xyz, clamp(((var_ab86e.z / FogAndDistanceControl.z) - FogAndDistanceControl.x) / (FogAndDistanceControl.y - FogAndDistanceControl.x), 0.0, 1.0));
     v_normal = a_normal.xyz;
     v_prevWorldPos = vec3(0.0);

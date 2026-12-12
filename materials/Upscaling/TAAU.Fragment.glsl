@@ -49,19 +49,19 @@ void main() {
     ivec2 var_2c3be = ivec2(int(round(var_56e6a.x)), int(round(var_56e6a.y)));
     highp vec4 var_d6123 = texelFetch(s_InputFinalColor, var_2c3be, 0);
     highp vec2 var_eab04;
-    highp vec3 var_01fa5;
-    highp vec3 var_24173;
-    var_24173 = var_d6123.xyz * var_d6123.xyz;
-    var_01fa5 = var_d6123.xyz;
+    highp vec3 var_d4258;
+    highp vec3 var_41041;
+    var_41041 = var_d6123.xyz * var_d6123.xyz;
+    var_d4258 = var_d6123.xyz;
     var_eab04 = texelFetch(s_InputBufferMotionVectors, var_2c3be, 0).zw;
     highp vec3 var_c3970;
     highp vec3 var_268f2;
     highp vec2 var_b75b3;
-    for (int var_66671 = -1; var_66671 <= 1; var_24173 = var_268f2, var_01fa5 = var_c3970, var_eab04 = var_b75b3, var_66671++)
+    for (int var_66671 = -1; var_66671 <= 1; var_41041 = var_268f2, var_d4258 = var_c3970, var_eab04 = var_b75b3, var_66671++)
     {
         var_b75b3 = var_eab04;
-        var_268f2 = var_24173;
-        var_c3970 = var_01fa5;
+        var_268f2 = var_41041;
+        var_c3970 = var_d4258;
         highp vec3 var_671cd;
         highp vec3 var_74095;
         highp vec2 var_cbc1b;
@@ -101,28 +101,28 @@ void main() {
         }
     }
     highp vec2 var_6a6cb = var_eab04 * RenderResolution.xy;
-    highp vec3 var_9ea21 = var_01fa5 * vec3(0.111111111938953399658203125);
-    highp vec3 var_15974 = sqrt(max(vec3(0.0), (var_24173 * vec3(0.111111111938953399658203125)) - (var_9ea21 * var_9ea21)));
+    highp vec3 var_43f6d = var_d4258 * vec3(0.111111111938953399658203125);
+    highp vec3 var_1aa3d = sqrt(max(vec3(0.0), (var_41041 * vec3(0.111111111938953399658203125)) - (vec3(0.012345679104328155517578125) * (var_d4258 * var_d4258))));
     highp float var_5ea54 = smoothstep(0.0, 1.0, sqrt(dot(var_6a6cb, var_6a6cb)));
     highp float var_80b18 = mix(TAAUpscalingParameters.y, TAAUpscalingParameters.x, var_5ea54);
-    highp vec3 var_5ae17 = var_9ea21 - (var_15974 * var_80b18);
-    highp vec3 var_ad110 = var_9ea21 + (var_15974 * var_80b18);
+    highp vec3 var_5ae17 = var_43f6d - (var_1aa3d * var_80b18);
+    highp vec3 var_ad110 = var_43f6d + (var_1aa3d * var_80b18);
     highp vec2 var_589d9 = clamp(vec2(float(var_0c083) + 0.5, float(var_52540) + 0.5) - (var_6a6cb * ResolutionRatiosAndFPEpsilon.y), vec2(0.0), DisplayResolution.xy - vec2(1.0));
     highp vec2 var_fc97f = floor(var_589d9 - vec2(0.5));
     highp vec2 var_dcdb2 = var_fc97f + vec2(0.5);
     highp vec2 var_23409 = clamp(var_589d9 - var_dcdb2, vec2(0.0), vec2(1.0));
-    highp vec2 var_57836 = var_23409 * var_23409;
-    highp vec2 var_571fa = var_57836 * var_23409;
-    highp vec2 var_d4010 = var_57836 - ((var_571fa + var_23409) * 0.5);
-    highp vec2 var_c67d5 = var_d4010;
-    highp vec2 var_4024f = ((var_571fa * 1.5) - (var_57836 * 2.5)) + vec2(1.0);
-    highp vec2 var_9857d = (var_571fa - var_57836) * 0.5;
-    highp vec2 var_b0290 = var_9857d;
-    highp vec2 var_dd35c = ((vec2(1.0) - var_d4010) - var_4024f) - var_9857d;
-    highp vec2 var_3c8bb = var_4024f + var_dd35c;
-    highp vec2 var_440e4 = var_3c8bb;
+    highp vec2 var_c5909 = var_23409 * var_23409;
+    highp vec2 var_84867 = var_c5909 * var_23409;
+    highp vec2 var_ea90d = var_c5909 - ((var_84867 + var_23409) * 0.5);
+    highp vec2 var_c67d5 = var_ea90d;
+    highp vec2 var_7b7df = (var_84867 * 1.5) - (var_c5909 * 2.5);
+    highp vec2 var_ad23c = (var_84867 - var_c5909) * 0.5;
+    highp vec2 var_b0290 = var_ad23c;
+    highp vec2 var_d49f4 = (-(var_ea90d + var_7b7df)) - var_ad23c;
+    highp vec2 var_32853 = (var_7b7df + vec2(1.0)) + var_d49f4;
+    highp vec2 var_440e4 = var_32853;
     highp vec2 var_c3361 = (var_fc97f + vec2(-0.5)) * RecipDisplayResolution.xy;
-    highp vec2 var_cb2ce = (var_dcdb2 + (var_dd35c / var_3c8bb)) * RecipDisplayResolution.xy;
+    highp vec2 var_cb2ce = (var_dcdb2 + (var_d49f4 / var_32853)) * RecipDisplayResolution.xy;
     highp vec2 var_cd521 = (var_fc97f + vec2(2.5)) * RecipDisplayResolution.xy;
     highp vec3 var_b4acb = (((((textureLod(s_InputTAAHistory, vec2(var_c3361.x, var_c3361.y), 0.0).xyz * (var_c67d5.x * var_c67d5.y)) + (textureLod(s_InputTAAHistory, vec2(var_c3361.x, var_cb2ce.y), 0.0).xyz * (var_c67d5.x * var_440e4.y))) + (textureLod(s_InputTAAHistory, vec2(var_c3361.x, var_cd521.y), 0.0).xyz * (var_c67d5.x * var_b0290.y))) + (textureLod(s_InputTAAHistory, vec2(var_cb2ce.x, var_c3361.y), 0.0).xyz * (var_440e4.x * var_c67d5.y))) + (textureLod(s_InputTAAHistory, vec2(var_cb2ce.x, var_cb2ce.y), 0.0).xyz * (var_440e4.x * var_440e4.y))) + (textureLod(s_InputTAAHistory, vec2(var_cb2ce.x, var_cd521.y), 0.0).xyz * (var_440e4.x * var_b0290.y));
     highp vec3 var_34a79 = max(vec3(0.0), ((var_b4acb + (textureLod(s_InputTAAHistory, vec2(var_cd521.x, var_c3361.y), 0.0).xyz * (var_b0290.x * var_c67d5.y))) + (textureLod(s_InputTAAHistory, vec2(var_cd521.x, var_cb2ce.y), 0.0).xyz * (var_b0290.x * var_440e4.y))) + (textureLod(s_InputTAAHistory, vec2(var_cd521.x, var_cd521.y), 0.0).xyz * (var_b0290.x * var_b0290.y)));

@@ -139,9 +139,9 @@ void main() {
     bool var_8ed6d;
     func_58137(var_fbb16, var_8ed6d);
     var_fbb16.w = var_8ed6d ? 0.0 : 1.0;
-    highp vec4 var_4491d = var_fbb16;
+    highp vec4 var_5295c = var_fbb16;
 #ifdef DITHERING__OFF
-    if (false || (var_4491d.w < 0.5))
+    if (var_5295c.w < 0.5)
 #endif
 #ifdef DITHERING__ON
     highp vec2 var_42b21 = DitherParams2[2].xy;
@@ -161,17 +161,17 @@ void main() {
     {
         var_2935c = false;
     }
-    if (var_2935c || (var_4491d.w < 0.5))
+    if (var_2935c || (var_5295c.w < 0.5))
     {
 #endif
         discard;
     }
-    highp vec4 var_1179b = var_4491d;
+    highp vec4 var_1179b = var_5295c;
     highp vec3 var_d7803 = var_1179b.xyz * v_color0.xyz;
-    var_4491d.x = var_d7803.x;
-    var_4491d.y = var_d7803.y;
-    var_4491d.z = var_d7803.z;
-    highp vec4 var_49453 = vec4(texture(s_LightMapTexture, v_lightmapUV).xyz * var_4491d.xyz, var_4491d.w);
+    var_5295c.x = var_d7803.x;
+    var_5295c.y = var_d7803.y;
+    var_5295c.z = var_d7803.z;
+    highp vec4 var_49453 = vec4(texture(s_LightMapTexture, v_lightmapUV).xyz * var_5295c.xyz, var_5295c.w);
     highp vec4 var_72c1b = var_49453;
     highp vec3 var_8a63e = mix(var_49453.xyz, FogColor.xyz, vec3(v_fog.w));
     var_72c1b.x = var_8a63e.x;

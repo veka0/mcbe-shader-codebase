@@ -146,22 +146,22 @@ void main() {
     highp vec4 var_90407 = texture(s_MatTexture, v_texcoord0);
     highp vec4 var_a9236 = var_90407;
     highp vec4 var_a6640 = var_90407;
-    bool var_4bad2;
-    var_4bad2 = true;
+    bool var_b5095;
+    var_b5095 = true;
     bool var_882cd;
-    for (int var_55d98 = 0; var_55d98 < int(PatternCount.x); var_4bad2 = var_882cd, var_55d98++)
+    for (int var_55d98 = 0; var_55d98 < int(PatternCount.x); var_b5095 = var_882cd, var_55d98++)
     {
         highp vec4 var_96930 = texture(s_MatTexture2, (PatternUVOffsetsAndScales[var_55d98].zw * v_texcoord0) + PatternUVOffsetsAndScales[var_55d98].xy) * PatternColors[var_55d98];
         highp vec4 var_b767e = var_96930;
         var_a6640 = mix(var_a6640, var_96930, vec4(var_b767e.w));
         bool var_36460;
-        if (var_4bad2)
+        if (var_b5095)
         {
             var_36460 = var_b767e.w > 0.5;
         }
         else
         {
-            var_36460 = var_4bad2;
+            var_36460 = var_b5095;
         }
         if (var_36460)
         {
@@ -169,13 +169,13 @@ void main() {
         }
         else
         {
-            var_882cd = var_4bad2;
+            var_882cd = var_b5095;
         }
     }
     var_a6640.w = 1.0;
     var_a9236 = var_a6640;
     int var_2ca46;
-    if (var_4bad2 == false)
+    if (!var_b5095)
     {
         var_2ca46 = var_75c93 & (-2);
     }
@@ -245,7 +245,7 @@ void main() {
         var_c77d1 = EmissiveUniform.x;
         var_f7888 = MetalnessUniform.x;
     }
-    highp vec4 var_a9d56 = BlockLightColor;
+    highp vec4 var_04578 = BlockLightColor;
     highp vec4 var_d93e5 = vec4(var_f7876.xyz, var_1d587.w);
     highp vec4 var_33385 = vec4(0.0);
     var_d93e5.x = var_f7876.x;
@@ -301,13 +301,13 @@ void main() {
     uvec2 var_f7a74 = uvec2(var_768db.x & 255u, var_768db.y & 255u);
     uvec2 var_cc1c7 = var_63c1c.zw;
     uvec2 var_8bc3e = uvec2(var_cc1c7.x & 255u, var_cc1c7.y & 255u);
-    uvec2 var_a74c0 = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
+    uvec2 var_736cb = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
     highp vec3 var_0b329 = normalize(v_normal);
     bvec3 var_50211 = greaterThanEqual(abs(var_0b329), vec3(0.9900000095367431640625));
-    ivec3 var_f1fb7 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
-    ivec3 var_6364f = abs(var_f1fb7);
-    uvec2 var_5909e = uvec2(uint(clamp(var_5ad51, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_c77d1, 0.0, 1.0) * 255.0) & 255u);
-    bgfx_FragData0 = uvec4((var_5909e.x << 8u) | var_5909e.y, var_a74c0.x, var_a74c0.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_a9d56.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_6364f.x + var_6364f.z) | uint((var_6364f.y + var_6364f.z) << 1)) | uint(int(any(equal(vec3(var_f1fb7), vec3(-1.0)))) << 2)) & 7u) << uint(9)));
+    ivec3 var_3e496 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
+    ivec3 var_acbbe = abs(var_3e496);
+    uvec2 var_a3e00 = uvec2(uint(clamp(var_5ad51, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_c77d1, 0.0, 1.0) * 255.0) & 255u);
+    bgfx_FragData0 = uvec4((var_a3e00.x << 8u) | var_a3e00.y, var_736cb.x, var_736cb.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_04578.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_acbbe.x + var_acbbe.z) | uint((var_acbbe.y + var_acbbe.z) << 1)) | uint(any(equal(vec3(var_3e496), vec3(-1.0))) ? 4 : 0)) & 7u) << uint(9)));
     bgfx_FragData1 = var_d93e5;
     bgfx_FragData2 = var_33385;
 }

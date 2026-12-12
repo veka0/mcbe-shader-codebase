@@ -45,8 +45,8 @@ struct FloatEntry {
     float data;
 };
 
-layout(binding = 1, std430) buffer s_GpuEntryBuffer { GpuVolumeEntry GpuEntryBuffer[]; } var_c8427;
-layout(binding = 3, std430) buffer s_TransitioningGpuEntryBuffer { GpuVolumeEntry TransitioningGpuEntryBuffer[]; } var_47161;
+layout(binding = 1, std430) buffer s_GpuEntryBuffer { GpuVolumeEntry GpuEntryBuffer[]; } var_3e154;
+layout(binding = 3, std430) buffer s_TransitioningGpuEntryBuffer { GpuVolumeEntry TransitioningGpuEntryBuffer[]; } var_cb93f;
 layout(binding = 0, std430) buffer s_DirtyVolumeKeys { UintEntry DirtyVolumeKeys[]; } var_40823;
 layout(binding = 5, std430) buffer s_VoxelBuffer { VoxelNode VoxelBuffer[]; } var_509cd;
 layout(binding = 4, std430) buffer s_TransitioningVoxelBuffer { VoxelNode TransitioningVoxelBuffer[]; } var_7ca69;
@@ -57,7 +57,7 @@ uniform vec4 TransitioningAmbientScalar;
 uniform vec4 TransitioningGpuEntryBufferCapacity;
 uniform vec4 TransitioningVolumesLayerCount;
 shared uint sTransitionOffsetCache[32];
-void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17, inout ivec4 arg_ebd58) {
+void func_d5f37(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17, inout ivec4 arg_ebd58) {
     if (arg_9a3a5 < 32u)
     {
         arg_cc2dc = sTransitionOffsetCache[arg_9a3a5];
@@ -66,8 +66,8 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
     }
     ivec4 loc_3b1b6 = ivec4(arg_ebd58.xyz, int(arg_9a3a5));
     ivec4 loc_18509 = loc_3b1b6;
-    int loc_702ca = (loc_18509.x & 65535) | (loc_18509.y << 16);
-    int loc_0062b = (loc_18509.z & 65535) | (loc_18509.w << 16);
+    int loc_0c03b = (loc_18509.x & 65535) | (loc_18509.y << 16);
+    int loc_5471c = (loc_18509.z & 65535) | (loc_18509.w << 16);
     ivec4 loc_22622 = loc_3b1b6;
     uint loc_e0ed4 = uint(loc_22622.x) * 1540483477u;
     uint loc_a1c62 = uint(loc_22622.y) * 1540483477u;
@@ -77,15 +77,15 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
     uint loc_0053f = (loc_4df2f ^ (loc_4df2f >> uint(13))) * 1540483477u;
     uint loc_df266 = loc_0053f ^ (loc_0053f >> uint(15));
     uint loc_be8b0 = (loc_df266 ^ (loc_df266 >> uint(16))) & 65535u;
-    uint loc_28df8 = loc_be8b0 | uint(loc_be8b0 == 0u);
+    uint loc_11460 = loc_be8b0 | uint(loc_be8b0 == 0u);
     uint loc_6b949 = uint(TransitioningGpuEntryBufferCapacity.x);
     int loc_51ba1;
-    uint loc_ac8fa;
+    uint loc_30eb1;
     bool loc_064aa;
     uint loc_23e5d;
     loc_23e5d = 0u;
     loc_064aa = false;
-    loc_ac8fa = loc_28df8 & (loc_6b949 - 1u);
+    loc_30eb1 = loc_11460 & (loc_6b949 - 1u);
     loc_51ba1 = 0;
     bool loc_06f21;
     uint loc_8736f;
@@ -96,26 +96,8 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
     {
         if (loc_51ba1 < 8)
         {
-            uint loc_cdb85 = uint(var_47161.TransitioningGpuEntryBuffer[loc_ac8fa].hash) & 65535u;
-            bool loc_1ceed = loc_cdb85 == loc_28df8;
-            bool loc_f4f2f;
-            if (loc_1ceed)
-            {
-                loc_f4f2f = var_47161.TransitioningGpuEntryBuffer[loc_ac8fa].packed_xy == loc_702ca;
-            }
-            else
-            {
-                loc_f4f2f = loc_1ceed;
-            }
-            bool loc_f3d93;
-            if (loc_f4f2f)
-            {
-                loc_f3d93 = var_47161.TransitioningGpuEntryBuffer[loc_ac8fa].packed_zw == loc_0062b;
-            }
-            else
-            {
-                loc_f3d93 = loc_f4f2f;
-            }
+            uint loc_0c9da = uint(var_cb93f.TransitioningGpuEntryBuffer[loc_30eb1].hash) & 65535u;
+            bool loc_4dedf = all(bvec2(all(bvec2(loc_0c9da == loc_11460, var_cb93f.TransitioningGpuEntryBuffer[loc_30eb1].packed_xy == loc_0c03b)), var_cb93f.TransitioningGpuEntryBuffer[loc_30eb1].packed_zw == loc_5471c));
             if (loc_064aa)
             {
                 loc_5f390 = loc_23e5d;
@@ -123,9 +105,9 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
             else
             {
                 uint loc_d77c3;
-                if (loc_f3d93)
+                if (loc_4dedf)
                 {
-                    loc_d77c3 = uint(var_47161.TransitioningGpuEntryBuffer[loc_ac8fa].user_data);
+                    loc_d77c3 = uint(var_cb93f.TransitioningGpuEntryBuffer[loc_30eb1].user_data);
                 }
                 else
                 {
@@ -133,9 +115,9 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
                 }
                 loc_5f390 = loc_d77c3;
             }
-            loc_06f21 = loc_064aa || loc_f3d93;
-            loc_8736f = (loc_ac8fa + 1u) & (loc_6b949 - 1u);
-            if (loc_06f21 || (loc_cdb85 == 0u))
+            loc_06f21 = loc_064aa || loc_4dedf;
+            loc_8736f = (loc_30eb1 + 1u) & (loc_6b949 - 1u);
+            if (loc_06f21 || (loc_0c9da == 0u))
             {
                 loc_1d3fd = loc_06f21;
                 loc_94970 = loc_5f390;
@@ -143,7 +125,7 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
             }
             loc_23e5d = loc_5f390;
             loc_064aa = loc_06f21;
-            loc_ac8fa = loc_8736f;
+            loc_30eb1 = loc_8736f;
             loc_51ba1++;
             continue;
         }
@@ -157,7 +139,7 @@ void func_af205(inout uint arg_9a3a5, inout uint arg_cc2dc, inout bool arg_e4a17
     arg_cc2dc = loc_94970 >> 2u;
     arg_e4a17 = loc_1d3fd;
 }
-void func_be8a9() {
+void func_95a96() {
     bool loc_f91a4 = gl_GlobalInvocationID.y < uint(DirtyVolumeCount.x);
     ivec4 loc_2ee36;
     if (loc_f91a4)
@@ -180,8 +162,8 @@ void func_be8a9() {
     {
         ivec4 loc_6c45e = ivec4(loc_2ee36.xyz, 0);
         ivec4 loc_bdc37 = loc_6c45e;
-        int loc_ab334 = (loc_bdc37.x & 65535) | (loc_bdc37.y << 16);
-        int loc_76717 = (loc_bdc37.z & 65535) | (loc_bdc37.w << 16);
+        int loc_34fe3 = (loc_bdc37.x & 65535) | (loc_bdc37.y << 16);
+        int loc_f3ffa = (loc_bdc37.z & 65535) | (loc_bdc37.w << 16);
         ivec4 loc_4e614 = loc_6c45e;
         uint loc_48d5b = uint(loc_4e614.x) * 1540483477u;
         uint loc_d322d = uint(loc_4e614.y) * 1540483477u;
@@ -191,15 +173,15 @@ void func_be8a9() {
         uint loc_2545b = (loc_fd4f6 ^ (loc_fd4f6 >> uint(13))) * 1540483477u;
         uint loc_19f5a = loc_2545b ^ (loc_2545b >> uint(15));
         uint loc_065df = (loc_19f5a ^ (loc_19f5a >> uint(16))) & 65535u;
-        uint loc_c4ba2 = loc_065df | uint(loc_065df == 0u);
+        uint loc_a8fc9 = loc_065df | uint(loc_065df == 0u);
         uint loc_980a9 = uint(GpuEntryBufferCapacity.x);
         int loc_d6224;
-        uint loc_75570;
+        uint loc_08d18;
         bool loc_87a71;
         uint loc_8e0b6;
         loc_8e0b6 = 0u;
         loc_87a71 = false;
-        loc_75570 = loc_c4ba2 & (loc_980a9 - 1u);
+        loc_08d18 = loc_a8fc9 & (loc_980a9 - 1u);
         loc_d6224 = 0;
         bool loc_4f504;
         uint loc_d350f;
@@ -210,26 +192,8 @@ void func_be8a9() {
         {
             if (loc_d6224 < 8)
             {
-                uint loc_a70f2 = uint(var_c8427.GpuEntryBuffer[loc_75570].hash) & 65535u;
-                bool loc_734de = loc_a70f2 == loc_c4ba2;
-                bool loc_e4213;
-                if (loc_734de)
-                {
-                    loc_e4213 = var_c8427.GpuEntryBuffer[loc_75570].packed_xy == loc_ab334;
-                }
-                else
-                {
-                    loc_e4213 = loc_734de;
-                }
-                bool loc_ec5a7;
-                if (loc_e4213)
-                {
-                    loc_ec5a7 = var_c8427.GpuEntryBuffer[loc_75570].packed_zw == loc_76717;
-                }
-                else
-                {
-                    loc_ec5a7 = loc_e4213;
-                }
+                uint loc_bf89e = uint(var_3e154.GpuEntryBuffer[loc_08d18].hash) & 65535u;
+                bool loc_d5fbf = all(bvec2(all(bvec2(loc_bf89e == loc_a8fc9, var_3e154.GpuEntryBuffer[loc_08d18].packed_xy == loc_34fe3)), var_3e154.GpuEntryBuffer[loc_08d18].packed_zw == loc_f3ffa));
                 if (loc_87a71)
                 {
                     loc_e1ab1 = loc_8e0b6;
@@ -237,9 +201,9 @@ void func_be8a9() {
                 else
                 {
                     uint loc_5ebd4;
-                    if (loc_ec5a7)
+                    if (loc_d5fbf)
                     {
-                        loc_5ebd4 = uint(var_c8427.GpuEntryBuffer[loc_75570].user_data);
+                        loc_5ebd4 = uint(var_3e154.GpuEntryBuffer[loc_08d18].user_data);
                     }
                     else
                     {
@@ -247,9 +211,9 @@ void func_be8a9() {
                     }
                     loc_e1ab1 = loc_5ebd4;
                 }
-                loc_4f504 = loc_87a71 || loc_ec5a7;
-                loc_d350f = (loc_75570 + 1u) & (loc_980a9 - 1u);
-                if (loc_4f504 || (loc_a70f2 == 0u))
+                loc_4f504 = loc_87a71 || loc_d5fbf;
+                loc_d350f = (loc_08d18 + 1u) & (loc_980a9 - 1u);
+                if (loc_4f504 || (loc_bf89e == 0u))
                 {
                     loc_8040f = loc_4f504;
                     loc_f6fcc = loc_e1ab1;
@@ -257,7 +221,7 @@ void func_be8a9() {
                 }
                 loc_8e0b6 = loc_e1ab1;
                 loc_87a71 = loc_4f504;
-                loc_75570 = loc_d350f;
+                loc_08d18 = loc_d350f;
                 loc_d6224++;
                 continue;
             }
@@ -270,8 +234,8 @@ void func_be8a9() {
         }
         ivec4 loc_3e3dc = ivec4(loc_2ee36.xyz, 1);
         ivec4 loc_04003 = loc_3e3dc;
-        int loc_c1719 = (loc_04003.x & 65535) | (loc_04003.y << 16);
-        int loc_dd71d = (loc_04003.z & 65535) | (loc_04003.w << 16);
+        int loc_74950 = (loc_04003.x & 65535) | (loc_04003.y << 16);
+        int loc_8c196 = (loc_04003.z & 65535) | (loc_04003.w << 16);
         ivec4 loc_bfd0f = loc_3e3dc;
         uint loc_0cd1e = uint(loc_bfd0f.x) * 1540483477u;
         uint loc_8761e = uint(loc_bfd0f.y) * 1540483477u;
@@ -281,15 +245,15 @@ void func_be8a9() {
         uint loc_7f298 = (loc_0dfdf ^ (loc_0dfdf >> uint(13))) * 1540483477u;
         uint loc_98e42 = loc_7f298 ^ (loc_7f298 >> uint(15));
         uint loc_a6111 = (loc_98e42 ^ (loc_98e42 >> uint(16))) & 65535u;
-        uint loc_793a7 = loc_a6111 | uint(loc_a6111 == 0u);
+        uint loc_85590 = loc_a6111 | uint(loc_a6111 == 0u);
         uint loc_83694 = uint(GpuEntryBufferCapacity.x);
         int loc_e0407;
-        uint loc_4f652;
+        uint loc_b758c;
         bool loc_756b0;
         uint loc_3b3f7;
         loc_3b3f7 = 0u;
         loc_756b0 = false;
-        loc_4f652 = loc_793a7 & (loc_83694 - 1u);
+        loc_b758c = loc_85590 & (loc_83694 - 1u);
         loc_e0407 = 0;
         bool loc_47863;
         uint loc_4d9ec;
@@ -300,26 +264,8 @@ void func_be8a9() {
         {
             if (loc_e0407 < 8)
             {
-                uint loc_f074a = uint(var_c8427.GpuEntryBuffer[loc_4f652].hash) & 65535u;
-                bool loc_cd5f3 = loc_f074a == loc_793a7;
-                bool loc_4425f;
-                if (loc_cd5f3)
-                {
-                    loc_4425f = var_c8427.GpuEntryBuffer[loc_4f652].packed_xy == loc_c1719;
-                }
-                else
-                {
-                    loc_4425f = loc_cd5f3;
-                }
-                bool loc_d5e1b;
-                if (loc_4425f)
-                {
-                    loc_d5e1b = var_c8427.GpuEntryBuffer[loc_4f652].packed_zw == loc_dd71d;
-                }
-                else
-                {
-                    loc_d5e1b = loc_4425f;
-                }
+                uint loc_aba79 = uint(var_3e154.GpuEntryBuffer[loc_b758c].hash) & 65535u;
+                bool loc_5f46d = all(bvec2(all(bvec2(loc_aba79 == loc_85590, var_3e154.GpuEntryBuffer[loc_b758c].packed_xy == loc_74950)), var_3e154.GpuEntryBuffer[loc_b758c].packed_zw == loc_8c196));
                 if (loc_756b0)
                 {
                     loc_c9324 = loc_3b3f7;
@@ -327,9 +273,9 @@ void func_be8a9() {
                 else
                 {
                     uint loc_29941;
-                    if (loc_d5e1b)
+                    if (loc_5f46d)
                     {
-                        loc_29941 = uint(var_c8427.GpuEntryBuffer[loc_4f652].user_data);
+                        loc_29941 = uint(var_3e154.GpuEntryBuffer[loc_b758c].user_data);
                     }
                     else
                     {
@@ -337,9 +283,9 @@ void func_be8a9() {
                     }
                     loc_c9324 = loc_29941;
                 }
-                loc_47863 = loc_756b0 || loc_d5e1b;
-                loc_4d9ec = (loc_4f652 + 1u) & (loc_83694 - 1u);
-                if (loc_47863 || (loc_f074a == 0u))
+                loc_47863 = loc_756b0 || loc_5f46d;
+                loc_4d9ec = (loc_b758c + 1u) & (loc_83694 - 1u);
+                if (loc_47863 || (loc_aba79 == 0u))
                 {
                     loc_15d4a = loc_47863;
                     loc_d4bbd = loc_c9324;
@@ -347,7 +293,7 @@ void func_be8a9() {
                 }
                 loc_3b3f7 = loc_c9324;
                 loc_756b0 = loc_47863;
-                loc_4f652 = loc_4d9ec;
+                loc_b758c = loc_4d9ec;
                 loc_e0407++;
                 continue;
             }
@@ -360,8 +306,8 @@ void func_be8a9() {
         }
         ivec4 loc_3eeeb = ivec4(loc_2ee36.xyz, 2);
         ivec4 loc_9d3ac = loc_3eeeb;
-        int loc_e9ebb = (loc_9d3ac.x & 65535) | (loc_9d3ac.y << 16);
-        int loc_00125 = (loc_9d3ac.z & 65535) | (loc_9d3ac.w << 16);
+        int loc_49c15 = (loc_9d3ac.x & 65535) | (loc_9d3ac.y << 16);
+        int loc_1ece3 = (loc_9d3ac.z & 65535) | (loc_9d3ac.w << 16);
         ivec4 loc_efe25 = loc_3eeeb;
         uint loc_9ae3f = uint(loc_efe25.x) * 1540483477u;
         uint loc_000b2 = uint(loc_efe25.y) * 1540483477u;
@@ -371,15 +317,15 @@ void func_be8a9() {
         uint loc_45a46 = (loc_f11ec ^ (loc_f11ec >> uint(13))) * 1540483477u;
         uint loc_9445e = loc_45a46 ^ (loc_45a46 >> uint(15));
         uint loc_afb65 = (loc_9445e ^ (loc_9445e >> uint(16))) & 65535u;
-        uint loc_4b7c5 = loc_afb65 | uint(loc_afb65 == 0u);
+        uint loc_07063 = loc_afb65 | uint(loc_afb65 == 0u);
         uint loc_1bdd1 = uint(GpuEntryBufferCapacity.x);
         int loc_faae1;
-        uint loc_ad5ff;
+        uint loc_46a2a;
         bool loc_66824;
         uint loc_93709;
         loc_93709 = 0u;
         loc_66824 = false;
-        loc_ad5ff = loc_4b7c5 & (loc_1bdd1 - 1u);
+        loc_46a2a = loc_07063 & (loc_1bdd1 - 1u);
         loc_faae1 = 0;
         bool loc_3a09b;
         uint loc_2e330;
@@ -390,26 +336,8 @@ void func_be8a9() {
         {
             if (loc_faae1 < 8)
             {
-                uint loc_90296 = uint(var_c8427.GpuEntryBuffer[loc_ad5ff].hash) & 65535u;
-                bool loc_44ed0 = loc_90296 == loc_4b7c5;
-                bool loc_63659;
-                if (loc_44ed0)
-                {
-                    loc_63659 = var_c8427.GpuEntryBuffer[loc_ad5ff].packed_xy == loc_e9ebb;
-                }
-                else
-                {
-                    loc_63659 = loc_44ed0;
-                }
-                bool loc_be77e;
-                if (loc_63659)
-                {
-                    loc_be77e = var_c8427.GpuEntryBuffer[loc_ad5ff].packed_zw == loc_00125;
-                }
-                else
-                {
-                    loc_be77e = loc_63659;
-                }
+                uint loc_030d4 = uint(var_3e154.GpuEntryBuffer[loc_46a2a].hash) & 65535u;
+                bool loc_ffd92 = all(bvec2(all(bvec2(loc_030d4 == loc_07063, var_3e154.GpuEntryBuffer[loc_46a2a].packed_xy == loc_49c15)), var_3e154.GpuEntryBuffer[loc_46a2a].packed_zw == loc_1ece3));
                 if (loc_66824)
                 {
                     loc_68fb9 = loc_93709;
@@ -417,9 +345,9 @@ void func_be8a9() {
                 else
                 {
                     uint loc_75091;
-                    if (loc_be77e)
+                    if (loc_ffd92)
                     {
-                        loc_75091 = uint(var_c8427.GpuEntryBuffer[loc_ad5ff].user_data);
+                        loc_75091 = uint(var_3e154.GpuEntryBuffer[loc_46a2a].user_data);
                     }
                     else
                     {
@@ -427,9 +355,9 @@ void func_be8a9() {
                     }
                     loc_68fb9 = loc_75091;
                 }
-                loc_3a09b = loc_66824 || loc_be77e;
-                loc_2e330 = (loc_ad5ff + 1u) & (loc_1bdd1 - 1u);
-                if (loc_3a09b || (loc_90296 == 0u))
+                loc_3a09b = loc_66824 || loc_ffd92;
+                loc_2e330 = (loc_46a2a + 1u) & (loc_1bdd1 - 1u);
+                if (loc_3a09b || (loc_030d4 == 0u))
                 {
                     loc_66d24 = loc_3a09b;
                     loc_11c6b = loc_68fb9;
@@ -437,7 +365,7 @@ void func_be8a9() {
                 }
                 loc_93709 = loc_68fb9;
                 loc_66824 = loc_3a09b;
-                loc_ad5ff = loc_2e330;
+                loc_46a2a = loc_2e330;
                 loc_faae1++;
                 continue;
             }
@@ -470,8 +398,8 @@ void func_be8a9() {
     {
         ivec4 loc_a3915 = ivec4(loc_2ee36.xyz, int(gl_LocalInvocationIndex));
         ivec4 loc_3c064 = loc_a3915;
-        int loc_de81d = (loc_3c064.x & 65535) | (loc_3c064.y << 16);
-        int loc_e13b3 = (loc_3c064.z & 65535) | (loc_3c064.w << 16);
+        int loc_76460 = (loc_3c064.x & 65535) | (loc_3c064.y << 16);
+        int loc_4111a = (loc_3c064.z & 65535) | (loc_3c064.w << 16);
         ivec4 loc_1fdc3 = loc_a3915;
         uint loc_0986f = uint(loc_1fdc3.x) * 1540483477u;
         uint loc_1ba40 = uint(loc_1fdc3.y) * 1540483477u;
@@ -481,15 +409,15 @@ void func_be8a9() {
         uint loc_93661 = (loc_a0c1a ^ (loc_a0c1a >> uint(13))) * 1540483477u;
         uint loc_20586 = loc_93661 ^ (loc_93661 >> uint(15));
         uint loc_45352 = (loc_20586 ^ (loc_20586 >> uint(16))) & 65535u;
-        uint loc_2fa48 = loc_45352 | uint(loc_45352 == 0u);
+        uint loc_58c67 = loc_45352 | uint(loc_45352 == 0u);
         uint loc_808c8 = uint(TransitioningGpuEntryBufferCapacity.x);
         int loc_74f15;
-        uint loc_350cc;
+        uint loc_d3162;
         bool loc_54861;
         uint loc_9661e;
         loc_9661e = 0u;
         loc_54861 = false;
-        loc_350cc = loc_2fa48 & (loc_808c8 - 1u);
+        loc_d3162 = loc_58c67 & (loc_808c8 - 1u);
         loc_74f15 = 0;
         bool loc_a5869;
         uint loc_5c38a;
@@ -500,26 +428,8 @@ void func_be8a9() {
         {
             if (loc_74f15 < 8)
             {
-                uint loc_0c95b = uint(var_47161.TransitioningGpuEntryBuffer[loc_350cc].hash) & 65535u;
-                bool loc_120fa = loc_0c95b == loc_2fa48;
-                bool loc_755ce;
-                if (loc_120fa)
-                {
-                    loc_755ce = var_47161.TransitioningGpuEntryBuffer[loc_350cc].packed_xy == loc_de81d;
-                }
-                else
-                {
-                    loc_755ce = loc_120fa;
-                }
-                bool loc_09b56;
-                if (loc_755ce)
-                {
-                    loc_09b56 = var_47161.TransitioningGpuEntryBuffer[loc_350cc].packed_zw == loc_e13b3;
-                }
-                else
-                {
-                    loc_09b56 = loc_755ce;
-                }
+                uint loc_12b0b = uint(var_cb93f.TransitioningGpuEntryBuffer[loc_d3162].hash) & 65535u;
+                bool loc_63f2c = all(bvec2(all(bvec2(loc_12b0b == loc_58c67, var_cb93f.TransitioningGpuEntryBuffer[loc_d3162].packed_xy == loc_76460)), var_cb93f.TransitioningGpuEntryBuffer[loc_d3162].packed_zw == loc_4111a));
                 if (loc_54861)
                 {
                     loc_32464 = loc_9661e;
@@ -527,9 +437,9 @@ void func_be8a9() {
                 else
                 {
                     uint loc_2e7cb;
-                    if (loc_09b56)
+                    if (loc_63f2c)
                     {
-                        loc_2e7cb = uint(var_47161.TransitioningGpuEntryBuffer[loc_350cc].user_data);
+                        loc_2e7cb = uint(var_cb93f.TransitioningGpuEntryBuffer[loc_d3162].user_data);
                     }
                     else
                     {
@@ -537,9 +447,9 @@ void func_be8a9() {
                     }
                     loc_32464 = loc_2e7cb;
                 }
-                loc_a5869 = loc_54861 || loc_09b56;
-                loc_5c38a = (loc_350cc + 1u) & (loc_808c8 - 1u);
-                if (loc_a5869 || (loc_0c95b == 0u))
+                loc_a5869 = loc_54861 || loc_63f2c;
+                loc_5c38a = (loc_d3162 + 1u) & (loc_808c8 - 1u);
+                if (loc_a5869 || (loc_12b0b == 0u))
                 {
                     loc_439a5 = loc_a5869;
                     loc_9a2fa = loc_32464;
@@ -547,7 +457,7 @@ void func_be8a9() {
                 }
                 loc_9661e = loc_32464;
                 loc_54861 = loc_a5869;
-                loc_350cc = loc_5c38a;
+                loc_d3162 = loc_5c38a;
                 loc_74f15++;
                 continue;
             }
@@ -594,7 +504,7 @@ void func_be8a9() {
             uint loc_de454 = (loc_74442 * 2u) + 1u;
             bool loc_309d1;
             uint loc_fdb16;
-            func_af205(loc_8512f, loc_fdb16, loc_309d1, loc_2ee36);
+            func_d5f37(loc_8512f, loc_fdb16, loc_309d1, loc_2ee36);
             vec3 loc_7db27;
             if (loc_309d1)
             {
@@ -609,7 +519,7 @@ void func_be8a9() {
             }
             bool loc_e0f24;
             uint loc_94b5a;
-            func_af205(loc_de454, loc_94b5a, loc_e0f24, loc_2ee36);
+            func_d5f37(loc_de454, loc_94b5a, loc_e0f24, loc_2ee36);
             vec3 loc_5d9dd;
             if (loc_e0f24)
             {
@@ -640,5 +550,5 @@ void func_be8a9() {
     }
 }
 void main() {
-    func_be8a9();
+    func_95a96();
 }

@@ -94,7 +94,7 @@ void main() {
     {
         var_40e52 = false;
     }
-    if (!(AlphaMaskedTint.x != 0.0))
+    if (AlphaMaskedTint.x == 0.0)
     {
 #endif
 #ifdef ALPHA_TEST__ON_DISCARD_VALUE_BASED

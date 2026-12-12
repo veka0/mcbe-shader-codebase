@@ -194,9 +194,9 @@ void main() {
                     var_9491c.y += ((var_f7221.y > 0.5) ? 3.814697265625e-06 : (-3.814697265625e-06));
                 }
                 highp vec4 var_224f0 = textureGather(s_MatTexture, var_9491c);
-                highp vec2 var_64604 = fract(var_a836e + vec2(0.5));
+                highp vec2 var_3f7bc = fract(var_a836e + vec2(0.5));
                 highp vec2 var_ed03c;
-                if (var_64604.y > 0.5)
+                if (var_3f7bc.y > 0.5)
                 {
                     var_ed03c = var_224f0.xy;
                 }
@@ -204,11 +204,12 @@ void main() {
                 {
                     var_ed03c = var_224f0.wz;
                 }
-                highp vec2 var_8b660 = var_ed03c;
-                ivec2 var_5da0a = ivec2(clamp(vec2(var_64604.x - 0.083333335816860198974609375, var_64604.x + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                var_646d4.x = var_8b660[var_5da0a.x] - var_8b660[var_5da0a.y];
+                highp vec2 var_f4f18 = var_ed03c;
+                highp float var_357f3 = var_3f7bc.x + ((var_f4f18.x > var_f4f18.y) ? 0.0 : (-0.0));
+                ivec2 var_ef0b7 = ivec2(clamp(vec2(var_357f3 - 0.083333335816860198974609375, var_357f3 + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                var_646d4.x = var_f4f18[var_ef0b7.x] - var_f4f18[var_ef0b7.y];
                 highp vec2 var_a6d82;
-                if (var_64604.x > 0.5)
+                if (var_3f7bc.x > 0.5)
                 {
                     var_a6d82 = var_224f0.zy;
                 }
@@ -216,9 +217,10 @@ void main() {
                 {
                     var_a6d82 = var_224f0.wx;
                 }
-                var_8b660 = var_a6d82;
-                var_5da0a = ivec2(clamp(vec2(var_64604.y - 0.083333335816860198974609375, var_64604.y + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                var_646d4.y = var_8b660[var_5da0a.x] - var_8b660[var_5da0a.y];
+                var_f4f18 = var_a6d82;
+                highp float var_e6053 = var_3f7bc.y + ((var_f4f18.x > var_f4f18.y) ? 0.0 : (-0.0));
+                var_ef0b7 = ivec2(clamp(vec2(var_e6053 - 0.083333335816860198974609375, var_e6053 + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                var_646d4.y = var_f4f18[var_ef0b7.x] - var_f4f18[var_ef0b7.y];
                 var_646d4.z = 0.25;
                 highp vec3 var_3f9e3 = var_646d4;
                 highp vec3 var_d29bb = normalize(var_3f9e3);
@@ -268,9 +270,9 @@ void main() {
                             var_eaa59.y += ((var_3af9d.y > 0.5) ? 3.814697265625e-06 : (-3.814697265625e-06));
                         }
                         highp vec4 var_e61ed = textureGather(s_MatTexture, var_eaa59);
-                        highp vec2 var_30342 = fract(var_65dec + vec2(0.5));
+                        highp vec2 var_fdc33 = fract(var_65dec + vec2(0.5));
                         highp vec2 var_9413e;
-                        if (var_30342.y > 0.5)
+                        if (var_fdc33.y > 0.5)
                         {
                             var_9413e = var_e61ed.xy;
                         }
@@ -278,11 +280,12 @@ void main() {
                         {
                             var_9413e = var_e61ed.wz;
                         }
-                        highp vec2 var_ef69e = var_9413e;
-                        ivec2 var_abbdc = ivec2(clamp(vec2(var_30342.x - 0.083333335816860198974609375, var_30342.x + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                        var_b875d.x = var_ef69e[var_abbdc.x] - var_ef69e[var_abbdc.y];
+                        highp vec2 var_fd024 = var_9413e;
+                        highp float var_3a2ca = var_fdc33.x + ((var_fd024.x > var_fd024.y) ? 0.0 : (-0.0));
+                        ivec2 var_80bd7 = ivec2(clamp(vec2(var_3a2ca - 0.083333335816860198974609375, var_3a2ca + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                        var_b875d.x = var_fd024[var_80bd7.x] - var_fd024[var_80bd7.y];
                         highp vec2 var_11531;
-                        if (var_30342.x > 0.5)
+                        if (var_fdc33.x > 0.5)
                         {
                             var_11531 = var_e61ed.zy;
                         }
@@ -290,9 +293,10 @@ void main() {
                         {
                             var_11531 = var_e61ed.wx;
                         }
-                        var_ef69e = var_11531;
-                        var_abbdc = ivec2(clamp(vec2(var_30342.y - 0.083333335816860198974609375, var_30342.y + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
-                        var_b875d.y = var_ef69e[var_abbdc.x] - var_ef69e[var_abbdc.y];
+                        var_fd024 = var_11531;
+                        highp float var_52303 = var_fdc33.y + ((var_fd024.x > var_fd024.y) ? 0.0 : (-0.0));
+                        var_80bd7 = ivec2(clamp(vec2(var_52303 - 0.083333335816860198974609375, var_52303 + 0.083333335816860198974609375) * 2.0, vec2(0.0), vec2(1.0)));
+                        var_b875d.y = var_fd024[var_80bd7.x] - var_fd024[var_80bd7.y];
                         var_b875d.z = 0.25;
                         highp vec3 var_b2631 = var_b875d;
                         highp vec3 var_8a8c2 = normalize(var_b2631);
@@ -364,7 +368,7 @@ void main() {
         var_be4a2 = BannerBasePBRTextureData[2].y;
     }
     highp vec3 var_276aa;
-    if (int(gl_FrontFacing) != 0)
+    if (gl_FrontFacing)
     {
         var_276aa = -v_normal;
     }
@@ -372,7 +376,7 @@ void main() {
     {
         var_276aa = v_normal;
     }
-    highp vec4 var_a9d56 = BlockLightColor;
+    highp vec4 var_04578 = BlockLightColor;
     highp vec4 var_d93e5 = vec4(var_5565b.xyz, var_1d587.w);
     highp vec4 var_33385 = vec4(0.0);
     var_d93e5.x = var_5565b.x;
@@ -428,13 +432,13 @@ void main() {
     uvec2 var_f7a74 = uvec2(var_768db.x & 255u, var_768db.y & 255u);
     uvec2 var_cc1c7 = var_63c1c.zw;
     uvec2 var_8bc3e = uvec2(var_cc1c7.x & 255u, var_cc1c7.y & 255u);
-    uvec2 var_a74c0 = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
+    uvec2 var_736cb = uvec2((var_f7a74.x << 8u) | var_f7a74.y, (var_8bc3e.x << 8u) | var_8bc3e.y);
     highp vec3 var_0b329 = normalize(v_normal);
     bvec3 var_50211 = greaterThanEqual(abs(var_0b329), vec3(0.9900000095367431640625));
-    ivec3 var_f1fb7 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
-    ivec3 var_6364f = abs(var_f1fb7);
-    uvec2 var_5909e = uvec2(uint(clamp(var_be4a2, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_755f6, 0.0, 1.0) * 255.0) & 255u);
-    bgfx_FragData0 = uvec4((var_5909e.x << 8u) | var_5909e.y, var_a74c0.x, var_a74c0.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_a9d56.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_6364f.x + var_6364f.z) | uint((var_6364f.y + var_6364f.z) << 1)) | uint(int(any(equal(vec3(var_f1fb7), vec3(-1.0)))) << 2)) & 7u) << uint(9)));
+    ivec3 var_3e496 = ivec3(any(lessThan(var_0b329, vec3(-0.5))) ? (-1) : 1) * ivec3(int(var_50211.x), int(var_50211.y), int(var_50211.z));
+    ivec3 var_acbbe = abs(var_3e496);
+    uvec2 var_a3e00 = uvec2(uint(clamp(var_be4a2, 0.0, 1.0) * 255.0) & 255u, uint(clamp(var_755f6, 0.0, 1.0) * 255.0) & 255u);
+    bgfx_FragData0 = uvec4((var_a3e00.x << 8u) | var_a3e00.y, var_736cb.x, var_736cb.y, (uint(clamp(TileLightIntensity.y, 0.0, 1.0) * 255.0) | uint(((uint(floor(var_04578.w * 255.0)) & 1u) != 0u) ? 256 : 0)) | ((((uint(var_acbbe.x + var_acbbe.z) | uint((var_acbbe.y + var_acbbe.z) << 1)) | uint(any(equal(vec3(var_3e496), vec3(-1.0))) ? 4 : 0)) & 7u) << uint(9)));
     bgfx_FragData1 = var_d93e5;
     bgfx_FragData2 = var_33385;
 }

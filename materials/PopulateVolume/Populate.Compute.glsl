@@ -151,7 +151,7 @@ struct Light {
 };
 #endif
 #ifdef GPU_BLOCK_LIGHTING__ON
-const int var_e82b9[64] = int[](-1, 2, 3, -1, 0, 6, 7, -1, 1, 10, 11, -1, -1, -1, -1, -1, 4, 14, 16, -1, 8, 18, 20, -1, 12, 22, 24, -1, -1, -1, -1, -1, 5, 15, 17, -1, 9, 19, 21, -1, 13, 23, 25, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
+const int var_e365d[64] = int[](-1, 2, 3, -1, 0, 6, 7, -1, 1, 10, 11, -1, -1, -1, -1, -1, 4, 14, 16, -1, 8, 18, 20, -1, 12, 22, 24, -1, -1, -1, -1, -1, 5, 15, 17, -1, 9, 19, 21, -1, 13, 23, 25, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1);
 struct VoxelNode {
     uint data;
 };
@@ -201,8 +201,8 @@ layout(binding = 15, std430) buffer s_zLights { Light zLights[]; } var_eaf9f;
 layout(binding = 14, std430) buffer s_zLightLookupArray { LightData zLightLookupArray[]; } var_d4998;
 #endif
 #ifdef GPU_BLOCK_LIGHTING__ON
-layout(binding = 12, std430) buffer s_VoxelBuffer { VoxelNode VoxelBuffer[]; } var_cf1e7;
-layout(binding = 11, std430) buffer s_GpuEntryBuffer { GpuVolumeEntry GpuEntryBuffer[]; } var_ceedc;
+layout(binding = 12, std430) buffer s_VoxelBuffer { VoxelNode VoxelBuffer[]; } var_34bda;
+layout(binding = 11, std430) buffer s_GpuEntryBuffer { GpuVolumeEntry GpuEntryBuffer[]; } var_cbaf5;
 #endif
 #if defined(GPU_BLOCK_LIGHTING__ON) && defined(POINT_LIGHT_SHADING__ON)
 layout(binding = 15, std430) buffer s_zLights { Light zLights[]; } var_eaf9f;
@@ -322,7 +322,7 @@ void func_b5ebb(inout vec3 arg_9de81, inout vec4 arg_dde0d) {
     arg_dde0d = WaterAlbedoExtinction;
 }
 #if defined(GPU_BLOCK_LIGHTING__OFF) && defined(POINT_LIGHT_SHADING__OFF)
-void func_e9e34() {
+void func_12b20() {
     int loc_79ceb = int(gl_GlobalInvocationID.x);
     int loc_53256 = int(gl_GlobalInvocationID.y);
     int loc_9abbf = int(gl_GlobalInvocationID.z);
@@ -403,15 +403,15 @@ void func_e9e34() {
         loc_3cb89 = textureLod(s_SkyAmbientSamples, loc_08c5f, 0.0).xy;
     }
     vec3 loc_98d5d = ((loc_6fb9b * 0.079577468335628509521484375) * max(((BlockBaseAmbientLightColorIntensity.xyz * loc_3cb89.x) * BlockBaseAmbientLightColorIntensity.w) + ((SkyAmbientLightColorIntensity.xyz * loc_3cb89.y) * SkyAmbientLightColorIntensity.w), vec3(MinAmbientValue.x))) * DiffuseSpecularEmissiveAmbientTermToggles.w;
-    bool loc_5b439 = !(DirectionalLightSkyLightHeuristicToggles.y != 0.0);
+    bool loc_4c1f7 = DirectionalLightSkyLightHeuristicToggles.y == 0.0;
     bool loc_7e26a;
-    if (!loc_5b439)
+    if (!loc_4c1f7)
     {
         loc_7e26a = abs(loc_3cb89.y) > 9.9999997473787516355514526367188e-05;
     }
     else
     {
-        loc_7e26a = loc_5b439;
+        loc_7e26a = loc_4c1f7;
     }
     vec3 loc_4c028;
     if (loc_7e26a)
@@ -428,9 +428,9 @@ void func_e9e34() {
 }
 #endif
 #if defined(GPU_BLOCK_LIGHTING__ON) && defined(POINT_LIGHT_SHADING__ON)
-void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965a, inout ivec3 arg_f7dc9) {
-    uint loc_a0cb4 = (arg_45009 + 4123u) + ((uint(arg_25482.z - (-1)) * 18u) + uint(arg_25482.x - (-1)));
-    uint loc_50d99 = loc_a0cb4 + 1u;
+void func_8e8ff(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965a, inout ivec3 arg_f7dc9) {
+    uint loc_4ce31 = (arg_45009 + 4123u) + ((uint(arg_25482.z - (-1)) * 18u) + uint(arg_25482.x - (-1)));
+    uint loc_97999 = loc_4ce31 + 1u;
     bool loc_11974 = arg_25482.y >= 0;
     bool loc_6fa15;
     if (loc_11974)
@@ -443,12 +443,12 @@ void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965
     }
     if (loc_6fa15)
     {
-        uint loc_b118b = uint(arg_25482.y);
-        uint loc_a385f = (var_cf1e7.VoxelBuffer[loc_a0cb4].data >> loc_b118b) & 3u;
-        uint loc_95bf0 = ((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 16u) >> loc_b118b) & 3u;
-        uint loc_6dacb = (var_cf1e7.VoxelBuffer[loc_50d99].data >> loc_b118b) & 3u;
-        uint loc_f9969 = ((var_cf1e7.VoxelBuffer[loc_50d99].data >> 16u) >> loc_b118b) & 3u;
-        arg_a965a = ((((loc_a385f & 1u) | ((loc_a385f & 2u) << 1u)) | (((loc_95bf0 & 1u) | ((loc_95bf0 & 2u) << 1u)) << 1u)) | (((loc_6dacb & 1u) | ((loc_6dacb & 2u) << 1u)) << 4u)) | (((loc_f9969 & 1u) | ((loc_f9969 & 2u) << 1u)) << 5u);
+        uint loc_131ef = uint(arg_25482.y);
+        uint loc_a252d = var_34bda.VoxelBuffer[loc_4ce31].data >> loc_131ef;
+        uint loc_83013 = (var_34bda.VoxelBuffer[loc_4ce31].data >> 16u) >> loc_131ef;
+        uint loc_889b0 = var_34bda.VoxelBuffer[loc_97999].data >> loc_131ef;
+        uint loc_28e3a = (var_34bda.VoxelBuffer[loc_97999].data >> 16u) >> loc_131ef;
+        arg_a965a = ((((loc_a252d & 1u) | ((loc_a252d & 2u) << 1u)) | (((loc_83013 & 1u) | ((loc_83013 & 2u) << 1u)) << 1u)) | (((loc_889b0 & 1u) | ((loc_889b0 & 2u) << 1u)) << 4u)) | (((loc_28e3a & 1u) | ((loc_28e3a & 2u) << 1u)) << 5u);
         return;
     }
     if (arg_25482.y < 0)
@@ -458,32 +458,32 @@ void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965
         uint loc_f2544 = loc_9e3a2 / 32u;
         uint loc_2dbd6 = loc_9e3a2 % 32u;
         uint loc_9766b = arg_45009 + 4429u;
-        uint loc_a4225 = var_cf1e7.VoxelBuffer[loc_9766b + loc_f2544].data >> loc_2dbd6;
+        uint loc_a4225 = var_34bda.VoxelBuffer[loc_9766b + loc_f2544].data >> loc_2dbd6;
         uint loc_63c72;
         if (loc_2dbd6 > 12u)
         {
-            loc_63c72 = loc_a4225 | (var_cf1e7.VoxelBuffer[(loc_9766b + loc_f2544) + 1u].data << (32u - loc_2dbd6));
+            loc_63c72 = loc_a4225 | (var_34bda.VoxelBuffer[(loc_9766b + loc_f2544) + 1u].data << (32u - loc_2dbd6));
         }
         else
         {
             loc_63c72 = loc_a4225;
         }
         uint loc_680e3 = (loc_63c72 & 3u) | ((loc_63c72 >> 16u) & 12u);
-        uint loc_9a4d6 = (((var_cf1e7.VoxelBuffer[loc_a0cb4].data & 1u) | (((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 16u) & 1u) << 1u)) | ((var_cf1e7.VoxelBuffer[loc_50d99].data & 1u) << 2u)) | (((var_cf1e7.VoxelBuffer[loc_50d99].data >> 16u) & 1u) << 3u);
+        uint loc_9a4d6 = (((var_34bda.VoxelBuffer[loc_4ce31].data & 1u) | (((var_34bda.VoxelBuffer[loc_4ce31].data >> 16u) & 1u) << 1u)) | ((var_34bda.VoxelBuffer[loc_97999].data & 1u) << 2u)) | (((var_34bda.VoxelBuffer[loc_97999].data >> 16u) & 1u) << 3u);
         arg_a965a = ((loc_680e3 & 3u) | ((loc_680e3 & 12u) << 2u)) | (((loc_9a4d6 & 3u) | ((loc_9a4d6 & 12u) << 2u)) << 2u);
         return;
     }
-    uint loc_3413e = ((((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 15u) & 1u) | (((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 31u) & 1u) << 1u)) | (((var_cf1e7.VoxelBuffer[loc_50d99].data >> 15u) & 1u) << 2u)) | (((var_cf1e7.VoxelBuffer[loc_50d99].data >> 31u) & 1u) << 3u);
+    uint loc_3413e = ((((var_34bda.VoxelBuffer[loc_4ce31].data >> 15u) & 1u) | (((var_34bda.VoxelBuffer[loc_4ce31].data >> 31u) & 1u) << 1u)) | (((var_34bda.VoxelBuffer[loc_97999].data >> 15u) & 1u) << 2u)) | (((var_34bda.VoxelBuffer[loc_97999].data >> 31u) & 1u) << 3u);
     ivec3 loc_f0131 = arg_f7dc9;
     uint loc_3a44a = (uint(loc_f0131.x - (-1)) * 18u) + uint(loc_f0131.z - (-1));
     uint loc_1d03f = loc_3a44a / 32u;
     uint loc_dcf35 = loc_3a44a % 32u;
     uint loc_38235 = arg_45009 + 4440u;
-    uint loc_c3396 = var_cf1e7.VoxelBuffer[loc_38235 + loc_1d03f].data >> loc_dcf35;
+    uint loc_c3396 = var_34bda.VoxelBuffer[loc_38235 + loc_1d03f].data >> loc_dcf35;
     uint loc_f671b;
     if (loc_dcf35 > 12u)
     {
-        loc_f671b = loc_c3396 | (var_cf1e7.VoxelBuffer[(loc_38235 + loc_1d03f) + 1u].data << (32u - loc_dcf35));
+        loc_f671b = loc_c3396 | (var_34bda.VoxelBuffer[(loc_38235 + loc_1d03f) + 1u].data << (32u - loc_dcf35));
     }
     else
     {
@@ -492,24 +492,24 @@ void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965
     uint loc_88411 = (loc_f671b & 3u) | ((loc_f671b >> 16u) & 12u);
     arg_a965a = ((loc_3413e & 3u) | ((loc_3413e & 12u) << 2u)) | (((loc_88411 & 3u) | ((loc_88411 & 12u) << 2u)) << 2u);
 }
-void func_1f6e6(inout int arg_ed9b7, inout uint arg_efebd, inout vec3 arg_aa7d7, inout vec3 arg_13804, inout vec3 arg_18a62, inout uint arg_92f3d) {
-    bool loc_c7009 = var_e82b9[arg_ed9b7] >= 0;
-    bool loc_fcec2;
+void func_77291(inout int arg_88c79, inout uint arg_ca0f2, inout vec3 arg_aa7d7, inout vec3 arg_13804, inout vec3 arg_18a62, inout uint arg_92f3d) {
+    bool loc_c7009 = var_e365d[arg_88c79] >= 0;
+    bool loc_ba5eb;
     if (loc_c7009)
     {
-        loc_fcec2 = !((arg_efebd & (1u << uint(var_e82b9[arg_ed9b7]))) != 0u);
+        loc_ba5eb = (arg_ca0f2 & (1u << uint(var_e365d[arg_88c79]))) == 0u;
     }
     else
     {
-        loc_fcec2 = loc_c7009;
+        loc_ba5eb = loc_c7009;
     }
-    if (loc_fcec2)
+    if (loc_ba5eb)
     {
         arg_aa7d7 = vec3(0.0);
         return;
     }
     uint loc_e34ee;
-    if (var_e82b9[arg_ed9b7] < 0)
+    if (var_e365d[arg_88c79] < 0)
     {
         uvec3 loc_1af67 = uvec3(arg_13804 - arg_18a62) & uvec3(15u);
         loc_e34ee = arg_92f3d + ((loc_1af67.y + (loc_1af67.z * 16u)) + (loc_1af67.x * 256u));
@@ -517,9 +517,9 @@ void func_1f6e6(inout int arg_ed9b7, inout uint arg_efebd, inout vec3 arg_aa7d7,
     else
     {
         uvec3 loc_441ec = uvec3(arg_13804 - (floor(arg_13804 * 0.0625) * 16.0)) & uvec3(15u);
-        loc_e34ee = (var_cf1e7.VoxelBuffer[(arg_92f3d + 4097u) + uint(var_e82b9[arg_ed9b7])].data >> 2u) + ((loc_441ec.y + (loc_441ec.z * 16u)) + (loc_441ec.x * 256u));
+        loc_e34ee = (var_34bda.VoxelBuffer[(arg_92f3d + 4097u) + uint(var_e365d[arg_88c79])].data >> 2u) + ((loc_441ec.y + (loc_441ec.z * 16u)) + (loc_441ec.x * 256u));
     }
-    vec4 loc_951c2 = vec4(uvec4(var_cf1e7.VoxelBuffer[loc_e34ee].data, var_cf1e7.VoxelBuffer[loc_e34ee].data >> 8u, var_cf1e7.VoxelBuffer[loc_e34ee].data >> 16u, var_cf1e7.VoxelBuffer[loc_e34ee].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
+    vec4 loc_951c2 = vec4(uvec4(var_34bda.VoxelBuffer[loc_e34ee].data, var_34bda.VoxelBuffer[loc_e34ee].data >> 8u, var_34bda.VoxelBuffer[loc_e34ee].data >> 16u, var_34bda.VoxelBuffer[loc_e34ee].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
     vec4 loc_0dc9c = loc_951c2;
     arg_aa7d7 = (loc_951c2.xyz * loc_0dc9c.w) * 6.0;
 }
@@ -813,7 +813,7 @@ void func_0582d(inout vec3 arg_5cc04, inout vec3 arg_534d1, inout vec3 arg_81f82
 }
 #endif
 #if defined(GPU_BLOCK_LIGHTING__OFF) && defined(POINT_LIGHT_SHADING__ON)
-void func_76218() {
+void func_b5cee() {
     int loc_79ceb = int(gl_GlobalInvocationID.x);
     int loc_53256 = int(gl_GlobalInvocationID.y);
     int loc_9abbf = int(gl_GlobalInvocationID.z);
@@ -895,15 +895,15 @@ void func_76218() {
     }
     vec3 loc_98d5d = ((loc_cdac6 * 0.079577468335628509521484375) * max(((BlockBaseAmbientLightColorIntensity.xyz * loc_3cb89.x) * BlockBaseAmbientLightColorIntensity.w) + ((SkyAmbientLightColorIntensity.xyz * loc_3cb89.y) * SkyAmbientLightColorIntensity.w), vec3(MinAmbientValue.x))) * DiffuseSpecularEmissiveAmbientTermToggles.w;
     vec3 loc_09caf = -(loc_49313 / vec3(loc_1595d));
-    bool loc_5b439 = !(DirectionalLightSkyLightHeuristicToggles.y != 0.0);
+    bool loc_4c1f7 = DirectionalLightSkyLightHeuristicToggles.y == 0.0;
     bool loc_7e26a;
-    if (!loc_5b439)
+    if (!loc_4c1f7)
     {
         loc_7e26a = abs(loc_3cb89.y) > 9.9999997473787516355514526367188e-05;
     }
     else
     {
-        loc_7e26a = loc_5b439;
+        loc_7e26a = loc_4c1f7;
     }
     vec3 loc_10973;
     if (loc_7e26a)
@@ -941,9 +941,9 @@ void func_76218() {
 }
 #endif
 #if defined(GPU_BLOCK_LIGHTING__ON) && defined(POINT_LIGHT_SHADING__OFF)
-void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965a, inout ivec3 arg_f7dc9) {
-    uint loc_a0cb4 = (arg_45009 + 4123u) + ((uint(arg_25482.z - (-1)) * 18u) + uint(arg_25482.x - (-1)));
-    uint loc_50d99 = loc_a0cb4 + 1u;
+void func_8e8ff(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965a, inout ivec3 arg_f7dc9) {
+    uint loc_4ce31 = (arg_45009 + 4123u) + ((uint(arg_25482.z - (-1)) * 18u) + uint(arg_25482.x - (-1)));
+    uint loc_97999 = loc_4ce31 + 1u;
     bool loc_11974 = arg_25482.y >= 0;
     bool loc_6fa15;
     if (loc_11974)
@@ -956,12 +956,12 @@ void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965
     }
     if (loc_6fa15)
     {
-        uint loc_b118b = uint(arg_25482.y);
-        uint loc_a385f = (var_cf1e7.VoxelBuffer[loc_a0cb4].data >> loc_b118b) & 3u;
-        uint loc_95bf0 = ((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 16u) >> loc_b118b) & 3u;
-        uint loc_6dacb = (var_cf1e7.VoxelBuffer[loc_50d99].data >> loc_b118b) & 3u;
-        uint loc_f9969 = ((var_cf1e7.VoxelBuffer[loc_50d99].data >> 16u) >> loc_b118b) & 3u;
-        arg_a965a = ((((loc_a385f & 1u) | ((loc_a385f & 2u) << 1u)) | (((loc_95bf0 & 1u) | ((loc_95bf0 & 2u) << 1u)) << 1u)) | (((loc_6dacb & 1u) | ((loc_6dacb & 2u) << 1u)) << 4u)) | (((loc_f9969 & 1u) | ((loc_f9969 & 2u) << 1u)) << 5u);
+        uint loc_131ef = uint(arg_25482.y);
+        uint loc_a252d = var_34bda.VoxelBuffer[loc_4ce31].data >> loc_131ef;
+        uint loc_83013 = (var_34bda.VoxelBuffer[loc_4ce31].data >> 16u) >> loc_131ef;
+        uint loc_889b0 = var_34bda.VoxelBuffer[loc_97999].data >> loc_131ef;
+        uint loc_28e3a = (var_34bda.VoxelBuffer[loc_97999].data >> 16u) >> loc_131ef;
+        arg_a965a = ((((loc_a252d & 1u) | ((loc_a252d & 2u) << 1u)) | (((loc_83013 & 1u) | ((loc_83013 & 2u) << 1u)) << 1u)) | (((loc_889b0 & 1u) | ((loc_889b0 & 2u) << 1u)) << 4u)) | (((loc_28e3a & 1u) | ((loc_28e3a & 2u) << 1u)) << 5u);
         return;
     }
     if (arg_25482.y < 0)
@@ -971,32 +971,32 @@ void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965
         uint loc_f2544 = loc_9e3a2 / 32u;
         uint loc_2dbd6 = loc_9e3a2 % 32u;
         uint loc_9766b = arg_45009 + 4429u;
-        uint loc_a4225 = var_cf1e7.VoxelBuffer[loc_9766b + loc_f2544].data >> loc_2dbd6;
+        uint loc_a4225 = var_34bda.VoxelBuffer[loc_9766b + loc_f2544].data >> loc_2dbd6;
         uint loc_63c72;
         if (loc_2dbd6 > 12u)
         {
-            loc_63c72 = loc_a4225 | (var_cf1e7.VoxelBuffer[(loc_9766b + loc_f2544) + 1u].data << (32u - loc_2dbd6));
+            loc_63c72 = loc_a4225 | (var_34bda.VoxelBuffer[(loc_9766b + loc_f2544) + 1u].data << (32u - loc_2dbd6));
         }
         else
         {
             loc_63c72 = loc_a4225;
         }
         uint loc_680e3 = (loc_63c72 & 3u) | ((loc_63c72 >> 16u) & 12u);
-        uint loc_9a4d6 = (((var_cf1e7.VoxelBuffer[loc_a0cb4].data & 1u) | (((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 16u) & 1u) << 1u)) | ((var_cf1e7.VoxelBuffer[loc_50d99].data & 1u) << 2u)) | (((var_cf1e7.VoxelBuffer[loc_50d99].data >> 16u) & 1u) << 3u);
+        uint loc_9a4d6 = (((var_34bda.VoxelBuffer[loc_4ce31].data & 1u) | (((var_34bda.VoxelBuffer[loc_4ce31].data >> 16u) & 1u) << 1u)) | ((var_34bda.VoxelBuffer[loc_97999].data & 1u) << 2u)) | (((var_34bda.VoxelBuffer[loc_97999].data >> 16u) & 1u) << 3u);
         arg_a965a = ((loc_680e3 & 3u) | ((loc_680e3 & 12u) << 2u)) | (((loc_9a4d6 & 3u) | ((loc_9a4d6 & 12u) << 2u)) << 2u);
         return;
     }
-    uint loc_3413e = ((((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 15u) & 1u) | (((var_cf1e7.VoxelBuffer[loc_a0cb4].data >> 31u) & 1u) << 1u)) | (((var_cf1e7.VoxelBuffer[loc_50d99].data >> 15u) & 1u) << 2u)) | (((var_cf1e7.VoxelBuffer[loc_50d99].data >> 31u) & 1u) << 3u);
+    uint loc_3413e = ((((var_34bda.VoxelBuffer[loc_4ce31].data >> 15u) & 1u) | (((var_34bda.VoxelBuffer[loc_4ce31].data >> 31u) & 1u) << 1u)) | (((var_34bda.VoxelBuffer[loc_97999].data >> 15u) & 1u) << 2u)) | (((var_34bda.VoxelBuffer[loc_97999].data >> 31u) & 1u) << 3u);
     ivec3 loc_f0131 = arg_f7dc9;
     uint loc_3a44a = (uint(loc_f0131.x - (-1)) * 18u) + uint(loc_f0131.z - (-1));
     uint loc_1d03f = loc_3a44a / 32u;
     uint loc_dcf35 = loc_3a44a % 32u;
     uint loc_38235 = arg_45009 + 4440u;
-    uint loc_c3396 = var_cf1e7.VoxelBuffer[loc_38235 + loc_1d03f].data >> loc_dcf35;
+    uint loc_c3396 = var_34bda.VoxelBuffer[loc_38235 + loc_1d03f].data >> loc_dcf35;
     uint loc_f671b;
     if (loc_dcf35 > 12u)
     {
-        loc_f671b = loc_c3396 | (var_cf1e7.VoxelBuffer[(loc_38235 + loc_1d03f) + 1u].data << (32u - loc_dcf35));
+        loc_f671b = loc_c3396 | (var_34bda.VoxelBuffer[(loc_38235 + loc_1d03f) + 1u].data << (32u - loc_dcf35));
     }
     else
     {
@@ -1005,24 +1005,24 @@ void func_fff8e(inout uint arg_45009, inout ivec3 arg_25482, inout uint arg_a965
     uint loc_88411 = (loc_f671b & 3u) | ((loc_f671b >> 16u) & 12u);
     arg_a965a = ((loc_3413e & 3u) | ((loc_3413e & 12u) << 2u)) | (((loc_88411 & 3u) | ((loc_88411 & 12u) << 2u)) << 2u);
 }
-void func_1f6e6(inout int arg_ed9b7, inout uint arg_efebd, inout vec3 arg_aa7d7, inout vec3 arg_13804, inout vec3 arg_18a62, inout uint arg_92f3d) {
-    bool loc_c7009 = var_e82b9[arg_ed9b7] >= 0;
-    bool loc_fcec2;
+void func_77291(inout int arg_88c79, inout uint arg_ca0f2, inout vec3 arg_aa7d7, inout vec3 arg_13804, inout vec3 arg_18a62, inout uint arg_92f3d) {
+    bool loc_c7009 = var_e365d[arg_88c79] >= 0;
+    bool loc_ba5eb;
     if (loc_c7009)
     {
-        loc_fcec2 = !((arg_efebd & (1u << uint(var_e82b9[arg_ed9b7]))) != 0u);
+        loc_ba5eb = (arg_ca0f2 & (1u << uint(var_e365d[arg_88c79]))) == 0u;
     }
     else
     {
-        loc_fcec2 = loc_c7009;
+        loc_ba5eb = loc_c7009;
     }
-    if (loc_fcec2)
+    if (loc_ba5eb)
     {
         arg_aa7d7 = vec3(0.0);
         return;
     }
     uint loc_e34ee;
-    if (var_e82b9[arg_ed9b7] < 0)
+    if (var_e365d[arg_88c79] < 0)
     {
         uvec3 loc_1af67 = uvec3(arg_13804 - arg_18a62) & uvec3(15u);
         loc_e34ee = arg_92f3d + ((loc_1af67.y + (loc_1af67.z * 16u)) + (loc_1af67.x * 256u));
@@ -1030,13 +1030,13 @@ void func_1f6e6(inout int arg_ed9b7, inout uint arg_efebd, inout vec3 arg_aa7d7,
     else
     {
         uvec3 loc_441ec = uvec3(arg_13804 - (floor(arg_13804 * 0.0625) * 16.0)) & uvec3(15u);
-        loc_e34ee = (var_cf1e7.VoxelBuffer[(arg_92f3d + 4097u) + uint(var_e82b9[arg_ed9b7])].data >> 2u) + ((loc_441ec.y + (loc_441ec.z * 16u)) + (loc_441ec.x * 256u));
+        loc_e34ee = (var_34bda.VoxelBuffer[(arg_92f3d + 4097u) + uint(var_e365d[arg_88c79])].data >> 2u) + ((loc_441ec.y + (loc_441ec.z * 16u)) + (loc_441ec.x * 256u));
     }
-    vec4 loc_951c2 = vec4(uvec4(var_cf1e7.VoxelBuffer[loc_e34ee].data, var_cf1e7.VoxelBuffer[loc_e34ee].data >> 8u, var_cf1e7.VoxelBuffer[loc_e34ee].data >> 16u, var_cf1e7.VoxelBuffer[loc_e34ee].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
+    vec4 loc_951c2 = vec4(uvec4(var_34bda.VoxelBuffer[loc_e34ee].data, var_34bda.VoxelBuffer[loc_e34ee].data >> 8u, var_34bda.VoxelBuffer[loc_e34ee].data >> 16u, var_34bda.VoxelBuffer[loc_e34ee].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
     vec4 loc_0dc9c = loc_951c2;
     arg_aa7d7 = (loc_951c2.xyz * loc_0dc9c.w) * 6.0;
 }
-void func_0bcb2() {
+void func_cfa0b() {
     int loc_79ceb = int(gl_GlobalInvocationID.x);
     int loc_53256 = int(gl_GlobalInvocationID.y);
     int loc_9abbf = int(gl_GlobalInvocationID.z);
@@ -1125,8 +1125,8 @@ void func_0bcb2() {
         vec3 loc_6a9bc = floor(loc_61ba6 * 0.0625) * 16.0;
         ivec4 loc_5d362 = ivec4(ivec3(floor(vec3(ivec3(floor(loc_61ba6))) * vec3(0.0625))), 0);
         ivec4 loc_bdc37 = loc_5d362;
-        int loc_ab334 = (loc_bdc37.x & 65535) | (loc_bdc37.y << 16);
-        int loc_76717 = (loc_bdc37.z & 65535) | (loc_bdc37.w << 16);
+        int loc_34fe3 = (loc_bdc37.x & 65535) | (loc_bdc37.y << 16);
+        int loc_f3ffa = (loc_bdc37.z & 65535) | (loc_bdc37.w << 16);
         ivec4 loc_4e614 = loc_5d362;
         uint loc_48d5b = uint(loc_4e614.x) * 1540483477u;
         uint loc_d322d = uint(loc_4e614.y) * 1540483477u;
@@ -1136,15 +1136,15 @@ void func_0bcb2() {
         uint loc_2545b = (loc_fd4f6 ^ (loc_fd4f6 >> uint(13))) * 1540483477u;
         uint loc_19f5a = loc_2545b ^ (loc_2545b >> uint(15));
         uint loc_065df = (loc_19f5a ^ (loc_19f5a >> uint(16))) & 65535u;
-        uint loc_c4ba2 = loc_065df | uint(loc_065df == 0u);
+        uint loc_a8fc9 = loc_065df | uint(loc_065df == 0u);
         uint loc_980a9 = uint(GpuEntryBufferCapacity.x);
         int loc_d6224;
-        uint loc_75570;
+        uint loc_08d18;
         bool loc_87a71;
         uint loc_8e0b6;
         loc_8e0b6 = 0u;
         loc_87a71 = false;
-        loc_75570 = loc_c4ba2 & (loc_980a9 - 1u);
+        loc_08d18 = loc_a8fc9 & (loc_980a9 - 1u);
         loc_d6224 = 0;
         bool loc_4f504;
         uint loc_d350f;
@@ -1155,26 +1155,8 @@ void func_0bcb2() {
         {
             if (loc_d6224 < 8)
             {
-                uint loc_a70f2 = uint(var_ceedc.GpuEntryBuffer[loc_75570].hash) & 65535u;
-                bool loc_734de = loc_a70f2 == loc_c4ba2;
-                bool loc_e4213;
-                if (loc_734de)
-                {
-                    loc_e4213 = var_ceedc.GpuEntryBuffer[loc_75570].packed_xy == loc_ab334;
-                }
-                else
-                {
-                    loc_e4213 = loc_734de;
-                }
-                bool loc_ec5a7;
-                if (loc_e4213)
-                {
-                    loc_ec5a7 = var_ceedc.GpuEntryBuffer[loc_75570].packed_zw == loc_76717;
-                }
-                else
-                {
-                    loc_ec5a7 = loc_e4213;
-                }
+                uint loc_bf89e = uint(var_cbaf5.GpuEntryBuffer[loc_08d18].hash) & 65535u;
+                bool loc_d5fbf = all(bvec2(all(bvec2(loc_bf89e == loc_a8fc9, var_cbaf5.GpuEntryBuffer[loc_08d18].packed_xy == loc_34fe3)), var_cbaf5.GpuEntryBuffer[loc_08d18].packed_zw == loc_f3ffa));
                 if (loc_87a71)
                 {
                     loc_e1ab1 = loc_8e0b6;
@@ -1182,9 +1164,9 @@ void func_0bcb2() {
                 else
                 {
                     uint loc_5ebd4;
-                    if (loc_ec5a7)
+                    if (loc_d5fbf)
                     {
-                        loc_5ebd4 = uint(var_ceedc.GpuEntryBuffer[loc_75570].user_data);
+                        loc_5ebd4 = uint(var_cbaf5.GpuEntryBuffer[loc_08d18].user_data);
                     }
                     else
                     {
@@ -1192,9 +1174,9 @@ void func_0bcb2() {
                     }
                     loc_e1ab1 = loc_5ebd4;
                 }
-                loc_4f504 = loc_87a71 || loc_ec5a7;
-                loc_d350f = (loc_75570 + 1u) & (loc_980a9 - 1u);
-                if (loc_4f504 || (loc_a70f2 == 0u))
+                loc_4f504 = loc_87a71 || loc_d5fbf;
+                loc_d350f = (loc_08d18 + 1u) & (loc_980a9 - 1u);
+                if (loc_4f504 || (loc_bf89e == 0u))
                 {
                     loc_a0c0a = loc_4f504;
                     loc_79d95 = loc_e1ab1;
@@ -1202,7 +1184,7 @@ void func_0bcb2() {
                 }
                 loc_8e0b6 = loc_e1ab1;
                 loc_87a71 = loc_4f504;
-                loc_75570 = loc_d350f;
+                loc_08d18 = loc_d350f;
                 loc_d6224++;
                 continue;
             }
@@ -1250,7 +1232,7 @@ void func_0bcb2() {
             ivec3 loc_74515 = loc_43bf9 - ivec3(loc_6a9bc);
             ivec3 loc_6b6eb = loc_74515;
             uint loc_fb6f4;
-            func_fff8e(loc_101a7, loc_6b6eb, loc_fb6f4, loc_74515);
+            func_8e8ff(loc_101a7, loc_6b6eb, loc_fb6f4, loc_74515);
             vec3 loc_fc0c5 = clamp(fract(loc_05fa0 - vec3(0.5)), vec3(0.0), vec3(1.0));
             ivec3 loc_7ece1 = loc_43bf9 - ivec3(loc_6a9bc);
             bool loc_0aee9 = all(greaterThanEqual(loc_7ece1, ivec3(0)));
@@ -1266,7 +1248,7 @@ void func_0bcb2() {
             uint loc_63e92;
             if (!loc_8618e)
             {
-                loc_63e92 = var_cf1e7.VoxelBuffer[loc_101a7 + 4096u].data;
+                loc_63e92 = var_34bda.VoxelBuffer[loc_101a7 + 4096u].data;
             }
             else
             {
@@ -1294,17 +1276,17 @@ void func_0bcb2() {
                 {
                     uvec3 loc_629a5 = uvec3(loc_7ece1) + loc_c67ec;
                     uint loc_8f3dd = loc_101a7 + ((loc_629a5.y + (loc_629a5.z * 16u)) + (loc_629a5.x * 256u));
-                    vec4 loc_64035 = vec4(uvec4(var_cf1e7.VoxelBuffer[loc_8f3dd].data, var_cf1e7.VoxelBuffer[loc_8f3dd].data >> 8u, var_cf1e7.VoxelBuffer[loc_8f3dd].data >> 16u, var_cf1e7.VoxelBuffer[loc_8f3dd].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
+                    vec4 loc_64035 = vec4(uvec4(var_34bda.VoxelBuffer[loc_8f3dd].data, var_34bda.VoxelBuffer[loc_8f3dd].data >> 8u, var_34bda.VoxelBuffer[loc_8f3dd].data >> 16u, var_34bda.VoxelBuffer[loc_8f3dd].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
                     vec4 loc_d73a8 = loc_64035;
                     loc_e708c = (loc_64035.xyz * loc_d73a8.w) * 6.0;
                 }
                 else
                 {
                     vec3 loc_e239d = vec3(loc_43bf9 + ivec3(loc_c67ec));
-                    vec3 loc_efb9e = loc_e239d - loc_6a9bc;
-                    int loc_7672d = ((((int(loc_efb9e.x < 0.0) | (int(loc_efb9e.x >= 16.0) << 1)) | (int(loc_efb9e.y < 0.0) << 2)) | (int(loc_efb9e.y >= 16.0) << 3)) | (int(loc_efb9e.z < 0.0) << 4)) | (int(loc_efb9e.z >= 16.0) << 5);
+                    vec3 loc_59db0 = loc_e239d - loc_6a9bc;
+                    int loc_d50a0 = ((((int(loc_59db0.x < 0.0) | ((loc_59db0.x >= 16.0) ? 2 : 0)) | ((loc_59db0.y < 0.0) ? 4 : 0)) | ((loc_59db0.y >= 16.0) ? 8 : 0)) | ((loc_59db0.z < 0.0) ? 16 : 0)) | ((loc_59db0.z >= 16.0) ? 32 : 0);
                     vec3 loc_2f7ca;
-                    func_1f6e6(loc_7672d, loc_63e92, loc_2f7ca, loc_e239d, loc_6a9bc, loc_101a7);
+                    func_77291(loc_d50a0, loc_63e92, loc_2f7ca, loc_e239d, loc_6a9bc, loc_101a7);
                     loc_e708c = loc_2f7ca;
                 }
                 loc_b20b1 = loc_f8613 + loc_641c1;
@@ -1332,15 +1314,15 @@ void func_0bcb2() {
         loc_13ec4 = (BlockBaseAmbientLightColorIntensity.xyz * loc_ea783.x) * BlockBaseAmbientLightColorIntensity.w;
     }
     vec3 loc_687db = ((loc_72282 * 0.079577468335628509521484375) * max(loc_13ec4 + ((SkyAmbientLightColorIntensity.xyz * loc_ea783.y) * SkyAmbientLightColorIntensity.w), vec3(MinAmbientValue.x))) * DiffuseSpecularEmissiveAmbientTermToggles.w;
-    bool loc_5b439 = !(DirectionalLightSkyLightHeuristicToggles.y != 0.0);
+    bool loc_4c1f7 = DirectionalLightSkyLightHeuristicToggles.y == 0.0;
     bool loc_7e26a;
-    if (!loc_5b439)
+    if (!loc_4c1f7)
     {
         loc_7e26a = abs(loc_ea783.y) > 9.9999997473787516355514526367188e-05;
     }
     else
     {
-        loc_7e26a = loc_5b439;
+        loc_7e26a = loc_4c1f7;
     }
     vec3 loc_4c028;
     if (loc_7e26a)
@@ -1357,7 +1339,7 @@ void func_0bcb2() {
 }
 #endif
 #if defined(GPU_BLOCK_LIGHTING__ON) && defined(POINT_LIGHT_SHADING__ON)
-void func_a1bd4() {
+void func_7b739() {
     int loc_79ceb = int(gl_GlobalInvocationID.x);
     int loc_53256 = int(gl_GlobalInvocationID.y);
     int loc_9abbf = int(gl_GlobalInvocationID.z);
@@ -1456,8 +1438,8 @@ void func_a1bd4() {
         vec3 loc_6a9bc = floor(loc_d0845 * 0.0625) * 16.0;
         ivec4 loc_d46d8 = ivec4(ivec3(floor(vec3(ivec3(floor(loc_d0845))) * vec3(0.0625))), 2);
         ivec4 loc_bdc37 = loc_d46d8;
-        int loc_ab334 = (loc_bdc37.x & 65535) | (loc_bdc37.y << 16);
-        int loc_76717 = (loc_bdc37.z & 65535) | (loc_bdc37.w << 16);
+        int loc_34fe3 = (loc_bdc37.x & 65535) | (loc_bdc37.y << 16);
+        int loc_f3ffa = (loc_bdc37.z & 65535) | (loc_bdc37.w << 16);
         ivec4 loc_4e614 = loc_d46d8;
         uint loc_48d5b = uint(loc_4e614.x) * 1540483477u;
         uint loc_d322d = uint(loc_4e614.y) * 1540483477u;
@@ -1467,15 +1449,15 @@ void func_a1bd4() {
         uint loc_2545b = (loc_fd4f6 ^ (loc_fd4f6 >> uint(13))) * 1540483477u;
         uint loc_19f5a = loc_2545b ^ (loc_2545b >> uint(15));
         uint loc_065df = (loc_19f5a ^ (loc_19f5a >> uint(16))) & 65535u;
-        uint loc_c4ba2 = loc_065df | uint(loc_065df == 0u);
+        uint loc_a8fc9 = loc_065df | uint(loc_065df == 0u);
         uint loc_980a9 = uint(GpuEntryBufferCapacity.x);
         int loc_d6224;
-        uint loc_75570;
+        uint loc_08d18;
         bool loc_87a71;
         uint loc_8e0b6;
         loc_8e0b6 = 0u;
         loc_87a71 = false;
-        loc_75570 = loc_c4ba2 & (loc_980a9 - 1u);
+        loc_08d18 = loc_a8fc9 & (loc_980a9 - 1u);
         loc_d6224 = 0;
         bool loc_4f504;
         uint loc_d350f;
@@ -1486,26 +1468,8 @@ void func_a1bd4() {
         {
             if (loc_d6224 < 8)
             {
-                uint loc_a70f2 = uint(var_ceedc.GpuEntryBuffer[loc_75570].hash) & 65535u;
-                bool loc_734de = loc_a70f2 == loc_c4ba2;
-                bool loc_e4213;
-                if (loc_734de)
-                {
-                    loc_e4213 = var_ceedc.GpuEntryBuffer[loc_75570].packed_xy == loc_ab334;
-                }
-                else
-                {
-                    loc_e4213 = loc_734de;
-                }
-                bool loc_ec5a7;
-                if (loc_e4213)
-                {
-                    loc_ec5a7 = var_ceedc.GpuEntryBuffer[loc_75570].packed_zw == loc_76717;
-                }
-                else
-                {
-                    loc_ec5a7 = loc_e4213;
-                }
+                uint loc_bf89e = uint(var_cbaf5.GpuEntryBuffer[loc_08d18].hash) & 65535u;
+                bool loc_d5fbf = all(bvec2(all(bvec2(loc_bf89e == loc_a8fc9, var_cbaf5.GpuEntryBuffer[loc_08d18].packed_xy == loc_34fe3)), var_cbaf5.GpuEntryBuffer[loc_08d18].packed_zw == loc_f3ffa));
                 if (loc_87a71)
                 {
                     loc_e1ab1 = loc_8e0b6;
@@ -1513,9 +1477,9 @@ void func_a1bd4() {
                 else
                 {
                     uint loc_5ebd4;
-                    if (loc_ec5a7)
+                    if (loc_d5fbf)
                     {
-                        loc_5ebd4 = uint(var_ceedc.GpuEntryBuffer[loc_75570].user_data);
+                        loc_5ebd4 = uint(var_cbaf5.GpuEntryBuffer[loc_08d18].user_data);
                     }
                     else
                     {
@@ -1523,9 +1487,9 @@ void func_a1bd4() {
                     }
                     loc_e1ab1 = loc_5ebd4;
                 }
-                loc_4f504 = loc_87a71 || loc_ec5a7;
-                loc_d350f = (loc_75570 + 1u) & (loc_980a9 - 1u);
-                if (loc_4f504 || (loc_a70f2 == 0u))
+                loc_4f504 = loc_87a71 || loc_d5fbf;
+                loc_d350f = (loc_08d18 + 1u) & (loc_980a9 - 1u);
+                if (loc_4f504 || (loc_bf89e == 0u))
                 {
                     loc_a0c0a = loc_4f504;
                     loc_79d95 = loc_e1ab1;
@@ -1533,7 +1497,7 @@ void func_a1bd4() {
                 }
                 loc_8e0b6 = loc_e1ab1;
                 loc_87a71 = loc_4f504;
-                loc_75570 = loc_d350f;
+                loc_08d18 = loc_d350f;
                 loc_d6224++;
                 continue;
             }
@@ -1582,7 +1546,7 @@ void func_a1bd4() {
             ivec3 loc_74515 = loc_fa543 - ivec3(loc_6a9bc);
             ivec3 loc_6b6eb = loc_74515;
             uint loc_834ba;
-            func_fff8e(loc_101a7, loc_6b6eb, loc_834ba, loc_74515);
+            func_8e8ff(loc_101a7, loc_6b6eb, loc_834ba, loc_74515);
             uvec3 loc_e22cd = uvec3(loc_9d74c - loc_fa543);
             uint loc_4d2e6 = ((loc_e22cd.x * 4u) + (loc_e22cd.y * 2u)) + loc_e22cd.z;
             vec3 loc_73f5b = abs(vec3(0.0, 0.0, 0.100000001490116119384765625));
@@ -1667,7 +1631,7 @@ void func_a1bd4() {
             uint loc_63e92;
             if (!loc_8618e)
             {
-                loc_63e92 = var_cf1e7.VoxelBuffer[loc_101a7 + 4096u].data;
+                loc_63e92 = var_34bda.VoxelBuffer[loc_101a7 + 4096u].data;
             }
             else
             {
@@ -1695,17 +1659,17 @@ void func_a1bd4() {
                 {
                     uvec3 loc_629a5 = uvec3(loc_7ece1) + loc_c67ec;
                     uint loc_8f3dd = loc_101a7 + ((loc_629a5.y + (loc_629a5.z * 16u)) + (loc_629a5.x * 256u));
-                    vec4 loc_64035 = vec4(uvec4(var_cf1e7.VoxelBuffer[loc_8f3dd].data, var_cf1e7.VoxelBuffer[loc_8f3dd].data >> 8u, var_cf1e7.VoxelBuffer[loc_8f3dd].data >> 16u, var_cf1e7.VoxelBuffer[loc_8f3dd].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
+                    vec4 loc_64035 = vec4(uvec4(var_34bda.VoxelBuffer[loc_8f3dd].data, var_34bda.VoxelBuffer[loc_8f3dd].data >> 8u, var_34bda.VoxelBuffer[loc_8f3dd].data >> 16u, var_34bda.VoxelBuffer[loc_8f3dd].data >> 24u) & uvec4(255u)) * vec4(0.0039215688593685626983642578125);
                     vec4 loc_d73a8 = loc_64035;
                     loc_e708c = (loc_64035.xyz * loc_d73a8.w) * 6.0;
                 }
                 else
                 {
                     vec3 loc_e239d = vec3(loc_fa543 + ivec3(loc_c67ec));
-                    vec3 loc_efb9e = loc_e239d - loc_6a9bc;
-                    int loc_7672d = ((((int(loc_efb9e.x < 0.0) | (int(loc_efb9e.x >= 16.0) << 1)) | (int(loc_efb9e.y < 0.0) << 2)) | (int(loc_efb9e.y >= 16.0) << 3)) | (int(loc_efb9e.z < 0.0) << 4)) | (int(loc_efb9e.z >= 16.0) << 5);
+                    vec3 loc_59db0 = loc_e239d - loc_6a9bc;
+                    int loc_d50a0 = ((((int(loc_59db0.x < 0.0) | ((loc_59db0.x >= 16.0) ? 2 : 0)) | ((loc_59db0.y < 0.0) ? 4 : 0)) | ((loc_59db0.y >= 16.0) ? 8 : 0)) | ((loc_59db0.z < 0.0) ? 16 : 0)) | ((loc_59db0.z >= 16.0) ? 32 : 0);
                     vec3 loc_2f7ca;
-                    func_1f6e6(loc_7672d, loc_63e92, loc_2f7ca, loc_e239d, loc_6a9bc, loc_101a7);
+                    func_77291(loc_d50a0, loc_63e92, loc_2f7ca, loc_e239d, loc_6a9bc, loc_101a7);
                     loc_e708c = loc_2f7ca;
                 }
                 loc_b20b1 = loc_f8613 + loc_641c1;
@@ -1734,15 +1698,15 @@ void func_a1bd4() {
     }
     vec3 loc_687db = ((loc_78e52 * 0.079577468335628509521484375) * max(loc_b3fdf + ((SkyAmbientLightColorIntensity.xyz * loc_ea783.y) * SkyAmbientLightColorIntensity.w), vec3(MinAmbientValue.x))) * DiffuseSpecularEmissiveAmbientTermToggles.w;
     vec3 loc_09caf = -(loc_49313 / vec3(loc_1595d));
-    bool loc_5b439 = !(DirectionalLightSkyLightHeuristicToggles.y != 0.0);
+    bool loc_4c1f7 = DirectionalLightSkyLightHeuristicToggles.y == 0.0;
     bool loc_7e26a;
-    if (!loc_5b439)
+    if (!loc_4c1f7)
     {
         loc_7e26a = abs(loc_ea783.y) > 9.9999997473787516355514526367188e-05;
     }
     else
     {
-        loc_7e26a = loc_5b439;
+        loc_7e26a = loc_4c1f7;
     }
     vec3 loc_10973;
     if (loc_7e26a)
@@ -1781,15 +1745,15 @@ void func_a1bd4() {
 #endif
 void main() {
 #if defined(GPU_BLOCK_LIGHTING__OFF) && defined(POINT_LIGHT_SHADING__OFF)
-    func_e9e34();
+    func_12b20();
 #endif
 #if defined(GPU_BLOCK_LIGHTING__OFF) && defined(POINT_LIGHT_SHADING__ON)
-    func_76218();
+    func_b5cee();
 #endif
 #if defined(GPU_BLOCK_LIGHTING__ON) && defined(POINT_LIGHT_SHADING__OFF)
-    func_0bcb2();
+    func_cfa0b();
 #endif
 #if defined(GPU_BLOCK_LIGHTING__ON) && defined(POINT_LIGHT_SHADING__ON)
-    func_a1bd4();
+    func_7b739();
 #endif
 }

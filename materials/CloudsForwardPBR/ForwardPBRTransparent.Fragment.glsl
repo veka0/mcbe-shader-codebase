@@ -323,7 +323,7 @@ void main() {
             if (var_bc5cb)
             {
                 highp float var_83e75;
-                if (!((v_adjacentClouds & 128) != int(0u)))
+                if ((v_adjacentClouds & 128) == int(0u))
                 {
                     var_83e75 = min(var_05227, max(var_cdf43, var_baba4));
                 }
@@ -349,7 +349,7 @@ void main() {
                 if (var_70c51)
                 {
                     highp float var_a1d18;
-                    if (!((v_adjacentClouds & 4) != int(0u)))
+                    if ((v_adjacentClouds & 4) == int(0u))
                     {
                         var_a1d18 = min(var_05227, max(var_cdf43, var_baba4));
                     }
@@ -375,7 +375,7 @@ void main() {
                     if (var_bd78b)
                     {
                         highp float var_3022e;
-                        if (!((v_adjacentClouds & 32) != int(0u)))
+                        if ((v_adjacentClouds & 32) == int(0u))
                         {
                             var_3022e = min(var_05227, max(var_cdf43, var_baba4));
                         }
@@ -401,7 +401,7 @@ void main() {
                         if (var_e9e76)
                         {
                             highp float var_23d85;
-                            if (!((v_adjacentClouds & 1) != int(0u)))
+                            if ((v_adjacentClouds & 1) == int(0u))
                             {
                                 var_23d85 = min(var_05227, max(var_cdf43, var_baba4));
                             }
@@ -568,7 +568,7 @@ void main() {
                 if (var_003ec)
                 {
                     highp float var_b101b;
-                    if (!((v_adjacentClouds & 128) != int(0u)))
+                    if ((v_adjacentClouds & 128) == int(0u))
                     {
                         var_b101b = min(var_8d09c, max(var_5a819, var_cedac));
                     }
@@ -594,7 +594,7 @@ void main() {
                     if (var_eecb5)
                     {
                         highp float var_22b49;
-                        if (!((v_adjacentClouds & 4) != int(0u)))
+                        if ((v_adjacentClouds & 4) == int(0u))
                         {
                             var_22b49 = min(var_8d09c, max(var_5a819, var_cedac));
                         }
@@ -620,7 +620,7 @@ void main() {
                         if (var_501b8)
                         {
                             highp float var_27789;
-                            if (!((v_adjacentClouds & 32) != int(0u)))
+                            if ((v_adjacentClouds & 32) == int(0u))
                             {
                                 var_27789 = min(var_8d09c, max(var_5a819, var_cedac));
                             }
@@ -646,7 +646,7 @@ void main() {
                             if (var_e9ab2)
                             {
                                 highp float var_6db03;
-                                if (!((v_adjacentClouds & 1) != int(0u)))
+                                if ((v_adjacentClouds & 1) == int(0u))
                                 {
                                     var_6db03 = min(var_8d09c, max(var_5a819, var_cedac));
                                 }

@@ -150,31 +150,31 @@ void main() {
                     {
                         var_22d81 = vec4(0.0);
                         highp vec4 var_94f17 = Data_PS[var_d04db + 1];
-                        highp float var_7d97a;
+                        highp float var_db1d9;
                         if (Data_PS[var_d04db].x > 3.0)
                         {
-                            var_7d97a = Data_PS[var_d04db].x * 0.307196319103240966796875;
+                            var_db1d9 = Data_PS[var_d04db].x * 0.307196319103240966796875;
                         }
                         else
                         {
-                            var_7d97a = 0.60000002384185791015625 + (Data_PS[var_d04db].x * 0.100000001490116119384765625);
+                            var_db1d9 = 0.60000002384185791015625 + (Data_PS[var_d04db].x * 0.100000001490116119384765625);
                         }
                         int var_868c8 = (int(Data_PS[var_d04db].x) * 2) + 1;
-                        int var_a4dbb = var_868c8 / 2;
-                        highp float var_61cbe;
-                        var_61cbe = 0.0;
+                        int var_23cea = var_868c8 / 2;
+                        highp float var_e0a82;
+                        var_e0a82 = 0.0;
                         highp float var_20d98;
-                        for (int var_21202 = 0; var_21202 < var_868c8; var_61cbe = var_20d98, var_21202++)
+                        for (int var_21202 = 0; var_21202 < var_868c8; var_e0a82 = var_20d98, var_21202++)
                         {
-                            var_20d98 = var_61cbe + (exp((-0.5) * pow(float(var_21202 - var_a4dbb) / var_7d97a, 2.0)) / (2.5066282749176025390625 * var_7d97a));
+                            var_20d98 = var_e0a82 + (exp((-0.5) * pow(float(var_21202 - var_23cea) / var_db1d9, 2.0)) / (2.5066282749176025390625 * var_db1d9));
                         }
                         int var_84061 = int(mod(Data_PS[var_d04db].x + 1.0, 2.0));
-                        highp float var_4ee65 = ((exp((-0.5) * pow(float(var_a4dbb - var_a4dbb) / var_7d97a, 2.0)) / (2.5066282749176025390625 * var_7d97a)) / var_61cbe) * 0.5;
+                        highp float var_cda0d = ((0.398942291736602783203125 / var_db1d9) / var_e0a82) * 0.5;
                         highp vec2 var_528d5 = vec2(0.0);
                         int var_825f8 = int((Data_PS[var_d04db].x * 0.5) + 1.0);
                         highp float var_b2b23;
                         int var_f6ced = 0;
-                        highp float var_2ae5d = var_4ee65;
+                        highp float var_2ae5d = var_cda0d;
                         for (; var_f6ced < var_825f8; var_2ae5d = var_b2b23, var_f6ced++)
                         {
                             if ((var_f6ced != 0) || (var_84061 != 1))
@@ -186,9 +186,9 @@ void main() {
                                 }
                                 else
                                 {
-                                    var_8fe19 = (exp((-0.5) * pow(float((var_a4dbb - ((var_f6ced * 2) - var_84061)) - var_a4dbb) / var_7d97a, 2.0)) / (2.5066282749176025390625 * var_7d97a)) / var_61cbe;
+                                    var_8fe19 = (exp((-0.5) * pow(float((var_23cea - ((var_f6ced * 2) - var_84061)) - var_23cea) / var_db1d9, 2.0)) / (2.5066282749176025390625 * var_db1d9)) / var_e0a82;
                                 }
-                                highp float var_e88e5 = (exp((-0.5) * pow(float((var_a4dbb - (((var_f6ced * 2) + 1) - var_84061)) - var_a4dbb) / var_7d97a, 2.0)) / (2.5066282749176025390625 * var_7d97a)) / var_61cbe;
+                                highp float var_e88e5 = (exp((-0.5) * pow(float((var_23cea - (((var_f6ced * 2) + 1) - var_84061)) - var_23cea) / var_db1d9, 2.0)) / (2.5066282749176025390625 * var_db1d9)) / var_e0a82;
                                 highp float var_042ad = var_8fe19 + var_e88e5;
                                 highp float var_1b6c6 = float((var_f6ced * 2) - var_84061) + (var_e88e5 / var_042ad);
                                 var_528d5.x = var_1b6c6 * Data_PS[var_d04db].y;
